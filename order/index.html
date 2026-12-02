@@ -102,7 +102,7 @@
           '<div class="meta">' + esc(it.desc) + '　' + yen(it.price) + '（税込）' + (it.deadline ? '　受付締切 ' + esc(it.deadline) : '') + '</div></div>';
       });
       h += '<h2><span class="n">3</span>お受け取り時間とご連絡先</h2>';
-      h += '<label for="time">お受け取り時間</label><select id="time"><option value="">選んでください</option>' + C.times.map(function (t) { return '<option' + (sel.time === t ? ' selected' : '') + '>' + t + '</option>'; }).join("") + '</select>';
+      h += '<label for="time">お受け取り時間</label><select id="time"><option value="">選んでください</option>' + (d.times || C.times).map(function (t) { return '<option' + (sel.time === t ? ' selected' : '') + '>' + t + '</option>'; }).join("") + '</select>';
       h += '<label for="name">お名前</label><input id="name" autocomplete="name" value="' + esc(sel.name || "") + '">';
       h += '<div class="row"><div><label for="phone">お電話番号</label><input id="phone" type="tel" autocomplete="tel" inputmode="tel" value="' + esc(sel.phone || "") + '"></div>' +
         '<div><label for="email">メール（控えをお送りします・任意）</label><input id="email" type="email" autocomplete="email" value="' + esc(sel.email || "") + '"></div></div>';
@@ -117,7 +117,7 @@
   }
   function keep() { ["time", "name", "phone", "email", "note"].forEach(function (k) { var e = document.getElementById(k); if (e) sel[k] = e.value; }); }
   function bind() {
-    app.querySelectorAll("[data-date]").forEach(function (b) { b.onclick = function () { keep(); if (sel.date !== b.dataset.date) sel.qty = {}; sel.date = b.dataset.date; render(); }; });
+    app.querySelectorAll("[data-date]").forEach(function (b) { b.onclick = function () { keep(); if (sel.date !== b.dataset.date) { sel.qty = {}; sel.time = ""; } sel.date = b.dataset.date; render(); }; });
     app.querySelectorAll("[data-inc],[data-dec]").forEach(function (b) {
       b.onclick = function () {
         keep();
