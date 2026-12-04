@@ -762,7 +762,7 @@ var BOOK_TEXT = {
 var bk = null;
 function bookText() { return BOOK_TEXT[state.lang] || BOOK_TEXT.en; }
 function openBook() {
-  if (!bk || bk.result) bk = { date: '', time: '', people: 2, seat: 'either', course: '', pairs: {}, name: '', email: '', phone: '', note: '', policy: false, agree: false, avail: null, checking: false, sending: false, err: '', result: null, seq: 0 };
+  if (!bk || bk.result) bk = { date: '', time: '', people: 2, seat: 'either', course: '', pairs: {}, name: '', email: '', phone: '', note: '', policy: false, agree: false, newsletter: false, avail: null, checking: false, sending: false, err: '', result: null, seq: 0 };
   state.view = 'book';
   render();
   window.scrollTo(0, 0);
@@ -931,6 +931,8 @@ function renderBook(log, t) {
   };
   if (B.policy) check('policy', t.cPolicyAgree); else bk.policy = true;
   check('agree', t.cAgree);
+  var NLT = { ja: 'イベントや季節のお知らせをメールで受け取る（任意・いつでも停止できます）', en: 'Email me about events and seasonal news (optional, unsubscribe anytime)', fr: 'Recevoir nos actualités et événements par e-mail (facultatif, désinscription à tout moment)', ko: '이벤트·계절 소식을 이메일로 받기 (선택・언제든 해지 가능)', zh: '通过邮件接收活动与季节资讯（可选，可随时取消）' };
+  check('newsletter', NLT[state.lang] || NLT.en);
   wrap.appendChild(el('p', 'privacy', t.privacyBody));
   var errP = el('p', 'bk-err', '');
   wrap.appendChild(errP);
@@ -973,7 +975,7 @@ function renderBook(log, t) {
       date: bk.date, time: bk.time, people: bk.people, seat: bk.seat, course: bk.course,
       pairings: Object.keys(bk.pairs).filter(function (k) { return bk.pairs[k] > 0; }).map(function (k) { return { id: k, count: bk.pairs[k] }; }),
       name: bk.name.trim(), email: bk.email.trim(), phone: bk.phone.trim(), note: bk.note.trim(),
-      policy: bk.policy, agree: bk.agree, waitlist: availState() === 'full' };
+      policy: bk.policy, agree: bk.agree, newsletter: !!bk.newsletter, waitlist: availState() === 'full' };
     google.script.run.withSuccessHandler(function (r) {
       bk.sending = false;
       if (r && r.ok) { bk.result = r; render(); window.scrollTo(0, 0); return; }

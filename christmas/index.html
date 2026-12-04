@@ -147,7 +147,7 @@
     if (S.people > r[1]) S.people = r[1];
     if (S.sake + S.nonalc > S.people) { S.nonalc = Math.max(0, S.people - S.sake); if (S.sake > S.people) { S.sake = S.people; S.nonalc = 0; } }
   }
-  function keep() { ["name", "phone", "email", "note"].forEach(function (k) { var e = $(k); if (e) S[k] = e.value.trim(); }); }
+  function keep() { ["name", "phone", "email", "note"].forEach(function (k) { var e = $(k); if (e) S[k] = e.value.trim(); }); var n = $("nl"); if (n) S.newsletter = n.checked; }
 
   function load() {
     fetch(API + "?api=xmas", { credentials: "omit", redirect: "follow" })
@@ -192,6 +192,7 @@
       h += '<label for="phone">電話番号<span class="req">必須</span></label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" value="' + esc(S.phone) + '">';
       h += '<label for="email">メールアドレス<span class="req">必須</span></label><input id="email" type="email" inputmode="email" autocomplete="email" value="' + esc(S.email) + '">';
       h += '<label for="note">食物アレルギー・備考</label><textarea id="note" rows="3" placeholder="例：1名 甲殻類アレルギー／記念日のお祝い など">' + esc(S.note) + '</textarea>';
+      h += '<label style="display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--ink);margin-top:14px"><input type="checkbox" id="nl" style="width:20px;height:20px;margin-top:3px;flex:none"' + (S.newsletter ? ' checked' : '') + '>イベントや季節のお知らせをメールで受け取る（任意・いつでも停止できます）</label>';
       h += '<input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">';
       h += '<p class="msg" id="msg" role="alert"></p>';
     }
@@ -267,7 +268,7 @@
   function send() {
     var btn = $("barGo"), msg = $("msg");
     btn.disabled = true; msg.style.color = "var(--soft)"; msg.textContent = "送信しています…";
-    var arg = { date: S.date, seat: S.seat, people: S.people, sake: S.sake, nonalc: S.nonalc, name: S.name, phone: S.phone, email: S.email, note: S.note, hp: "" };
+    var arg = { date: S.date, seat: S.seat, people: S.people, sake: S.sake, nonalc: S.nonalc, name: S.name, phone: S.phone, email: S.email, note: S.note, newsletter: !!S.newsletter, hp: "" };
     fetch(API, { method: "POST", credentials: "omit", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ fn: "xmasSubmit", arg: arg }) })
       .then(function (r) { return r.json(); })
       .then(function (j) {

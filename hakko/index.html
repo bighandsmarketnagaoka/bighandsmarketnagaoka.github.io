@@ -555,7 +555,7 @@
   function blocked() { var r = room(); if (!r || !S.date) return ""; for (var i = 0; i < S.nights; i++) { var d = addDays(S.date, i); if (d > C.last || r.booked.indexOf(d) >= 0) return d; } return ""; }
   function inRange() { return S.date && S.date >= C.first && S.date <= C.last && C.closed.indexOf(S.date) < 0; }
   function ready() { if (isExp()) return !!(inRange() && S.tours.length); return !!(room() && inRange() && !blocked()); }
-  function keep() { ["name", "email", "phone", "country", "note"].forEach(function (k) { var e = $(k); if (e) S[k] = e.value.trim(); }); var d = $("date"); if (d) S.date = d.value; var dn = $("dinnerSel"); if (dn) S.dinner = dn.value; }
+  function keep() { ["name", "email", "phone", "country", "note"].forEach(function (k) { var e = $(k); if (e) S[k] = e.value.trim(); }); var d = $("date"); if (d) S.date = d.value; var dn = $("dinnerSel"); if (dn) S.dinner = dn.value; var nl = $("nl"); if (nl) S.newsletter = nl.checked; }
 
   function applyStatic() {
     document.documentElement.lang = L;
@@ -658,6 +658,7 @@
       h += '<h4><span class="stepn">5</span>' + esc(t("f5")) + '</h4>';
       h += field("name", t("name"), "text", "name", true) + field("email", t("email"), "email", "email", true) + field("phone", t("phone"), "tel", "tel", true) + field("country", t("country"), "text", "country-name", false);
       h += '<label for="note">' + esc(t("note")) + '</label><textarea id="note" rows="4" placeholder="' + esc(t("notePh")) + '">' + esc(S.note) + '</textarea>';
+      h += '<label class="check"><input type="checkbox" id="nl"' + (S.newsletter ? ' checked' : '') + '>' + esc(L === "ja" ? "イベントや季節のお知らせをメールで受け取る（任意・いつでも停止できます）" : "Email me about events and seasonal news from HAKKO HOUSE (optional, unsubscribe anytime)") + '</label>';
       h += '<input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">';
       h += '<p class="msg" id="msg" role="alert"></p><p><button class="go" type="button" id="toConfirm" style="width:100%">' + esc(t("check")) + '</button></p>';
     } else if (isExp() && S.date && !S.tours.length) {
@@ -721,7 +722,7 @@
     var e = estimate();
     var arg = { lang: L, kind: isExp() ? "tour" : "stay", item: isExp() ? "" : S.item, date: S.date, nights: S.nights, people: S.people, dinner: isExp() ? "" : S.dinner,
       pairingCount: S.pairN, chef: PR(S.item) && PR(S.item).dinnerStd ? S.chef : "", tours: S.tours.map(expNameJa), estimate: e === null ? "" : (e > 0 ? e.toLocaleString("ja-JP") + "円" : "この人数は要見積り"),
-      name: S.name, email: S.email, phone: S.phone, country: S.country, note: S.note, hp: ($("hp") || {}).value || "" };
+      name: S.name, email: S.email, phone: S.phone, country: S.country, note: S.note, newsletter: !!S.newsletter, hp: ($("hp") || {}).value || "" };
     fetch(API, { method: "POST", credentials: "omit", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ fn: "hakkoSubmit", arg: arg }) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
