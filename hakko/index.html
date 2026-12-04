@@ -291,7 +291,7 @@
     en: {
       badge: "Featured in National Geographic “Best of the World 2027”",
       h1: "A private chef’s table, rooted in Niigata’s fermentation culture",
-      lead: "One group a day. The whole second floor is yours — a chef’s kitchen, tatami rooms and a hinoki bath — and Chef Sho Suzuki cooks an 11-course fermentation menu in front of you.",
+      lead: "One group a day. The whole second floor is yours — a chef’s kitchen, tatami rooms and a hinoki bath — and a private chef — or Sho Suzuki himself — cooks a fermentation menu in front of you.",
       cta: "Request a booking",
       pressH: "Why the world is talking about HAKKO HOUSE",
       press1: "In October 2026, National Geographic named Niigata one of its 25 “Best of the World 2027” destinations — the only pick from Japan — for its centuries-old fermentation tradition. HAKKO HOUSE and Chef Sho Suzuki were named at the center of that story.",
@@ -360,7 +360,7 @@
     ja: {
       badge: "ナショナル ジオグラフィック「Best of the World 2027」掲載",
       h1: "新潟の発酵文化を、シェフの目の前で味わう一棟貸切の宿",
-      lead: "1日1組限定。建物の2階をまるごと貸切にし、キッチン・和室・ヒノキ風呂を自由に。シェフ・鈴木将が目の前で11皿の発酵のコースをつくります。",
+      lead: "1日1組限定。建物の2階をまるごと貸切にし、キッチン・和室・ヒノキ風呂を自由に。シェフ（鈴木将本人も選べます）が目の前で発酵のコースをつくります。",
       cta: "予約をリクエスト",
       pressH: "なぜ今、HAKKO HOUSE が世界で注目されているのか",
       press1: "2026年10月、ナショナル ジオグラフィックは「Best of the World 2027（2027年に行くべき世界の旅行先25選）」に、日本から唯一、新潟県を選びました。評価されたのは何世紀も続く発酵の伝統。その中心として紹介されたのが HAKKO HOUSE とシェフ・鈴木将です。",
@@ -430,13 +430,13 @@
 
   var PLANS = {
     P1: { imgs: [0, 1, 2, 3, 4, 5, 6, 7, 8], dinner: true, pairing: "option",
-      en: { tag: "Signature · As featured in National Geographic", name: "Chef’s Table Stay with Sho Suzuki",
-        desc: "The experience National Geographic wrote about. Chef Suzuki cooks his geo-gastronomy course in the house kitchen, right in front of you, and stays at the counter to tell the story behind every dish and sake.",
-        value: ["Chef Sho Suzuki cooks and serves in person", "Sake commissioned by the chef, poured with each course (pairing option)", "Fermentation tasting of SHO SUZUKI NIIGATA koji products", "The whole floor and chef’s kitchen are yours until 10:00 the next day"],
+      en: { tag: "Signature · As featured in National Geographic", name: "Chef’s Table Stay",
+        desc: "A private chef cooks a geo-gastronomy course in the house kitchen, right in front of you. Choose your chef: Sho Suzuki himself — the chef National Geographic wrote about — or a HAKKO HOUSE chef.",
+        value: ["Choose your chef — Sho Suzuki in person, or a HAKKO HOUSE chef", "Sake commissioned by the chef, poured with each course (pairing option)", "Fermentation tasting of SHO SUZUKI NIIGATA koji products", "The whole floor and chef’s kitchen are yours until 10:00 the next day"],
         items: ["Dinner: 11-course geo-gastronomy omakase with seasonal, foraged and fermented Niigata food, about 2.5 hours (from 17:00)", "Sake pairing (option): 8–10 glasses of vintage and aged Niigata sake", "Breakfast: self-serve Niigata set — rice-flour bread, seasonal salad, potage or miso soup, amazake butter, fruit sauce", "Children’s plate available as an add-on"] },
-      ja: { tag: "おすすめ・ナショジオ掲載", name: "シェフズテーブル宿泊プラン（鈴木将）",
-        desc: "ナショナル ジオグラフィックが紹介した体験そのもの。シェフ・鈴木将が施設のキッチンで、料理と地酒の物語を話しながら目の前でジオ・ガストロノミーのコースを仕上げます。",
-        value: ["シェフ・鈴木将本人が調理・サーブ", "シェフが特別に依頼した地酒を一皿ごとに（ペアリング）", "SHO SUZUKI NIIGATA の麹製品のテイスティング", "翌朝10時まで2階とキッチンを貸切"],
+      ja: { tag: "おすすめ・ナショジオ掲載", name: "シェフズテーブル宿泊プラン",
+        desc: "施設のキッチンで、シェフが目の前でジオ・ガストロノミーのコースを仕上げます。担当シェフは、ナショナル ジオグラフィックが紹介した鈴木将本人か、HAKKO HOUSE のシェフから選べます。",
+        value: ["シェフを選べる：鈴木将本人／HAKKO HOUSE のシェフ", "シェフが特別に依頼した地酒を一皿ごとに（ペアリング）", "SHO SUZUKI NIIGATA の麹製品のテイスティング", "翌朝10時まで2階とキッチンを貸切"],
         items: ["ご夕食：旬・山菜・発酵の新潟の食材による11皿のジオ・ガストロノミーおまかせコース（約2.5時間／17:00以降）", "日本酒ペアリング（オプション）：新潟のヴィンテージ日本酒・熟成酒 8〜10杯", "ご朝食：県内産米粉の自家製パン、旬野菜のサラダ、ポタージュまたは味噌汁、甘酒バターなどの朝食セット（セルフ）", "お子様プレートの追加可"] } },
     P4: { imgs: [7, 3, 1], dinner: true, pairing: "included",
       en: { tag: "Sake journey", name: "Sake Brewery & Chef’s Table Stay",
@@ -471,18 +471,19 @@
     return g;
   }
   function gLabel(a, b) { if (L === "ja") return a === b ? a + "名" : a + "〜" + b + "名"; return a === b ? a + (a > 1 ? " guests" : " guest") : a + "–" + b + " guests"; }
-  function perPerson(id, n) { var p = PR(id); if (!p) return null; if (p.set) return p.set[n]; if (p.dinner && p.stay) return p.dinner[n] === null || p.stay[n] === null ? null : p.dinner[n] + p.stay[n]; return null; }
+  function dinnerArr(p, chef) { return chef === "std" && p.dinnerStd ? p.dinnerStd : p.dinner; }
+  function perPerson(id, n, chef) { var p = PR(id); if (!p) return null; if (p.set) return p.set[n]; var d = p.dinner || p.dinnerStd ? dinnerArr(p, chef || S.chef) : null; if (d && p.stay) return d[n] === null || p.stay[n] === null ? null : d[n] + p.stay[n]; return null; }
   function priceRows(id) {
     var p = PR(id); if (!p) return null;
     var y = t("yen"), pp = t("pp"), rows = [];
-    var lab = { dinner: L === "ja" ? "シェフのディナー（11皿）" : "Chef’s dinner (11 courses)", stay: L === "ja" ? "宿泊（2階貸切・朝食付き）" : "Stay (whole floor, breakfast)", set: L === "ja" ? "蔵見学・アテンド・ディナー・ペアリング・宿泊" : "Brewery tour, guide, dinner, pairing & stay", pairing: L === "ja" ? "日本酒ペアリング（オプション）" : "Sake pairing (option)" };
-    ["set", "dinner", "stay", "pairing"].forEach(function (k) {
+    var lab = { dinner: L === "ja" ? "ディナー：シェフ 鈴木将" : "Dinner by Chef Sho Suzuki", dinnerStd: L === "ja" ? "ディナー：HAKKO HOUSE のシェフ" : "Dinner by a HAKKO HOUSE chef", stay: L === "ja" ? "宿泊（2階貸切・朝食付き）" : "Stay (whole floor, breakfast)", set: L === "ja" ? "蔵見学・アテンド・ディナー・ペアリング・宿泊" : "Brewery tour, guide, dinner, pairing & stay", pairing: L === "ja" ? "日本酒ペアリング（オプション）" : "Sake pairing (option)" };
+    ["set", "dinner", "dinnerStd", "stay", "pairing"].forEach(function (k) {
       var g = groups(p[k]); if (!g.length) return;
       g.forEach(function (x, i) { rows.push([i ? "" : lab[k], g.length > 1 || k !== "pairing" ? gLabel(x[0], x[1]) : "", (k === "pairing" ? "+" : "") + y(x[2]) + pp]); });
     });
     return rows.length ? rows : null;
   }
-  function minPP(id) { var m = null; for (var n = 1; n <= 7; n++) { var v = perPerson(id, n); if (v !== null && (m === null || v < m)) m = v; } return m; }
+  function minPP(id) { var m = null; ["sho", "std"].forEach(function (c) { for (var n = 1; n <= 7; n++) { var v = perPerson(id, n, c); if (v !== null && (m === null || v < m)) m = v; } }); return m; }
   function estimate() {
     if (isExp() || !PR(S.item)) return null;
     var n = S.people, pp = perPerson(S.item, n);
@@ -537,7 +538,7 @@
   var qs = new URLSearchParams(location.search);
   var L = qs.get("lang") === "ja" || qs.get("lang") === "en" ? qs.get("lang") : ((navigator.language || "").indexOf("ja") === 0 ? "ja" : "en");
   var C = null, view = "form", loadErr = false;
-  var S = { item: "", date: "", nights: 1, people: 4, pairN: 0, dinner: "18:00", tours: [], name: "", email: "", phone: "", country: "", note: "" };
+  var S = { item: "", chef: "sho", date: "", nights: 1, people: 4, pairN: 0, dinner: "18:00", tours: [], name: "", email: "", phone: "", country: "", note: "" };
   function $(id) { return document.getElementById(id); }
   function t(k) { return T[L][k]; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -630,6 +631,14 @@
       var p = PLANS[S.item] || {};
       h += '<h4><span class="stepn">4</span>' + esc(isExp() ? t("fx") : t("f4")) + '</h4>';
       if (!isExp()) {
+        var pr = PR(S.item);
+        if (pr && pr.dinner && pr.dinnerStd) {
+          h += '<label>' + esc(L === "ja" ? "担当シェフ" : "Your chef") + '</label><div class="chips">' +
+            [["sho", L === "ja" ? "シェフ 鈴木将" : "Chef Sho Suzuki", L === "ja" ? "ナショジオ掲載シェフ本人" : "The chef featured in National Geographic", pr.dinner[S.people]],
+             ["std", L === "ja" ? "HAKKO HOUSE のシェフ" : "HAKKO HOUSE chef", L === "ja" ? "同じキッチンで、同じ食材のコース" : "The same kitchen and local ingredients", pr.dinnerStd[S.people]]].map(function (c) {
+              return '<button type="button" class="chip" data-chef="' + c[0] + '" aria-pressed="' + (S.chef === c[0]) + '"><b>' + esc(c[1]) + '</b><small>' + esc(c[2]) + ' · ' + esc(c[3] ? (L === "ja" ? "ディナー " : "Dinner ") + t("yen")(c[3]) + t("pp") : (L === "ja" ? "この人数はお見積り" : "price on request")) + '</small></button>';
+            }).join("") + '</div>';
+        }
         h += '<label for="dinnerSel">' + esc(t("dinner")) + '</label><select id="dinnerSel">';
         var opts = ["17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00"];
         if (S.item === "P2") opts = [""].concat(opts);
@@ -670,6 +679,7 @@
       if (S.pairN > S.people) S.pairN = S.people;
       render(); }; });
     document.querySelectorAll("#app [data-rm]").forEach(function (b) { b.onclick = function () { keep(); toggleExp(+b.dataset.rm); renderExps(); render(); }; });
+    document.querySelectorAll("#app [data-chef]").forEach(function (b) { b.onclick = function () { keep(); S.chef = b.dataset.chef; render(); }; });
     var d = $("date"); if (d) d.onchange = function () { keep(); render(); };
     var c = $("toConfirm"); if (c) c.onclick = toConfirm;
   }
@@ -689,6 +699,7 @@
     var rows = [[t("cPlan"), isExp() ? t("onlyExp") : pName(S.item)]];
     rows.push([t("cDates"), isExp() ? fmt(S.date) : fmt(S.date) + " → " + fmt(addDays(S.date, S.nights)) + " (" + S.nights + " " + (S.nights > 1 ? t("nN") : t("n1")) + ")"]);
     rows.push([t("cGuests"), S.people + " " + (S.people > 1 ? t("gN") : t("g1"))]);
+    if (PR(S.item) && PR(S.item).dinnerStd) rows.push([L === "ja" ? "担当シェフ" : "Chef", S.chef === "std" ? (L === "ja" ? "HAKKO HOUSE のシェフ" : "HAKKO HOUSE chef") : (L === "ja" ? "シェフ 鈴木将" : "Chef Sho Suzuki")]);
     if (!isExp()) rows.push([t("cDinner"), S.dinner || t("noDinner")]);
     if (S.pairN) rows.push([t("cPair"), S.pairN + " " + (S.pairN > 1 ? t("gN") : t("g1"))]);
     if (S.tours.length) rows.push([t("cExp"), S.tours.map(expName).join(" / ")]);
@@ -709,7 +720,7 @@
     btn.disabled = true; msg.style.color = "var(--soft)"; msg.textContent = t("sending");
     var e = estimate();
     var arg = { lang: L, kind: isExp() ? "tour" : "stay", item: isExp() ? "" : S.item, date: S.date, nights: S.nights, people: S.people, dinner: isExp() ? "" : S.dinner,
-      pairingCount: S.pairN, tours: S.tours.map(expNameJa), estimate: e === null ? "" : (e > 0 ? e.toLocaleString("ja-JP") + "円" : "この人数は要見積り"),
+      pairingCount: S.pairN, chef: PR(S.item) && PR(S.item).dinnerStd ? S.chef : "", tours: S.tours.map(expNameJa), estimate: e === null ? "" : (e > 0 ? e.toLocaleString("ja-JP") + "円" : "この人数は要見積り"),
       name: S.name, email: S.email, phone: S.phone, country: S.country, note: S.note, hp: ($("hp") || {}).value || "" };
     fetch(API, { method: "POST", credentials: "omit", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ fn: "hakkoSubmit", arg: arg }) })
       .then(function (r) { return r.json(); })
