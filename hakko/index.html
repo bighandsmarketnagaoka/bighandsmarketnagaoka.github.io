@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>HAKKO HOUSE NAGAOKA | Private Chef's Table Stay in Niigata, Japan</title>
-<meta name="description" content="A one-group-a-day private house in Nagaoka, Niigata. Chef Sho Suzuki cooks a geo-gastronomy course of fermentation and Niigata terroir in front of you. Book your stay here.">
+<meta name="description" content="As featured in National Geographic Best of the World 2027. A one-group-a-day private house in Nagaoka, Niigata, where chef Sho Suzuki cooks an 11-course fermentation menu in front of you. Stays, sake brewery visits and fermentation experiences.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bighandsmarketnagaoka.github.io/hakko/">
 <meta property="og:title" content="HAKKO HOUSE NAGAOKA | Private Chef's Table Stay in Niigata">
@@ -120,6 +120,31 @@
   .float .t { font-size: 13px; color: var(--soft); line-height: 1.35; }
   .float .t strong { display: block; color: var(--ink); font-size: 15px; }
   .float .go { white-space: nowrap; padding: 12px 18px; font-size: 15px; flex: none; }
+  .press { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .press .ng { display: inline-block; border: 3px solid #f5c400; padding: 4px 10px; font-weight: 700; letter-spacing: .08em; font-size: 13px; margin-bottom: 14px; }
+  .press blockquote { margin: 0 0 16px; padding: 14px 16px; background: var(--paper); border-radius: 12px; font-size: 18px; line-height: 1.6; }
+  .press blockquote cite { display: block; font-style: normal; font-size: 13px; color: var(--soft); margin-top: 6px; }
+  .press .links { display: grid; gap: 8px; margin-top: 14px; }
+  .press .links a { display: block; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; color: var(--ink); text-decoration: none; font-size: 14px; }
+  .press .links a b { display: block; }
+  .press .links a span { color: var(--soft); }
+  .price-tbl { width: 100%; border-collapse: collapse; font-size: 15px; margin: 6px 0 10px; }
+  .price-tbl td { padding: 5px 0; border-bottom: 1px dashed var(--line); }
+  .price-tbl td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+  .value { background: var(--accent-soft); border-radius: 10px; padding: 10px 12px; font-size: 14px; margin: 10px 0; }
+  .value ul { margin: 4px 0 0; padding-left: 1.2em; }
+  .exp { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; }
+  .exp .meta { font-size: 13px; color: var(--soft); margin: 2px 0 8px; }
+  .exp .area { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: .1em; text-transform: uppercase; }
+  .exp img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; margin-bottom: 10px; }
+  .exp .add { margin-top: 6px; }
+  .exp .add[aria-pressed="true"] { background: var(--ok); }
+  .sel { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .sel span { background: var(--accent-soft); border-radius: 999px; padding: 4px 10px; font-size: 13px; }
+  .sel button { border: 0; background: none; cursor: pointer; color: var(--ng); font-size: 14px; }
+  .est { background: var(--ink); color: #fff; border-radius: 12px; padding: 12px 14px; margin-top: 14px; }
+  .est b { font-size: 22px; display: block; }
+  .est small { color: #ccc; }
 </style>
 </head>
 <body>
@@ -134,6 +159,22 @@
     <a class="cta" href="#book" data-t="cta"></a>
   </div>
 </div>
+
+<section class="press" id="press">
+  <div class="wrap">
+    <span class="ng">NATIONAL GEOGRAPHIC</span>
+    <h2 class="serif" data-t="pressH"></h2>
+    <p data-t="press1"></p>
+    <blockquote class="serif">“The tradition takes center stage at the newly opened Hakko House … in Nagaoka.”<cite>National Geographic, “The Best Places in the World to Travel to in 2027” — Adam H. Graham, Oct 20, 2026</cite></blockquote>
+    <blockquote class="serif">“Each course is paired with an exclusive regional sake specifically commissioned by the chef.”<cite>National Geographic, on chef Sho Suzuki’s 11-course meal at Hakko House</cite></blockquote>
+    <p class="muted" data-t="press2"></p>
+    <div class="links">
+      <a href="https://www.nationalgeographic.com/travel/article/best-of-the-world-2027" target="_blank" rel="noopener"><b>National Geographic — Best of the World 2027</b><span data-t="l1"></span></a>
+      <a href="https://www.nationalgeographic.com/travel/best-of-the-world-2027/article/niigata-japan" target="_blank" rel="noopener"><b>National Geographic — Niigata travel guide</b><span data-t="l2"></span></a>
+      <a href="https://www.haveagood-holiday.com/en/articles/niigata-national-geographic-best-of-the-world-2027" target="_blank" rel="noopener"><b>Holiday Travel (Japan) — news coverage</b><span data-t="l3"></span></a>
+    </div>
+  </div>
+</section>
 
 <section>
   <div class="wrap">
@@ -160,7 +201,7 @@
         <ul class="points" id="chefPoints"></ul>
         <p class="quote serif" data-t="chefQ"></p>
       </div>
-      <div class="photo"><img data-img="6" alt="Chef Sho Suzuki cooking at the HAKKO HOUSE counter" loading="lazy"></div>
+      <div class="photo"><img data-img="6" alt="Chef Sho Suzuki at the HAKKO HOUSE counter" loading="lazy"></div>
     </div>
     <div class="strip"><img data-img="2" alt="" loading="lazy"><img data-img="5" alt="" loading="lazy"><img data-img="8" alt="" loading="lazy"></div>
   </div>
@@ -172,6 +213,15 @@
     <h2 class="serif" data-t="plansH"></h2>
     <p class="muted" data-t="plansNote"></p>
     <div id="planCards"></div>
+  </div>
+</section>
+
+<section id="exps" style="background:#efe8db">
+  <div class="wrap">
+    <p class="eyebrow" data-t="expEy"></p>
+    <h2 class="serif" data-t="expH"></h2>
+    <p data-t="exp1"></p>
+    <div id="expCards"></div>
   </div>
 </section>
 
@@ -211,7 +261,7 @@
   <a href="mailto:hakkohouse@suzugroup.com">hakkohouse@suzugroup.com</a> · <a href="tel:+81258248677">+81-258-24-8677</a><br>
   <a href="https://www.instagram.com/hakkohouse_85/" rel="noopener">Instagram @hakkohouse_85</a></p>
 </footer>
-<div class="float" id="float"><div class="t"><span data-t="floatT"></span><strong data-t="floatS"></strong></div><a class="go" href="#book" id="floatGo" data-t="cta" style="text-decoration:none"></a></div>
+<div class="float" id="float"><div class="t"><span data-t="floatT"></span><strong data-t="floatS"></strong></div><a class="go" href="#book" data-t="cta" style="text-decoration:none"></a></div>
 
 <script>
 (function () {
@@ -236,27 +286,38 @@
   ];
   function img(i) { return CDN + IMG[i]; }
 
+  // ===== 料金（ここを変えればページ全体に反映） =====
+  var PRICE = { dinner: 30000, stay: 30000, pairing: 10000, brewery: 95000, regular: 4 };
+
   var T = {
     en: {
-      badge: "Chef featured in National Geographic “Best of the World 2027”",
+      badge: "Featured in National Geographic “Best of the World 2027”",
       h1: "A private chef’s table, rooted in Niigata’s fermentation culture",
-      lead: "One group a day. The whole second floor is yours — a chef’s kitchen, tatami rooms and a hinoki bath — and Chef Sho Suzuki cooks a fermentation-driven course in front of you.",
+      lead: "One group a day. The whole second floor is yours — a chef’s kitchen, tatami rooms and a hinoki bath — and Chef Sho Suzuki cooks an 11-course fermentation menu in front of you.",
       cta: "Request a booking",
+      pressH: "Why the world is talking about HAKKO HOUSE",
+      press1: "In October 2026, National Geographic named Niigata one of its 25 “Best of the World 2027” destinations — the only pick from Japan — for its centuries-old fermentation tradition. HAKKO HOUSE and Chef Sho Suzuki were named at the center of that story.",
+      press2: "Read the original articles:",
+      l1: "The Niigata entry names Hakko House and chef Sho Suzuki’s 11-course meal",
+      l2: "Lists Hakkō House in Nagaoka and the Hakko Trip fermentation trail",
+      l3: "Summary of the selection, with photos of Chef Suzuki at HAKKO HOUSE",
       aboutEy: "The house", aboutH: "Live like a local in snow country",
       about1: "HAKKO HOUSE (“hakko” means fermentation) is a one-group-a-day private stay in Nagaoka, Niigata. Everything inside — from the Echigo cedar staircase to the Oguni washi paper and the kitchen tools — was chosen to show the everyday culture of this region.",
       about2: "Snow, sea, mountains and rivers shaped how people here eat: miso, soy sauce, koji and sake were born from long winters. We call it geo-gastronomy — tasting the land itself.",
       fGroup: "Booking", fGroupV: "1 group per day (whole floor)", fGuests: "Guests", fGuestsV: "Up to 7", fIn: "Check-in", fOut: "Check-out", fOutV: "By 10:00",
       chefEy: "Your chef", chefH: "Chef Sho Suzuki",
-      chef1: "Owner-chef of SUZU GROUP, Sho Suzuki has cooked in Nagaoka for 20 years. He cooks at the counter of HAKKO HOUSE, telling the story of each ingredient and producer as he serves.",
+      chef1: "Owner-chef of SUZU GROUP, Sho Suzuki has cooked in Nagaoka for 20 years. At HAKKO HOUSE he cooks at the counter in front of you, telling the story of each ingredient, producer and sake as he serves.",
       chefPoints: [
-        "<strong>Featured in National Geographic.</strong> In “Best of the World 2027”, Niigata was the only destination in Japan among 25 picks, recognised for its centuries-old fermentation culture — and Chef Suzuki was introduced as the chef of HAKKO HOUSE.",
-        "<strong>A fermentation specialist.</strong> His own label SHO SUZUKI NIIGATA makes brown-rice shio-koji, flying-fish (ago) soy sauce, sake-lees vegan cheese and amazake seasonings — used in your dinner and in the guest kitchen.",
-        "<strong>Deep local roots.</strong> SUZU GROUP runs 13 venues across food, tourism, education, production and lodging, working directly with Niigata’s farmers, fishers, miso makers and sake breweries.",
-        "<strong>Omakase, cooked in front of you.</strong> 13–15 dishes over about 2.5 hours, with an optional pairing of vintage and aged Niigata sake."
+        "<strong>Named by National Geographic.</strong> The “Best of the World 2027” Niigata entry describes his 11-course menu of seasonal, foraged and fermented food — with each course paired with a regional sake commissioned by the chef.",
+        "<strong>A fermentation maker, not just a cook.</strong> His label SHO SUZUKI NIIGATA produces brown-rice shio-koji, flying-fish (ago) soy sauce, sake-lees vegan cheese and amazake seasonings — used in your dinner.",
+        "<strong>The whole fermentation town is his network.</strong> SUZU GROUP runs 13 venues in food, tourism, education, production and lodging, many along Nagaoka’s Hakko Trip, with direct ties to miso makers, sake breweries and farmers.",
+        "<strong>Doors that are normally closed.</strong> Through his partners, guests can add private brewery visits, a snow-room (yukimuro) tasting and hands-on workshops to their stay."
       ],
       chefQ: "“What is everyday life for people here is the greatest luxury for travellers.”",
       plansEy: "Plans", plansH: "Choose your stay",
-      plansNote: "All plans are 1 night / 2 days with a whole-floor private rental and a self-serve Niigata breakfast. Final prices depend on the number of guests and options — we confirm them by email.",
+      plansNote: "All stays are 1 night / 2 days with the whole floor to yourselves and a self-serve Niigata breakfast. Prices below are per person, based on 4 guests. For 1–3 guests we adjust the price and confirm it by email.",
+      expEy: "Experiences", expH: "Add the fermentation town to your stay",
+      exp1: "Programs created with local miso makers, sake breweries and the SNOW FOOD Nagaoka network. Add any of them to your request — or book experiences only. Prices are per person (tax included); we confirm availability with each partner.",
       spaceEy: "The space", spaceH: "A whole floor, just for you",
       space1: "Climb the Echigo cedar stairs to the second floor, where a monument of Niigata objects welcomes you. The kitchen is at the heart of the house — use it freely during your stay.",
       bookEy: "Booking", bookH: "Request a booking",
@@ -273,47 +334,59 @@
         ["House rules", "Only booked guests may use the house; extra guests are charged ¥20,000 per person. No smoking indoors (¥10,000 cleaning fee per day). Please keep noise down at night — the house is in a residential area."],
         ["Allergies & diet", "The dinner is an omakase course. Please tell us about allergies or dietary needs in your request."]
       ],
-      floatT: "1 group a day · up to 7 guests", floatS: "Private chef’s table stay",
-      // form
-      f1: "Choose a plan", f2: "Check-in date", f3: "Nights & guests", f4: "Dinner & options", f5: "Your details",
+      floatT: "1 group a day · up to 7 guests", floatS: "As featured in National Geographic",
+      f1: "Choose a plan", f2: "Date", f3: "Nights & guests", f4: "Dinner & options", f5: "Your details", fx: "Experiences",
+      onlyExp: "Experiences only (no stay)", onlyExpS: "Choose experiences below, then pick a date",
       nights: "Nights", guests: "Guests", maxG: "Up to 7 guests", n1: "night", nN: "nights", g1: "guest", gN: "guests",
+      pairG: "Sake pairing", pairS: "+¥10,000 per person", pairInc: "Sake pairing is included in this plan.",
       dateNote: function (c) { return "Check-in " + c.checkin + "–18:00 · Check-out by " + c.checkout + ". Online requests from " + fmt(c.first) + " to " + fmt(c.last) + "."; },
+      dateNoteX: "Your preferred date. We will confirm with each partner.",
       notAvail: function (d) { return "The night of " + fmt(d) + " is not available. Please try other dates."; },
       outRange: "This date can’t be booked online. Please choose another date.",
       avail: function (a, b, n) { return fmt(a) + " → " + fmt(b) + " (" + n + (n > 1 ? " nights" : " night") + ") looks available. We will confirm by email."; },
-      dinner: "Dinner start time", dinnerNone: "No dinner / I’ll decide later", pairing: "Add the Niigata sake pairing (8–10 glasses, extra charge)",
+      dinner: "Dinner start time", dinnerNone: "No dinner / I’ll decide later",
+      noExp: "No experiences added yet. Tap “Add” on any experience above.", addExp: "Add", added: "Added ✓", sameDay: "No booking needed — visit 6SUBI on the day",
       name: "Full name", email: "Email", phone: "Phone (with country code)", country: "Country / region", note: "Allergies, dietary needs, arrival time, questions",
       notePh: "e.g. one guest is vegetarian; arriving around 16:00", req: "required",
       check: "Review request", back: "← Edit", send: "Send booking request", sending: "Sending…",
-      cPlan: "Plan", cDates: "Dates", cGuests: "Guests", cDinner: "Dinner", cPair: "Sake pairing", cName: "Name", cEmail: "Email", cPhone: "Phone", cCountry: "Country", cNote: "Notes", yes: "Yes", noDinner: "Not decided",
-      priceNote: "Estimated price is shown for reference. We will confirm the final price by email.",
+      cPlan: "Plan", cDates: "Dates", cGuests: "Guests", cDinner: "Dinner", cPair: "Sake pairing", cExp: "Experiences", cName: "Name", cEmail: "Email", cPhone: "Phone", cCountry: "Country", cNote: "Notes", noDinner: "Not decided",
+      est: "Estimated total", estNote: "Estimate for reference (tax incl.). We confirm the final price by email.", estAsk: "Price for fewer than 4 guests is adjusted — we will quote by email.", estMulti: "Estimate shows the first night; extra nights are quoted by email.",
       doneT: "Thank you — we received your request", doneS: "Your booking is not confirmed yet. We will reply by email with availability, the final price and payment details.",
       doneM: function (e) { return "A copy has been sent to " + e + ". If you don’t see it, please check your spam folder or write to hakkohouse@suzugroup.com."; },
       errLoad: "We couldn’t load the booking form.", retry: "Try again", errSend: "Could not send. Please check your connection and try again.",
-      vName: "Please enter your name.", vEmail: "Please enter a valid email address.", vPhone: "Please enter your phone number.",
+      vName: "Please enter your name.", vEmail: "Please enter a valid email address.", vPhone: "Please enter your phone number.", vExp: "Please add at least one experience.",
       closed: "Online booking is paused at the moment. Please email hakkohouse@suzugroup.com.", none: "Online booking is being prepared. Please email hakkohouse@suzugroup.com.",
-      from: function (p) { return "From ¥" + p.toLocaleString("en-US") + " / night (4 guests)"; }, ask: "Price on request"
+      ask: "Price on request", pp: "/ person", incl: "What’s included", valueH: "Only at HAKKO HOUSE",
+      yen: function (n) { return "¥" + Number(n).toLocaleString("en-US"); }
     },
     ja: {
-      badge: "ナショナル ジオグラフィック「Best of the World 2027」掲載シェフ",
+      badge: "ナショナル ジオグラフィック「Best of the World 2027」掲載",
       h1: "新潟の発酵文化を、シェフの目の前で味わう一棟貸切の宿",
-      lead: "1日1組限定。建物の2階をまるごと貸切にし、キッチン・和室・ヒノキ風呂を自由に。シェフ・鈴木将が目の前で発酵と新潟の風土のコースをつくります。",
+      lead: "1日1組限定。建物の2階をまるごと貸切にし、キッチン・和室・ヒノキ風呂を自由に。シェフ・鈴木将が目の前で11皿の発酵のコースをつくります。",
       cta: "予約をリクエスト",
+      pressH: "なぜ今、HAKKO HOUSE が世界で注目されているのか",
+      press1: "2026年10月、ナショナル ジオグラフィックは「Best of the World 2027（2027年に行くべき世界の旅行先25選）」に、日本から唯一、新潟県を選びました。評価されたのは何世紀も続く発酵の伝統。その中心として紹介されたのが HAKKO HOUSE とシェフ・鈴木将です。",
+      press2: "記事の原文はこちら：",
+      l1: "新潟の紹介文で HAKKO HOUSE と鈴木将の11皿のコースを紹介",
+      l2: "長岡の Hakkō House と発酵の散策路「発酵トリップ」を紹介",
+      l3: "選出の解説記事（HAKKO HOUSE で調理する鈴木の写真つき）",
       aboutEy: "HAKKO HOUSE", aboutH: "雪国・新潟に暮らすように泊まる",
       about1: "HAKKO HOUSE は、新潟県長岡市にある1日1組限定の一棟貸切の宿です。越後杉の階段、小国和紙の和室、県内でつくられた調理道具まで、この土地の日常の文化を感じられるものを集めました。",
       about2: "海・山・川、そして「雪」が新潟の食をかたちづくってきました。味噌、醤油、麹、日本酒——長い冬から生まれた発酵の文化を、その土地で味わう。私たちはそれを「ジオ・ガストロノミー」と呼んでいます。",
       fGroup: "ご予約", fGroupV: "1日1組（2階を貸切）", fGuests: "定員", fGuestsV: "最大7名", fIn: "チェックイン", fOut: "チェックアウト", fOutV: "〜10:00",
       chefEy: "シェフ", chefH: "鈴木 将（すずき しょう）",
-      chef1: "SUZU GROUP のオーナーシェフ。長岡で20年、飲食店を営んできました。HAKKO HOUSE のカウンターで、食材や生産者の物語を話しながら料理をお出しします。",
+      chef1: "SUZU GROUP のオーナーシェフ。長岡で20年、飲食店を営んできました。HAKKO HOUSE ではカウンターに立ち、食材・生産者・日本酒の物語を話しながら料理をお出しします。",
       chefPoints: [
-        "<strong>ナショナル ジオグラフィックで紹介。</strong>「Best of the World 2027」で、何世紀も続く発酵文化が評価され新潟県が日本から唯一選ばれた記事の中で、HAKKO HOUSE のシェフとして紹介されました。",
-        "<strong>発酵の専門家。</strong>自身のブランド「SHO SUZUKI NIIGATA」で、玄米塩麹・あごだし醤油・酒粕のヴィーガンチーズ・甘酒調味料などを製造。ディナーにもキッチンにも使われています。",
-        "<strong>地域とのつながり。</strong>SUZU GROUP は飲食・観光・教育・製造・宿泊など13店舗を展開し、新潟の農家・漁師・味噌蔵・酒蔵と直接つながっています。",
-        "<strong>目の前で仕上げるおまかせコース。</strong>13〜15品・約2.5時間。新潟のヴィンテージ日本酒・熟成酒のペアリングも選べます。"
+        "<strong>ナショナル ジオグラフィックが紹介。</strong>「Best of the World 2027」の新潟の紹介文で、旬・山菜・発酵を生かした11皿のコースと、シェフが特別に依頼した地酒とのペアリングが紹介されました。",
+        "<strong>料理人であり、発酵のつくり手。</strong>自身のブランド「SHO SUZUKI NIIGATA」で玄米塩麹・あごだし醤油・酒粕のヴィーガンチーズ・甘酒調味料を製造。ディナーにも使われています。",
+        "<strong>発酵のまち全体がネットワーク。</strong>SUZU GROUP は飲食・観光・教育・製造・宿泊など13店舗を展開。発酵トリップ沿いの店も多く、味噌蔵・酒蔵・農家と直接つながっています。",
+        "<strong>ふだんは入れない場所へ。</strong>パートナーの協力で、蔵の特別見学や雪室テイスティング、ワークショップを宿泊に組み合わせられます。"
       ],
       chefQ: "「その土地の人にとっての日常こそ、旅する人にとっての最高の贅沢。」",
       plansEy: "Plans", plansH: "プランを選ぶ",
-      plansNote: "どのプランも1泊2日・一棟貸切・新潟らしい朝食セット（セルフサービス）付きです。料金は人数・内容によって変わるため、施設からのメールで確定します。",
+      plansNote: "どのプランも1泊2日・2階貸切・新潟らしい朝食セット（セルフ）付き。料金は4名様でのお一人様料金です。1〜3名様は料金を調整し、メールでお知らせします。",
+      expEy: "Experiences", expH: "発酵のまちを、宿泊にプラス",
+      exp1: "味噌蔵・酒蔵・スノーフード長岡のネットワークと一緒につくった体験プログラムです。宿泊に追加することも、体験だけのリクエストもできます。料金はお一人様（税込）。各パートナーの受入れを確認してご案内します。",
       spaceEy: "The space", spaceH: "2階をまるごと、あなただけに",
       space1: "越後杉で仕立てた階段を上がると、新潟にちなんだアイテムを詰め込んだモニュメントがお出迎え。家の中心はキッチンです。滞在中はご自由にお使いください。",
       bookEy: "Booking", bookH: "予約をリクエストする",
@@ -330,61 +403,129 @@
         ["施設のルール", "ご予約の方以外はご利用いただけません（超過1名につき20,000円）。室内は禁煙（発覚時1日10,000円）。住宅地のため夜間はお静かにお願いします。"],
         ["アレルギー等", "ディナーはおまかせコースです。アレルギーや食事制限はリクエスト時にお知らせください。"]
       ],
-      floatT: "1日1組・最大7名", floatS: "シェフズテーブルの宿",
-      f1: "プランを選ぶ", f2: "チェックイン日", f3: "泊数・人数", f4: "ご夕食とオプション", f5: "ご連絡先",
+      floatT: "1日1組・最大7名", floatS: "ナショジオ掲載シェフの宿",
+      f1: "プランを選ぶ", f2: "日付", f3: "泊数・人数", f4: "ご夕食とオプション", f5: "ご連絡先", fx: "体験プログラム",
+      onlyExp: "体験のみ（宿泊なし）", onlyExpS: "下の体験を選んで、希望日を入れてください",
       nights: "泊数", guests: "人数", maxG: "最大7名様", n1: "泊", nN: "泊", g1: "名", gN: "名",
+      pairG: "日本酒ペアリング", pairS: "お一人様 +10,000円", pairInc: "このプランはペアリング込みです。",
       dateNote: function (c) { return "チェックイン " + c.checkin + "〜18:00／チェックアウト 〜" + c.checkout + "。Webでは " + fmt(c.first) + " 〜 " + fmt(c.last) + " のリクエストを承ります。"; },
+      dateNoteX: "ご希望日です。各パートナーに確認してご案内します。",
       notAvail: function (d) { return fmt(d) + " の夜はご予約いただけません。日付を変えてお試しください。"; },
       outRange: "この日はWebでご予約いただけません。別の日をお選びください。",
       avail: function (a, b, n) { return fmt(a) + " 〜 " + fmt(b) + "（" + n + "泊）はリクエストいただけます。施設からのメールで確定します。"; },
-      dinner: "ご夕食の開始時間", dinnerNone: "夕食なし／あとで決める", pairing: "日本酒ペアリングを追加（8〜10杯・別料金）",
+      dinner: "ご夕食の開始時間", dinnerNone: "夕食なし／あとで決める",
+      noExp: "まだ体験は追加されていません。上の体験の「追加」を押してください。", addExp: "追加", added: "追加済み ✓", sameDay: "予約不要・当日 6SUBI へ",
       name: "代表者名", email: "メールアドレス", phone: "電話番号", country: "お住まいの国・地域", note: "アレルギー・食事制限・到着時間・ご質問など",
       notePh: "例：1名ベジタリアン／16時ごろ到着予定", req: "必須",
       check: "内容を確認する", back: "← 入力に戻る", send: "予約リクエストを送信", sending: "送信しています…",
-      cPlan: "プラン", cDates: "日程", cGuests: "人数", cDinner: "ご夕食", cPair: "日本酒ペアリング", cName: "代表者", cEmail: "メール", cPhone: "電話", cCountry: "国・地域", cNote: "ご要望", yes: "希望する", noDinner: "未定",
-      priceNote: "表示の料金は目安です。確定した料金は施設からのメールでお知らせします。",
+      cPlan: "プラン", cDates: "日程", cGuests: "人数", cDinner: "ご夕食", cPair: "日本酒ペアリング", cExp: "体験", cName: "代表者", cEmail: "メール", cPhone: "電話", cCountry: "国・地域", cNote: "ご要望", noDinner: "未定",
+      est: "料金の目安", estNote: "目安です（税込）。確定した料金はメールでお知らせします。", estAsk: "1〜3名様は料金を調整してメールでお見積りします。", estMulti: "目安は1泊目の料金です。2泊目以降はメールでお見積りします。",
       doneT: "予約リクエストを受け付けました", doneS: "まだご予約は確定していません。空き状況・料金・お支払い方法を施設からメールでお知らせします。",
       doneM: function (e) { return "受付内容を " + e + " にお送りしました。届かない場合は迷惑メールフォルダをご確認いただくか、hakkohouse@suzugroup.com までご連絡ください。"; },
       errLoad: "予約フォームを読み込めませんでした。", retry: "もう一度読み込む", errSend: "送信できませんでした。通信状況を確かめて、もう一度お試しください。",
-      vName: "代表者名を入れてください。", vEmail: "メールアドレスを正しく入れてください。", vPhone: "電話番号を入れてください。",
+      vName: "代表者名を入れてください。", vEmail: "メールアドレスを正しく入れてください。", vPhone: "電話番号を入れてください。", vExp: "体験を1つ以上追加してください。",
       closed: "ただいまWebでのご予約受付を停止しています。0258-24-8677 または hakkohouse@suzugroup.com までお問い合わせください。", none: "Web予約は準備中です。0258-24-8677 または hakkohouse@suzugroup.com までお問い合わせください。",
-      from: function (p) { return "1泊 " + p.toLocaleString("ja-JP") + "円〜（4名様）"; }, ask: "料金はお問い合わせください"
+      ask: "料金はお問い合わせください", pp: "／名", incl: "プランの内容", valueH: "HAKKO HOUSE だけの価値",
+      yen: function (n) { return Number(n).toLocaleString("ja-JP") + "円"; }
     }
   };
 
   var PLANS = {
-    P1: { imgs: [0, 1, 2, 3, 4, 5, 6, 7, 8], dinner: true, pairing: true,
-      en: { tag: "Signature", name: "Private Chef’s Dinner Stay — Taste the Terroir", desc: "Our signature plan. Chef Suzuki cooks a geo-gastronomy course in the house kitchen, right in front of you, telling the story behind each ingredient.",
-        items: ["Dinner: HAKKO HOUSE geo-gastronomy course, 13–15 dishes incl. dessert, about 2.5 hours, chef’s omakase (from 17:00)", "Optional sake pairing: 8–10 glasses of vintage and aged Niigata sake", "Breakfast: self-serve Niigata set — rice-flour bread, seasonal salad, potage or miso soup, amazake butter, fruit sauce", "Children’s plate available as an add-on"] },
-      ja: { tag: "おすすめ", name: "【地域の風土を味わう】プライベートディナー付き宿泊プラン", desc: "シェフが施設のキッチンで、食材の物語を話しながら目の前で調理・サーブする「ジオ・ガストロノミー体験コース」付きのプランです。",
-        items: ["ご夕食：HAKKO HOUSE ジオ・ガストロノミー体験コース（13〜15品・デザート込み・約2.5時間・おまかせ／17:00以降）", "オプション：新潟のヴィンテージ日本酒・熟成酒のペアリング（8〜10杯）", "ご朝食：県内産米粉の自家製パン、旬野菜のサラダ、ポタージュまたは味噌汁、甘酒バターなどの朝食セット（セルフ）", "お子様プレートの追加可"] } },
-    P2: { imgs: [9, 10, 11, 12, 13], dinner: true, pairing: false,
-      en: { tag: "Fermentation tour", name: "Mishima Fermentation Walk", desc: "Stay at HAKKO HOUSE, then join a guided morning in the old Mishima town, home to Yanagi Jozo, a miso brewery with over 130 years of history.",
-        items: ["Day 2: pick-up at HAKKO HOUSE around 10:00 → Mishima area → YANAGI MISO MUSEUM tour with a fermentation lunch → JR Nagaoka Station around 12:30", "Dinner not included: cook in the guest kitchen, or add the chef’s geo-gastronomy course or the Chiibou robata course", "Breakfast: self-serve Niigata set"] },
-      ja: { tag: "発酵まち歩き", name: "三島 発酵まち歩きプラン［1泊2日］", desc: "創業130年以上の味噌蔵「柳醸造」を中心に、発酵の文化が根付く旧三島町をアテンド付きで巡るプランです。",
-        items: ["2日目：10:00ごろお出迎え → 三島エリア → YANAGI MISO MUSEUM 見学ツアー（発酵ランチ付き）→ 12:30ごろ JR長岡駅へ", "ご夕食は含まれません：キッチンで自由に調理、またはオプションでジオ・ガストロノミーコース／ちぃぼうコースを追加", "ご朝食：朝食セット（セルフ）"] } },
-    P3: { imgs: [14], dinner: true, pairing: false,
-      en: { tag: "Robata dinner", name: "Robata Dinner Stay at Chiibou", desc: "Dinner at “Echigo Robata & Snow Country Sake Chiibou”, the local favourite on the ground floor, known for robata grill and a wide range of Niigata sake.",
-        items: ["Dinner: Chiibou course, 12–14 dishes incl. dessert, about 2 hours (from 17:00) — seasonal vegetable dip, Niigata appetisers, sashimi from Teradomari port, Yamakoshi wagyu and vegetables on the robata, freshly cooked rice", "Breakfast: self-serve Niigata set", "Menu changes with the season"] },
-      ja: { tag: "炉ばたディナー", name: "【越後炉ばたを味わう】レストランディナー付き宿泊プラン", desc: "ご夕食は施設1階の「越後炉ばたと雪国地酒 ちぃぼう」で。炉ばた焼きと豊富な地酒で地元に愛されるお店のコースです。",
-        items: ["ご夕食：ちぃぼうコース（12〜14品・デザート込み・約2時間／17:00以降）季節野菜のディップサラダ、新潟前菜盛り合わせ、寺泊港のお刺身、山古志和牛と野菜の炉ばた焼き、炊き立てごはん など", "ご朝食：朝食セット（セルフ）", "季節・仕入れにより内容が変わります"] } }
+    P1: { imgs: [0, 1, 2, 3, 4, 5, 6, 7, 8], dinner: true, pairing: "option",
+      en: { tag: "Signature · As featured in National Geographic", name: "Chef’s Table Stay with Sho Suzuki",
+        desc: "The experience National Geographic wrote about. Chef Suzuki cooks his geo-gastronomy course in the house kitchen, right in front of you, and stays at the counter to tell the story behind every dish and sake.",
+        value: ["Chef Sho Suzuki cooks and serves in person", "Sake commissioned by the chef, poured with each course (pairing option)", "Fermentation tasting of SHO SUZUKI NIIGATA koji products", "The whole floor and chef’s kitchen are yours until 10:00 the next day"],
+        items: ["Dinner: 11-course geo-gastronomy omakase with seasonal, foraged and fermented Niigata food, about 2.5 hours (from 17:00)", "Sake pairing (option): 8–10 glasses of vintage and aged Niigata sake", "Breakfast: self-serve Niigata set — rice-flour bread, seasonal salad, potage or miso soup, amazake butter, fruit sauce", "Children’s plate available as an add-on"] },
+      ja: { tag: "おすすめ・ナショジオ掲載", name: "シェフズテーブル宿泊プラン（鈴木将）",
+        desc: "ナショナル ジオグラフィックが紹介した体験そのもの。シェフ・鈴木将が施設のキッチンで、料理と地酒の物語を話しながら目の前でジオ・ガストロノミーのコースを仕上げます。",
+        value: ["シェフ・鈴木将本人が調理・サーブ", "シェフが特別に依頼した地酒を一皿ごとに（ペアリング）", "SHO SUZUKI NIIGATA の麹製品のテイスティング", "翌朝10時まで2階とキッチンを貸切"],
+        items: ["ご夕食：旬・山菜・発酵の新潟の食材による11皿のジオ・ガストロノミーおまかせコース（約2.5時間／17:00以降）", "日本酒ペアリング（オプション）：新潟のヴィンテージ日本酒・熟成酒 8〜10杯", "ご朝食：県内産米粉の自家製パン、旬野菜のサラダ、ポタージュまたは味噌汁、甘酒バターなどの朝食セット（セルフ）", "お子様プレートの追加可"] } },
+    P4: { imgs: [7, 3, 1], dinner: true, pairing: "included",
+      en: { tag: "Sake journey", name: "Sake Brewery & Chef’s Table Stay",
+        desc: "Meet at JR Nagaoka Station with your guide, visit Aoi Shuzo sake brewery for a tour and tasting, then check in for Chef Suzuki’s fermentation dinner with sake pairing.",
+        value: ["Guided brewery visit and tasting at Aoi Shuzo", "Personal attendant from the station", "Chef’s dinner with sake pairing included"],
+        items: ["Day 1: meet at JR Nagaoka Station → Aoi Shuzo brewery tour and tasting → check in → fermentation dinner with sake pairing", "Day 2: breakfast, check-out", "Brewery visits may change with the brewing schedule"] },
+      ja: { tag: "酒蔵めぐり", name: "葵酒造見学＆シェフズテーブル宿泊プラン",
+        desc: "JR長岡駅でアテンドがお出迎え。葵酒造で見学・試飲をしたあと HAKKO HOUSE にチェックインし、シェフの発酵ディナーをペアリング付きで。",
+        value: ["葵酒造の見学・試飲", "駅からのアテンド", "シェフのディナーとペアリング込み"],
+        items: ["1日目：JR長岡駅集合 → 葵酒造 見学・試飲 → チェックイン → 発酵ディナー＆ペアリング", "2日目：朝食・チェックアウト", "仕込みの状況により見学内容が変わる場合があります"] } },
+    P2: { imgs: [9, 10, 11, 12, 13], dinner: true, pairing: "option",
+      en: { tag: "Fermentation tour", name: "Mishima Fermentation Walk",
+        desc: "Stay at HAKKO HOUSE, then join a guided morning in the old Mishima town, home to Yanagi Jozo, a miso brewery with over 130 years of history.", value: [],
+        items: ["Day 2: pick-up at HAKKO HOUSE around 10:00 → Mishima area → YANAGI MISO MUSEUM tour with a fermentation lunch → JR Nagaoka Station around 12:30", "Dinner not included: cook in the guest kitchen, or add the chef’s course", "Breakfast: self-serve Niigata set"] },
+      ja: { tag: "発酵まち歩き", name: "三島 発酵まち歩きプラン［1泊2日］",
+        desc: "創業130年以上の味噌蔵「柳醸造」を中心に、発酵の文化が根付く旧三島町をアテンド付きで巡るプランです。", value: [],
+        items: ["2日目：10:00ごろお出迎え → 三島エリア → YANAGI MISO MUSEUM 見学ツアー（発酵ランチ付き）→ 12:30ごろ JR長岡駅へ", "ご夕食は含まれません：キッチンで自由に調理、またはシェフのコースを追加", "ご朝食：朝食セット（セルフ）"] } },
+    P3: { imgs: [14], dinner: true, pairing: "",
+      en: { tag: "Robata dinner", name: "Robata Dinner Stay at Chiibou",
+        desc: "Dinner at “Echigo Robata & Snow Country Sake Chiibou”, the local favourite on the ground floor, known for robata grill and a wide range of Niigata sake.", value: [],
+        items: ["Dinner: Chiibou course, 12–14 dishes incl. dessert, about 2 hours (from 17:00) — seasonal vegetable dip, Niigata appetisers, sashimi from Teradomari port, Yamakoshi wagyu and vegetables on the robata, freshly cooked rice", "Breakfast: self-serve Niigata set"] },
+      ja: { tag: "炉ばたディナー", name: "【越後炉ばたを味わう】レストランディナー付き宿泊プラン",
+        desc: "ご夕食は施設1階の「越後炉ばたと雪国地酒 ちぃぼう」で。炉ばた焼きと豊富な地酒で地元に愛されるお店のコースです。", value: [],
+        items: ["ご夕食：ちぃぼうコース（12〜14品・約2時間／17:00以降）季節野菜のディップサラダ、新潟前菜盛り合わせ、寺泊港のお刺身、山古志和牛と野菜の炉ばた焼き、炊き立てごはん など", "ご朝食：朝食セット（セルフ）"] } }
   };
+  var ORDER = ["P1", "P4", "P2", "P3"];
+  function priceRows(id) {
+    var y = t("yen"), pp = t("pp");
+    if (id === "P1") return [[L === "ja" ? "シェフのディナー（11皿）" : "Chef’s dinner (11 courses)", y(PRICE.dinner) + pp], [L === "ja" ? "宿泊（2階貸切・朝食付き）" : "Stay (whole floor, breakfast)", y(PRICE.stay) + pp], [L === "ja" ? "日本酒ペアリング（オプション）" : "Sake pairing (option)", "+" + y(PRICE.pairing) + pp]];
+    if (id === "P4") return [[L === "ja" ? "蔵見学・アテンド・ディナー・ペアリング・宿泊" : "Brewery tour, guide, dinner, sake pairing & stay", y(PRICE.brewery) + pp]];
+    return null;
+  }
+  function estimate() {
+    if (S.item === "__exp") return null;
+    var n = S.people;
+    if (S.item === "P1") return n >= PRICE.regular ? (PRICE.dinner + PRICE.stay) * n + PRICE.pairing * S.pairN : -1;
+    if (S.item === "P4") return n >= PRICE.regular ? PRICE.brewery * n : -1;
+    return null;
+  }
+
+  var EXPS = [
+    { id: 1, area: "Settaya", img: null, sameDay: true, price: 3000,
+      en: ["Settaya Fermentation Hopping Walk", "90–120 min", "Pick up a map and tips at 6SUBI, then stroll the historic brewery street of Settaya at your own pace, with one tasting each at two partner breweries."],
+      ja: ["摂田屋 発酵まち歩き・ホッピングツアー", "90〜120分", "6SUBIで地図と見どころを受け取り、蔵の町並みを自由に散策。協力蔵2か所で各1回テイスティング。"] },
+    { id: 2, area: "Settaya", img: null, price: 5000, min: 2,
+      en: ["Niigata Rice Onigiri Workshop", "60–90 min · from 2 guests · book 3 days ahead", "Shape two kinds of onigiri from Niigata rice, wrap them in bamboo leaf, and enjoy them with miso soup and tea at 6SUBI."],
+      ja: ["新潟米のおむすびワークショップ", "60〜90分・2名〜・3日前までに予約", "新潟米で具材の異なるおむすびを2種類握り、竹皮で包む。味噌汁とお茶と一緒に（会場：6SUBI）。"] },
+    { id: 3, area: "Settaya", img: null, price: 30000, min: 4,
+      en: ["Twilight Fermentation Walk & WILLOW HOUSE Dinner", "3–4 hours · from 4 guests", "A 30-minute guided walk around Koshi no Murasaki and the WILLOW HOUSE garden at dusk, then a wood-fire and fermentation dinner with drink pairing."],
+      ja: ["夕暮れの発酵まち歩き＆WILLOW HOUSEディナー", "3〜4時間・4名〜", "夕暮れの越のむらさき周辺と WILLOW HOUSE の庭を約30分案内。その後、薪火と発酵のディナーをペアリング付きで。"] },
+    { id: 4, area: "Mishima", img: 10, price: 8000,
+      en: ["YANAGI MISO MUSEUM Premium Experience", "about 2 hours", "Tour the Yanagi Jozo miso brewery, compare misos side by side, and enjoy a shojin meal centred on Yanagi “sennen” tofu with Mishima sake."],
+      ja: ["YANAGI MISO MUSEUM プレミアム体験", "約120分", "柳醸造の味噌蔵を見学し、味噌を食べ比べ。やなぎ千年とうふの精進御膳を三島のお酒と。"] },
+    { id: 5, area: "Mishima", img: 12, price: 15000, min: 4,
+      en: ["Old Highway: Water & Fermentation History Tour", "half day incl. meal · from 4 guests", "Walk Mishima’s old highway, the Shimizu Jizo spring and sake-brewery quarter with a guide, ending at the miso museum with a shojin meal and Mishima sake."],
+      ja: ["旧街道・水と発酵の歴史を巡るツアー", "食事込み・4名〜", "ガイドと三島の旧街道や清水地蔵、酒蔵周辺を巡り、味噌ミュージアム見学と精進御膳を三島のお酒と。"] },
+    { id: 6, area: "Mishima", img: 11, price: 15000,
+      en: ["History Museum & YANAGI MISO MUSEUM", "2–2.5 hours", "Learn about life in old Mishima at the local history museum, walk to Yanagi Jozo for the miso museum, and finish with a shojin meal."],
+      ja: ["歴史資料館＆YANAGI MISO MUSEUM", "120〜150分", "歴史資料館で三島の暮らしを学び、徒歩で柳醸造へ。味噌ミュージアム見学の後、精進御膳を。"] },
+    { id: 7, area: "Kita-Nagaoka", img: null, price: 15000, min: 4, priv: 60000,
+      en: ["Snow Room (Yukimuro) Visit & Aged Tasting", "about 60 min · from 4 guests (2–3 guests: private ¥60,000 per group)", "See the HAKKO gallery and a working yukimuro snow-storage room, then taste snow-aged foods, fermented and distilled drinks and aged sake."],
+      ja: ["雪室見学と発酵・熟成テイスティング", "約60分・4名〜（2〜3名は貸切1組60,000円）", "白庫（HAKKO）のギャラリーと雪室を見学し、雪室熟成品、発酵・蒸留ドリンク、熟成日本酒を味わう。"] },
+    { id: 8, area: "Kita-Nagaoka", img: null, price: 10000, min: 4, priv: 40000,
+      en: ["Snow-Country Wild Herb Distillation Workshop", "about 90 min · from 4 guests (2–3 guests: private ¥40,000 per group)", "Distil wild herbs that grow in snow country and compare their aromas before and after distillation."],
+      ja: ["雪国の野草蒸留ワークショップ", "約90分・4名〜（2〜3名は貸切1組40,000円）", "雪国に育つ野草で蒸留を体験し、蒸留前後の香りの違いを比べる。"] },
+    { id: 9, area: "Kita-Nagaoka", img: null, price: 30000, min: 4, priv: 120000,
+      en: ["SNOW FOOD Local Cooking Workshop", "about 2.5 hours · from 4 guests (2–3 guests: private ¥120,000 per group)", "Learn snow-country preservation and fermentation at the HAKKO gallery, cook a seasonal local dish with an instructor, then eat it with sake."],
+      ja: ["SNOW FOOD 郷土料理ワークショップ", "約2時間半・4名〜（2〜3名は貸切1組120,000円）", "白庫のギャラリーで雪国の保存・発酵文化を学び、講師と季節の郷土料理をつくって、お酒と一緒に味わう。"] }
+  ];
+  function expName(id) { var e = EXPS.filter(function (x) { return x.id === id; })[0]; return e ? e[L][0] : ""; }
+  function expNameJa(id) { var e = EXPS.filter(function (x) { return x.id === id; })[0]; return e ? e.ja[0] : ""; }
 
   var ROOMS = {
-    en: [[1, "Kitchen & counter", "The heart of the house. Professional and home tools made in Niigata, a sake cellar, a shichirin charcoal grill, and Niigata seasonings including SUZU GROUP’s own koji products — free to use."],
-      [4, "Kame (Turtle) room", "A pure Japanese tatami room finished with Oguni washi paper. Three single futons are laid here for larger groups."],
-      [0, "Tsuru (Crane) room", "The bedroom mixes Japanese and Western style: two double beds on a raised tatami floor, plus a desk and lamp."],
-      [2, "Hinoki bath & two toilets", "A bright bathroom made of hinoki cypress with Niigata bath salts, and two toilets for groups."]],
-    ja: [[1, "キッチン・カウンター", "家の中心。県内でつくられた家庭用からプロ用の調理器具、日本酒セラー、七輪、新潟の調味料や SUZU GROUP の麹製品まで、ご自由にお使いいただけます。"],
-      [4, "亀の間", "昔ながらの畳と小国和紙の純和室。複数名のときは敷布団（シングル）を敷いてご就寝いただきます。"],
-      [0, "鶴の間", "和と洋をミックスした寝室。一段上がった畳にダブルベッド2台、机とテーブルランプも。"],
-      [2, "ヒノキ風呂・お手洗い2つ", "ヒノキ仕立ての明るいお風呂に新潟の入浴剤。お手洗いは2つあります。"]]
+    en: [["Kitchen & counter", "The heart of the house. Professional and home tools made in Niigata, a sake cellar, a shichirin charcoal grill, and Niigata seasonings including SUZU GROUP’s own koji products — free to use."],
+      ["Kame (Turtle) room", "A pure Japanese tatami room finished with Oguni washi paper. Three single futons are laid here for larger groups."],
+      ["Tsuru (Crane) room", "The bedroom mixes Japanese and Western style: two double beds on a raised tatami floor, plus a desk and lamp."],
+      ["Hinoki bath & two toilets", "A bright bathroom made of hinoki cypress with Niigata bath salts, and two toilets for groups."]],
+    ja: [["キッチン・カウンター", "家の中心。県内でつくられた家庭用からプロ用の調理器具、日本酒セラー、七輪、新潟の調味料や SUZU GROUP の麹製品まで、ご自由にお使いいただけます。"],
+      ["亀の間", "昔ながらの畳と小国和紙の純和室。複数名のときは敷布団（シングル）を敷いてご就寝いただきます。"],
+      ["鶴の間", "和と洋をミックスした寝室。一段上がった畳にダブルベッド2台、机とテーブルランプも。"],
+      ["ヒノキ風呂・お手洗い2つ", "ヒノキ仕立ての明るいお風呂に新潟の入浴剤。お手洗いは2つあります。"]]
   };
 
   var qs = new URLSearchParams(location.search);
   var L = qs.get("lang") === "ja" || qs.get("lang") === "en" ? qs.get("lang") : ((navigator.language || "").indexOf("ja") === 0 ? "ja" : "en");
   var C = null, view = "form", loadErr = false;
-  var S = { item: "", date: "", nights: 1, people: 2, dinner: "18:00", pairing: false, name: "", email: "", phone: "", country: "", note: "" };
+  var S = { item: "", date: "", nights: 1, people: 4, pairN: 0, dinner: "18:00", tours: [], name: "", email: "", phone: "", country: "", note: "" };
   function $(id) { return document.getElementById(id); }
   function t(k) { return T[L][k]; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -395,13 +536,13 @@
     return dt.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
   }
   function room() { if (!C) return null; for (var i = 0; i < C.rooms.length; i++) if (C.rooms[i].id === S.item) return C.rooms[i]; return null; }
-  function plan(id) { return PLANS[id] || null; }
-  function pText(id) { var p = plan(id); return p ? p[L] : null; }
-  function pName(r) { var x = pText(r.id); return x ? x.name : r.name; }
+  function isExp() { return S.item === "__exp"; }
+  function pName(id) { var p = PLANS[id]; if (p) return p[L].name; var r = C && C.rooms.filter(function (x) { return x.id === id; })[0]; return r ? r.name : id; }
+  function cap() { var r = room(); return r ? r.cap : 7; }
   function blocked() { var r = room(); if (!r || !S.date) return ""; for (var i = 0; i < S.nights; i++) { var d = addDays(S.date, i); if (d > C.last || r.booked.indexOf(d) >= 0) return d; } return ""; }
   function inRange() { return S.date && S.date >= C.first && S.date <= C.last && C.closed.indexOf(S.date) < 0; }
-  function ready() { return !!(room() && inRange() && !blocked()); }
-  function keep() { ["name", "email", "phone", "country", "note"].forEach(function (k) { var e = $(k); if (e) S[k] = e.value.trim(); }); var d = $("date"); if (d) S.date = d.value; var dn = $("dinnerSel"); if (dn) S.dinner = dn.value; var pr = $("pairing"); if (pr) S.pairing = pr.checked; }
+  function ready() { if (isExp()) return !!(inRange() && S.tours.length); return !!(room() && inRange() && !blocked()); }
+  function keep() { ["name", "email", "phone", "country", "note"].forEach(function (k) { var e = $(k); if (e) S[k] = e.value.trim(); }); var d = $("date"); if (d) S.date = d.value; var dn = $("dinnerSel"); if (dn) S.dinner = dn.value; }
 
   function applyStatic() {
     document.documentElement.lang = L;
@@ -410,25 +551,38 @@
     document.querySelectorAll("[data-img]").forEach(function (e) { e.src = img(+e.dataset.img); });
     $("hero").style.backgroundImage = "url('" + img(0) + "')";
     $("chefPoints").innerHTML = t("chefPoints").map(function (x) { return "<li>" + x + "</li>"; }).join("");
-    $("rooms").innerHTML = ROOMS[L].map(function (r) { return '<div class="room"><div><h3>' + esc(r[1]) + '</h3><p class="muted" style="margin:0">' + esc(r[2]) + '</p></div></div>'; }).join("");
+    $("rooms").innerHTML = ROOMS[L].map(function (r) { return '<div class="room"><h3>' + esc(r[0]) + '</h3><p class="muted" style="margin:0">' + esc(r[1]) + '</p></div>'; }).join("");
     $("policy").innerHTML = t("policy").map(function (p) { return "<dt>" + esc(p[0]) + "</dt><dd>" + esc(p[1]) + "</dd>"; }).join("");
-    renderPlans();
+    renderPlans(); renderExps();
   }
 
-  function priceText(id) {
-    var r = C && C.rooms.filter(function (x) { return x.id === id; })[0];
-    return r && r.price ? t("from")(r.price) : t("ask");
-  }
   function renderPlans() {
-    $("planCards").innerHTML = ["P1", "P2", "P3"].map(function (id) {
-      var p = PLANS[id], x = p[L];
+    var ids = ORDER.filter(function (id) { return !C || C.rooms.some(function (r) { return r.id === id; }); });
+    $("planCards").innerHTML = ids.map(function (id) {
+      var p = PLANS[id], x = p[L], rows = priceRows(id);
       return '<article class="plan"><div class="gal">' + p.imgs.map(function (i) { return '<img src="' + img(i) + '" alt="" loading="lazy">'; }).join("") + '</div>' +
-        '<div class="body"><span class="tag">' + esc(x.tag) + '</span><h3>' + esc(x.name) + '</h3><p class="price">' + esc(priceText(id)) + '</p><p>' + esc(x.desc) + '</p>' +
-        '<details><summary>' + (L === "ja" ? "プランの内容" : "What’s included") + '</summary><ul>' + x.items.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + '</ul></details>' +
+        '<div class="body"><span class="tag">' + esc(x.tag) + '</span><h3>' + esc(x.name) + '</h3>' +
+        (rows ? '<table class="price-tbl">' + rows.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join("") + '</table><p class="muted" style="margin:0 0 8px">' + esc(L === "ja" ? "4名様での料金です。1〜3名様は調整してお見積りします。" : "Based on 4 guests. For 1–3 guests we quote an adjusted price.") + '</p>' : '<p class="price">' + esc(t("ask")) + '</p>') +
+        '<p>' + esc(x.desc) + '</p>' +
+        (x.value.length ? '<div class="value"><b>' + esc(t("valueH")) + '</b><ul>' + x.value.map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + '</ul></div>' : '') +
+        '<details><summary>' + esc(t("incl")) + '</summary><ul>' + x.items.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + '</ul></details>' +
         '<button type="button" class="go pick" data-pick="' + id + '">' + esc(t("cta")) + '</button></div></article>';
     }).join("");
     document.querySelectorAll("[data-pick]").forEach(function (b) { b.onclick = function () { keep(); S.item = b.dataset.pick; view = "form"; render(); $("book").scrollIntoView(); }; });
   }
+
+  function renderExps() {
+    $("expCards").innerHTML = EXPS.map(function (e) {
+      var x = e[L], on = S.tours.indexOf(e.id) >= 0;
+      return '<div class="exp">' + (e.img !== null ? '<img src="' + img(e.img) + '" alt="" loading="lazy">' : '') +
+        '<span class="area">' + esc(e.area) + '</span><h3>' + esc(x[0]) + '</h3><p class="meta">' + esc(x[1]) + '</p><p style="margin-bottom:6px">' + esc(x[2]) + '</p>' +
+        '<p style="margin:0"><strong>' + esc(t("yen")(e.price)) + esc(t("pp")) + (e.id === 7 ? (L === "ja" ? "〜" : "+") : "") + '</strong></p>' +
+        (e.sameDay ? '<p class="muted" style="margin:6px 0 0">' + esc(t("sameDay")) + '</p>' :
+          '<button type="button" class="go add" data-exp="' + e.id + '" aria-pressed="' + on + '">' + esc(on ? t("added") : t("addExp")) + '</button>') + '</div>';
+    }).join("");
+    document.querySelectorAll("[data-exp]").forEach(function (b) { b.onclick = function () { keep(); toggleExp(+b.dataset.exp); renderExps(); render(); }; });
+  }
+  function toggleExp(id) { var i = S.tours.indexOf(id); if (i >= 0) S.tours.splice(i, 1); else S.tours.push(id); }
 
   function load() {
     fetch(API + "?api=hakko", { credentials: "omit", redirect: "follow" })
@@ -446,35 +600,47 @@
     if (view === "confirm") return renderConfirm();
     if (view === "done") return;
     var h = '<h4><span class="stepn">1</span>' + esc(t("f1")) + '</h4><div class="chips">';
-    C.rooms.forEach(function (r) { h += '<button type="button" class="chip" data-item="' + esc(r.id) + '" aria-pressed="' + (S.item === r.id) + '"><b>' + esc(pName(r)) + '</b><small>' + esc(priceText(r.id)) + '</small></button>'; });
-    h += '</div>';
-    var r = room();
-    if (r) {
+    ORDER.forEach(function (id) { if (!C.rooms.some(function (r) { return r.id === id; })) return; var rows = priceRows(id);
+      h += '<button type="button" class="chip" data-item="' + id + '" aria-pressed="' + (S.item === id) + '"><b>' + esc(pName(id)) + '</b><small>' + esc(rows ? rows[0][1] + (id === "P1" ? " + " + rows[1][1] : "") : t("ask")) + '</small></button>'; });
+    h += '<button type="button" class="chip" data-item="__exp" aria-pressed="' + isExp() + '"><b>' + esc(t("onlyExp")) + '</b><small>' + esc(t("onlyExpS")) + '</small></button></div>';
+    if (S.item) {
       h += '<h4><span class="stepn">2</span>' + esc(t("f2")) + '</h4><input id="date" type="date" min="' + C.first + '" max="' + C.last + '" value="' + esc(S.date) + '">';
-      h += '<p class="muted" style="margin-top:8px">' + esc(t("dateNote")(C)) + '</p>';
+      h += '<p class="muted" style="margin-top:8px">' + esc(isExp() ? t("dateNoteX") : t("dateNote")(C)) + '</p>';
       h += '<h4><span class="stepn">3</span>' + esc(t("f3")) + '</h4><div class="card">' +
-        qty("nights", t("nights"), "", S.nights + " " + (S.nights > 1 ? t("nN") : t("n1")), S.nights <= 1, S.nights >= 14) +
-        qty("people", t("guests"), t("maxG"), S.people + " " + (S.people > 1 ? t("gN") : t("g1")), S.people <= 1, S.people >= r.cap) + '</div>';
+        (isExp() ? '' : qty("nights", t("nights"), "", S.nights + " " + (S.nights > 1 ? t("nN") : t("n1")), S.nights <= 1, S.nights >= 14)) +
+        qty("people", t("guests"), t("maxG"), S.people + " " + (S.people > 1 ? t("gN") : t("g1")), S.people <= 1, S.people >= cap()) + '</div>';
       if (S.date) {
         var b = blocked();
         if (!inRange()) h += '<p class="warn">' + esc(t("outRange")) + '</p>';
         else if (b) h += '<p class="warn">' + esc(t("notAvail")(b)) + '</p>';
-        else h += '<p class="ok">' + esc(t("avail")(S.date, addDays(S.date, S.nights), S.nights)) + '</p>';
+        else if (!isExp()) h += '<p class="ok">' + esc(t("avail")(S.date, addDays(S.date, S.nights), S.nights)) + '</p>';
+      }
+      var p = PLANS[S.item] || {};
+      h += '<h4><span class="stepn">4</span>' + esc(isExp() ? t("fx") : t("f4")) + '</h4>';
+      if (!isExp()) {
+        h += '<label for="dinnerSel">' + esc(t("dinner")) + '</label><select id="dinnerSel">';
+        var opts = ["17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00"];
+        if (S.item === "P2") opts = [""].concat(opts);
+        opts.forEach(function (o) { h += '<option value="' + o + '"' + (S.dinner === o ? " selected" : "") + '>' + (o ? o : esc(t("dinnerNone"))) + '</option>'; });
+        h += '</select>';
+        if (p.pairing === "option") h += '<div class="card" style="margin-top:12px">' + qty("pairN", t("pairG"), t("pairS"), S.pairN + " " + (S.pairN > 1 ? t("gN") : t("g1")), S.pairN <= 0, S.pairN >= S.people) + '</div>';
+        if (p.pairing === "included") h += '<p class="ok">' + esc(t("pairInc")) + '</p>';
+      }
+      h += '<p class="muted" style="margin:14px 0 0"><b>' + esc(t("fx")) + '</b></p>';
+      h += S.tours.length ? '<div class="sel">' + S.tours.map(function (id) { return '<span>' + esc(expName(id)) + ' <button type="button" data-rm="' + id + '" aria-label="remove">×</button></span>'; }).join("") + '</div>' : '<p class="muted">' + esc(t("noExp")) + ' <a href="#exps">↑</a></p>';
+      var est = estimate();
+      if (est !== null && S.date) {
+        h += '<div class="est">' + esc(t("est")) + (est > 0 ? '<b>' + esc(t("yen")(est)) + '</b><small>' + esc(t("estNote")) + (S.nights > 1 ? " " + esc(t("estMulti")) : "") + (S.tours.length ? (L === "ja" ? " 体験の料金は別です。" : " Experiences are priced separately.") : "") + '</small>' : '<small style="display:block;margin-top:4px">' + esc(t("estAsk")) + '</small>') + '</div>';
       }
     }
     if (ready()) {
-      var p = plan(S.item) || {};
-      h += '<h4><span class="stepn">4</span>' + esc(t("f4")) + '</h4><label for="dinnerSel">' + esc(t("dinner")) + '</label><select id="dinnerSel">';
-      var opts = ["17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00"];
-      if (S.item === "P2") opts = [""].concat(opts);
-      opts.forEach(function (o) { h += '<option value="' + o + '"' + (S.dinner === o ? " selected" : "") + '>' + (o ? o : esc(t("dinnerNone"))) + '</option>'; });
-      h += '</select>';
-      if (p.pairing) h += '<label class="check"><input type="checkbox" id="pairing"' + (S.pairing ? " checked" : "") + '>' + esc(t("pairing")) + '</label>';
       h += '<h4><span class="stepn">5</span>' + esc(t("f5")) + '</h4>';
       h += field("name", t("name"), "text", "name", true) + field("email", t("email"), "email", "email", true) + field("phone", t("phone"), "tel", "tel", true) + field("country", t("country"), "text", "country-name", false);
       h += '<label for="note">' + esc(t("note")) + '</label><textarea id="note" rows="4" placeholder="' + esc(t("notePh")) + '">' + esc(S.note) + '</textarea>';
       h += '<input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">';
       h += '<p class="msg" id="msg" role="alert"></p><p><button class="go" type="button" id="toConfirm" style="width:100%">' + esc(t("check")) + '</button></p>';
+    } else if (isExp() && S.date && !S.tours.length) {
+      h += '<p class="warn">' + esc(t("vExp")) + '</p>';
     }
     app.innerHTML = h;
     bind();
@@ -483,8 +649,15 @@
   function qty(k, lb, sub, val, minOff, maxOff) { return '<div class="row"><div><b>' + esc(lb) + '</b>' + (sub ? '<br><span class="muted">' + esc(sub) + '</span>' : '') + '</div><div class="qty"><button type="button" data-dec="' + k + '" aria-label="−"' + (minOff ? " disabled" : "") + '>−</button><output>' + esc(val) + '</output><button type="button" data-inc="' + k + '" aria-label="+"' + (maxOff ? " disabled" : "") + '>＋</button></div></div>'; }
 
   function bind() {
-    document.querySelectorAll("#app [data-item]").forEach(function (b) { b.onclick = function () { keep(); S.item = b.dataset.item; if (S.item === "P2") S.dinner = ""; else if (!S.dinner) S.dinner = "18:00"; render(); }; });
-    document.querySelectorAll("#app [data-inc],#app [data-dec]").forEach(function (b) { b.onclick = function () { keep(); var k = b.dataset.inc || b.dataset.dec; S[k] += b.dataset.inc ? 1 : -1; if (S[k] < 1) S[k] = 1; var r = room(); if (k === "people" && r && S[k] > r.cap) S[k] = r.cap; if (k === "nights" && S[k] > 14) S[k] = 14; render(); }; });
+    document.querySelectorAll("#app [data-item]").forEach(function (b) { b.onclick = function () { keep(); S.item = b.dataset.item; if (S.item === "P2") S.dinner = ""; else if (!S.dinner) S.dinner = "18:00"; if (S.people > cap()) S.people = cap(); render(); }; });
+    document.querySelectorAll("#app [data-inc],#app [data-dec]").forEach(function (b) { b.onclick = function () {
+      keep(); var k = b.dataset.inc || b.dataset.dec; S[k] += b.dataset.inc ? 1 : -1;
+      var min = k === "pairN" ? 0 : 1; if (S[k] < min) S[k] = min;
+      if (k === "people" && S[k] > cap()) S[k] = cap();
+      if (k === "nights" && S[k] > 14) S[k] = 14;
+      if (S.pairN > S.people) S.pairN = S.people;
+      render(); }; });
+    document.querySelectorAll("#app [data-rm]").forEach(function (b) { b.onclick = function () { keep(); toggleExp(+b.dataset.rm); renderExps(); render(); }; });
     var d = $("date"); if (d) d.onchange = function () { keep(); render(); };
     var c = $("toConfirm"); if (c) c.onclick = toConfirm;
   }
@@ -499,16 +672,20 @@
     function say(k, id) { m.textContent = t(k); var e = $(id); if (e) e.focus(); }
   }
 
+  function estText() { var e = estimate(); if (e === null) return ""; return e > 0 ? t("yen")(e) : (L === "ja" ? "要お見積り（1〜3名様）" : "Quote (1–3 guests)"); }
   function renderConfirm() {
-    var r = room(), out = addDays(S.date, S.nights);
-    var rows = [[t("cPlan"), pName(r)], [t("cDates"), fmt(S.date) + " → " + fmt(out) + " (" + S.nights + " " + (S.nights > 1 ? t("nN") : t("n1")) + ")"], [t("cGuests"), S.people + " " + (S.people > 1 ? t("gN") : t("g1"))],
-      [t("cDinner"), S.dinner || t("noDinner")]];
-    if (S.pairing) rows.push([t("cPair"), t("yes")]);
+    var rows = [[t("cPlan"), isExp() ? t("onlyExp") : pName(S.item)]];
+    rows.push([t("cDates"), isExp() ? fmt(S.date) : fmt(S.date) + " → " + fmt(addDays(S.date, S.nights)) + " (" + S.nights + " " + (S.nights > 1 ? t("nN") : t("n1")) + ")"]);
+    rows.push([t("cGuests"), S.people + " " + (S.people > 1 ? t("gN") : t("g1"))]);
+    if (!isExp()) rows.push([t("cDinner"), S.dinner || t("noDinner")]);
+    if (S.pairN) rows.push([t("cPair"), S.pairN + " " + (S.pairN > 1 ? t("gN") : t("g1"))]);
+    if (S.tours.length) rows.push([t("cExp"), S.tours.map(expName).join(" / ")]);
+    if (estText()) rows.push([t("est"), estText()]);
     rows.push([t("cName"), S.name], [t("cEmail"), S.email], [t("cPhone"), S.phone]);
     if (S.country) rows.push([t("cCountry"), S.country]);
     if (S.note) rows.push([t("cNote"), S.note]);
     var h = '<h4><span class="stepn">✓</span>' + esc(t("check")) + '</h4><div class="card conf"><dl>' + rows.map(function (x) { return "<dt>" + esc(x[0]) + "</dt><dd>" + esc(x[1]) + "</dd>"; }).join("") + '</dl></div>';
-    h += '<p class="muted" style="margin-top:10px">' + esc(priceText(S.item)) + ' — ' + esc(t("priceNote")) + '</p><p class="muted">' + esc(t("bookNote")) + '</p>';
+    h += '<p class="muted" style="margin-top:10px">' + esc(t("estNote")) + '</p><p class="muted">' + esc(t("bookNote")) + '</p>';
     h += '<p class="msg" id="msg" role="alert"></p><p><button class="go" type="button" id="send" style="width:100%">' + esc(t("send")) + '</button></p><p><button class="ghost" type="button" id="back">' + esc(t("back")) + '</button></p>';
     $("app").innerHTML = h;
     $("back").onclick = function () { view = "form"; render(); };
@@ -518,7 +695,10 @@
   function send() {
     var btn = $("send"), msg = $("msg");
     btn.disabled = true; msg.style.color = "var(--soft)"; msg.textContent = t("sending");
-    var arg = { lang: L, kind: "stay", item: S.item, date: S.date, nights: S.nights, people: S.people, dinner: S.dinner, pairing: S.pairing, name: S.name, email: S.email, phone: S.phone, country: S.country, note: S.note, hp: ($("hp") || {}).value || "" };
+    var e = estimate();
+    var arg = { lang: L, kind: isExp() ? "tour" : "stay", item: isExp() ? "" : S.item, date: S.date, nights: S.nights, people: S.people, dinner: isExp() ? "" : S.dinner,
+      pairingCount: S.pairN, tours: S.tours.map(expNameJa), estimate: e === null ? "" : (e > 0 ? e.toLocaleString("ja-JP") + "円" : "1〜3名のため要見積り"),
+      name: S.name, email: S.email, phone: S.phone, country: S.country, note: S.note, hp: ($("hp") || {}).value || "" };
     fetch(API, { method: "POST", credentials: "omit", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ fn: "hakkoSubmit", arg: arg }) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
@@ -526,7 +706,7 @@
         if (!j || !j.ok || !r) throw new Error("ng");
         if (!r.ok) { btn.disabled = false; msg.style.color = ""; msg.textContent = r.msg || t("errSend"); return; }
         view = "done";
-        $("app").innerHTML = '<div class="card done"><p class="muted">No. ' + esc(r.id) + '</p><p class="big">' + esc(t("doneT")) + '</p><p><strong>' + esc(t("doneS")) + '</strong></p><p>' + esc(pName(room())) + '<br>' + esc(r.when) + '</p><p class="muted">' + esc(t("doneM")(S.email)) + '</p></div>';
+        $("app").innerHTML = '<div class="card done"><p class="muted">No. ' + esc(r.id) + '</p><p class="big">' + esc(t("doneT")) + '</p><p><strong>' + esc(t("doneS")) + '</strong></p><p>' + esc(isExp() ? t("onlyExp") : pName(S.item)) + '<br>' + esc(r.when) + '</p><p class="muted">' + esc(t("doneM")(S.email)) + '</p></div>';
         $("book").scrollIntoView();
       })
       .catch(function () { btn.disabled = false; msg.style.color = ""; msg.textContent = t("errSend"); });
