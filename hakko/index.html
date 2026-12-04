@@ -743,7 +743,7 @@
   applyStatic();
   load();
   var target = qExp ? "exp-" + qExp : qPlan ? "plan-" + qPlan : (location.hash || "").slice(1);
-  if (target) setTimeout(function () { var el = document.getElementById(target); if (el) el.scrollIntoView({ block: "start" }); }, 400);
+  if (target) [400, 1500, 3000].forEach(function (ms) { setTimeout(function () { var el = document.getElementById(target); if (el && Math.abs(el.getBoundingClientRect().top) > 40 && window.scrollY < 50 + (el.offsetTop || 0)) el.scrollIntoView({ block: "start" }); }, ms); });
 })();
 </script>
 </body>
