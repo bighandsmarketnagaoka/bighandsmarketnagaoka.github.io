@@ -1,288 +1,538 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>HAKKO HOUSE ご予約｜宿泊・体験</title>
+<title>HAKKO HOUSE NAGAOKA | Private Chef's Table Stay in Niigata, Japan</title>
+<meta name="description" content="A one-group-a-day private house in Nagaoka, Niigata. Chef Sho Suzuki cooks a geo-gastronomy course of fermentation and Niigata terroir in front of you. Book your stay here.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bighandsmarketnagaoka.github.io/hakko/">
-<meta property="og:title" content="HAKKO HOUSE ご予約｜宿泊・体験">
-<meta property="og:description" content="長岡・HAKKO HOUSE の宿泊と発酵体験のご予約はこちらから。">
-<meta property="og:site_name" content="HAKKO HOUSE｜SUZU GROUP">
-<meta name="twitter:card" content="summary">
+<meta property="og:title" content="HAKKO HOUSE NAGAOKA | Private Chef's Table Stay in Niigata">
+<meta property="og:description" content="One group a day. A whole private floor, a chef's kitchen, and a fermentation-driven dinner by Chef Sho Suzuki.">
+<meta property="og:image" content="https://prd-assets.chillnn.com/_img/public/hotel/1815c60a72e1df/contents/1815e4e2a05d9/1655913897697/1655913897697.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  :root { --paper: #f6f3ec; --ink: #23281f; --soft: #62685c; --line: #dfe0d6; --accent: #5b6f3c; --accent-soft: #eef1e4; --snow: #ffffff; --deep: #2f3a28; --ng: #a33a2a; }
+  :root { --paper: #f5f1e8; --ink: #1f1d1a; --soft: #6b655c; --line: #ddd6c8; --accent: #8a5a2b; --accent-soft: #f1e6d6; --deep: #1c1a17; --ng: #a33a2a; --ok: #4d6b3a; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.75 "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
-  main { max-width: 600px; margin: 0 auto; padding: 0 0 120px; }
-  .hero { background: var(--deep); color: #fff; padding: 30px 20px 24px; text-align: center; }
-  .hero .brand { letter-spacing: .25em; font-size: 12px; opacity: .8; margin: 0; }
-  .hero h1 { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-weight: 600; font-size: 26px; letter-spacing: .08em; margin: 6px 0 2px; line-height: 1.35; }
-  .hero h1 small { display: block; font-size: 14px; letter-spacing: .2em; opacity: .9; margin-top: 4px; }
-  .hero p { font-size: 14px; margin: 12px auto 0; max-width: 30em; opacity: .95; text-align: left; white-space: pre-line; }
-  .wrap { padding: 0 18px; }
-  h2 { font-size: 17px; margin: 28px 0 10px; display: flex; align-items: center; gap: 8px; }
-  h2 .n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; flex: none; }
-  .card { background: var(--snow); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
-  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 20px; }
-  .tab { border: 1.5px solid var(--line); background: #fff; border-radius: 12px; padding: 12px 8px; font: inherit; font-weight: 700; cursor: pointer; color: var(--ink); }
-  .tab small { display: block; font-weight: 400; font-size: 12px; color: var(--soft); }
-  .tab[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .tab[aria-pressed="true"] small { color: #fff; opacity: .9; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip { flex: 1 1 30%; min-width: 96px; border: 1.5px solid var(--line); background: #fff; border-radius: 12px; padding: 10px 8px; font: inherit; cursor: pointer; color: var(--ink); text-align: center; line-height: 1.35; }
-  .chip.wide { flex-basis: 100%; text-align: left; padding: 12px 14px; }
-  .chip b { display: block; font-size: 16px; }
-  .chip small { display: block; font-size: 12px; color: var(--soft); }
-  .chip .desc { display: block; font-size: 13px; color: var(--soft); margin-top: 4px; }
-  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .chip[aria-pressed="true"] small, .chip[aria-pressed="true"] .desc { color: #fff; opacity: .9; }
-  .chip:disabled { opacity: .45; cursor: default; }
-  .day { font-size: 13px; font-weight: 700; margin: 14px 0 6px; color: var(--soft); }
-  .note { font-size: 13px; color: var(--soft); margin: 8px 0 0; }
-  .warn { font-size: 13px; color: var(--ng); background: #f7e8e4; border-radius: 10px; padding: 8px 12px; margin: 8px 0 0; }
-  .ok { font-size: 13px; color: var(--accent); background: var(--accent-soft); border-radius: 10px; padding: 8px 12px; margin: 8px 0 0; }
-  .step { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
-  .step:last-child { border-bottom: 0; }
-  .step .lb { font-weight: 600; }
-  .step .lb small { display: block; font-weight: 400; font-size: 12px; color: var(--soft); }
-  .qty { display: flex; align-items: center; gap: 8px; flex: none; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.8 "Noto Sans JP", system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+  img { display: block; max-width: 100%; }
+  .serif { font-family: "Cormorant Garamond", "Shippori Mincho", serif; }
+  html[lang="ja"] .serif { font-family: "Shippori Mincho", serif; }
+  header.top { position: absolute; top: 0; left: 0; right: 0; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; color: #fff; }
+  header.top .logo { font-weight: 700; letter-spacing: .2em; font-size: 13px; }
+  .lang { display: flex; border: 1px solid rgba(255,255,255,.7); border-radius: 999px; overflow: hidden; }
+  .lang button { background: transparent; color: #fff; border: 0; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: #fff; color: var(--ink); }
+  .hero { position: relative; min-height: 92vh; display: flex; align-items: flex-end; color: #fff; background: #222 center/cover no-repeat; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.05) 35%, rgba(0,0,0,.75) 100%); }
+  .hero .in { position: relative; z-index: 1; padding: 0 22px 48px; max-width: 760px; margin: 0 auto; width: 100%; }
+  .hero .kick { letter-spacing: .25em; font-size: 12px; opacity: .9; margin: 0 0 8px; }
+  .hero h1 { font-size: 44px; line-height: 1.1; margin: 0 0 14px; font-weight: 600; letter-spacing: .02em; }
+  html[lang="ja"] .hero h1 { font-size: 34px; line-height: 1.35; }
+  .hero p.lead { font-size: 16px; margin: 0 0 22px; max-width: 34em; opacity: .95; }
+  .badge { display: inline-block; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.5); border-radius: 999px; padding: 6px 14px; font-size: 13px; margin-bottom: 18px; backdrop-filter: blur(4px); }
+  .cta { display: inline-block; background: #fff; color: var(--ink); text-decoration: none; font-weight: 700; border-radius: 999px; padding: 14px 26px; }
+  section { padding: 64px 22px; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  .eyebrow { color: var(--accent); letter-spacing: .22em; font-size: 12px; font-weight: 700; margin: 0 0 6px; text-transform: uppercase; }
+  h2 { font-size: 34px; line-height: 1.2; margin: 0 0 18px; font-weight: 600; }
+  html[lang="ja"] h2 { font-size: 26px; line-height: 1.5; }
+  h3 { font-size: 19px; margin: 0 0 6px; }
+  p { margin: 0 0 14px; }
+  .muted { color: var(--soft); font-size: 14px; }
+  .dark { background: var(--deep); color: #efe9df; }
+  .dark .eyebrow { color: #d6b48a; }
+  .dark .muted { color: #b5ad9f; }
+  .grid2 { display: grid; gap: 18px; }
+  @media (min-width: 720px) { .grid2 { grid-template-columns: 1fr 1fr; align-items: center; } }
+  .photo { border-radius: 14px; overflow: hidden; aspect-ratio: 4/5; background: #333; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 22px; }
+  .strip img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
+  .points { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 12px; }
+  .points li { padding-left: 18px; position: relative; }
+  .points li::before { content: ""; position: absolute; left: 0; top: .75em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .dark .points li::before { background: #d6b48a; }
+  .quote { border-left: 3px solid #d6b48a; padding: 4px 0 4px 16px; margin: 22px 0; font-size: 18px; }
+  .plan { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin-bottom: 22px; }
+  .plan .gal { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 2px; }
+  .plan .gal img { flex: 0 0 86%; aspect-ratio: 4/3; object-fit: cover; scroll-snap-align: start; }
+  .plan .gal img:only-child { flex-basis: 100%; }
+  .plan .body { padding: 18px 18px 20px; }
+  .plan .tag { display: inline-block; font-size: 12px; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 10px; margin-bottom: 8px; font-weight: 700; }
+  .plan .price { font-weight: 700; font-size: 18px; margin: 6px 0 10px; }
+  .plan details { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 10px; }
+  .plan summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+  .plan ul { padding-left: 1.2em; margin: 8px 0; }
+  .plan .pick { margin-top: 14px; width: 100%; }
+  .rooms { display: grid; gap: 14px; margin-top: 18px; }
+  .room { border-top: 1px solid rgba(255,255,255,.15); padding-top: 14px; }
+  .room img { width: 110px; height: 110px; object-fit: cover; border-radius: 10px; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0; }
+  .fact { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .fact b { display: block; font-size: 12px; color: var(--soft); font-weight: 500; }
+  .fact span { font-weight: 700; }
+  .map { width: 100%; height: 300px; border: 0; border-radius: 14px; margin-top: 14px; }
+  .policy dt { font-weight: 700; margin-top: 12px; }
+  .policy dd { margin: 2px 0 0; color: var(--soft); font-size: 15px; }
+  /* booking */
+  #book { background: #fff; border-top: 1px solid var(--line); }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .chips { display: grid; gap: 8px; }
+  .chip { border: 1.5px solid var(--line); background: #fff; border-radius: 12px; padding: 12px 14px; font: inherit; cursor: pointer; color: var(--ink); text-align: left; line-height: 1.45; }
+  .chip b { display: block; }
+  .chip small { display: block; font-size: 13px; color: var(--soft); }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .chip[aria-pressed="true"] small { color: #ddd; }
+  .stepn { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; margin-right: 8px; }
+  h4 { font-size: 17px; margin: 26px 0 10px; display: flex; align-items: center; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .qty { display: flex; align-items: center; gap: 8px; }
   .qty button { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--line); background: #fff; font-size: 20px; cursor: pointer; color: var(--ink); }
   .qty button:disabled { opacity: .35; }
-  .qty output { min-width: 40px; text-align: center; font-weight: 700; font-size: 17px; }
-  label { display: block; font-size: 13px; color: var(--soft); margin: 12px 0 4px; }
-  label .req { color: var(--ng); font-size: 11px; margin-left: 4px; }
-  input, textarea { width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 16px; background: #fff; color: var(--ink); }
-  .bar { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,.97); border-top: 1px solid var(--line); padding: 10px 18px calc(10px + env(safe-area-inset-bottom)); z-index: 5; }
-  .bar .in { max-width: 600px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .bar .t { font-size: 12px; color: var(--soft); line-height: 1.3; }
-  .bar .t strong { display: block; font-size: 20px; color: var(--ink); }
-  .go { background: var(--accent); color: #fff; border: 0; border-radius: 999px; padding: 14px 22px; font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; }
-  .go:disabled { opacity: .5; cursor: default; }
+  .qty output { min-width: 64px; text-align: center; font-weight: 700; }
+  label { display: block; font-size: 14px; color: var(--soft); margin: 12px 0 4px; }
+  label .req { color: var(--ng); font-size: 12px; margin-left: 4px; }
+  input, textarea, select { width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 16px; background: #fff; color: var(--ink); }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: var(--ink); margin: 10px 0 0; }
+  .check input { width: 20px; height: 20px; margin-top: 4px; flex: none; }
+  .warn { font-size: 14px; color: var(--ng); background: #f7e8e4; border-radius: 10px; padding: 8px 12px; margin: 10px 0 0; }
+  .ok { font-size: 14px; color: var(--ok); background: #e9efe2; border-radius: 10px; padding: 8px 12px; margin: 10px 0 0; }
+  .go { background: var(--ink); color: #fff; border: 0; border-radius: 999px; padding: 15px 24px; font: inherit; font-weight: 700; cursor: pointer; }
+  .go:disabled { opacity: .45; cursor: default; }
   .ghost { background: #fff; color: var(--ink); border: 1.5px solid var(--line); border-radius: 999px; padding: 12px 18px; font: inherit; cursor: pointer; }
-  .msg { color: var(--ng); font-weight: 600; margin: 12px 0 0; min-height: 1em; }
-  .conf dl { margin: 0; display: grid; grid-template-columns: 6.5em 1fr; gap: 6px 10px; font-size: 15px; }
+  .msg { color: var(--ng); font-weight: 700; margin: 12px 0 0; min-height: 1em; }
+  .conf dl { margin: 0; display: grid; grid-template-columns: 8.5em 1fr; gap: 6px 10px; }
   .conf dt { color: var(--soft); }
-  .conf dd { margin: 0; font-weight: 600; }
-  .price { width: 100%; border-collapse: collapse; font-size: 14px; }
-  .price td { padding: 6px 0; }
-  .price td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
-  .total { display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid var(--ink); margin-top: 8px; padding-top: 10px; font-weight: 700; }
-  .total span:last-child { font-size: 22px; }
+  .conf dd { margin: 0; font-weight: 600; word-break: break-word; }
   .done { text-align: center; }
-  .done .big { font-size: 20px; font-weight: 700; margin: 6px 0; }
-  .boot { text-align: center; color: var(--soft); padding: 40px 0; }
+  .done .big { font-size: 22px; font-weight: 700; margin: 6px 0; }
+  .boot { text-align: center; color: var(--soft); padding: 30px 0; }
   .hp { position: absolute; left: -9999px; }
-  .muted { color: var(--soft); font-size: 13px; }
+  footer { background: var(--deep); color: #b5ad9f; font-size: 14px; padding: 36px 22px 120px; text-align: center; }
+  footer a { color: #efe9df; }
+  .float { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .float .t { font-size: 13px; color: var(--soft); line-height: 1.35; }
+  .float .t strong { display: block; color: var(--ink); font-size: 15px; }
 </style>
 </head>
 <body>
-<main>
-  <section class="hero">
-    <p class="brand">SUZU GROUP ｜ NAGAOKA</p>
-    <h1 id="title">HAKKO HOUSE<small>宿泊・体験のご予約</small></h1>
-    <p id="intro" hidden></p>
-  </section>
-  <div class="wrap">
-    <div id="app"><p class="boot" role="status">予約フォームを読み込み中…<br><small>10秒ほどかかることがあります</small></p></div>
+<header class="top"><span class="logo">HAKKO HOUSE</span><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ja">日本語</button></div></header>
+
+<div class="hero" id="hero">
+  <div class="in">
+    <p class="kick">NAGAOKA · NIIGATA · JAPAN</p>
+    <div class="badge" data-t="badge"></div>
+    <h1 class="serif" data-t="h1"></h1>
+    <p class="lead" data-t="lead"></p>
+    <a class="cta" href="#book" data-t="cta"></a>
   </div>
-</main>
-<div class="bar" id="bar" hidden><div class="in"><div class="t">合計<strong id="barTotal">0円</strong><span id="barSub"></span></div><button class="go" id="barGo" type="button">内容を確認する</button></div></div>
+</div>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow" data-t="aboutEy"></p>
+    <h2 class="serif" data-t="aboutH"></h2>
+    <p data-t="about1"></p>
+    <p data-t="about2"></p>
+    <div class="facts">
+      <div class="fact"><b data-t="fGroup"></b><span data-t="fGroupV"></span></div>
+      <div class="fact"><b data-t="fGuests"></b><span data-t="fGuestsV"></span></div>
+      <div class="fact"><b data-t="fIn"></b><span>15:00–18:00</span></div>
+      <div class="fact"><b data-t="fOut"></b><span data-t="fOutV"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="grid2">
+      <div>
+        <p class="eyebrow" data-t="chefEy"></p>
+        <h2 class="serif" data-t="chefH"></h2>
+        <p data-t="chef1"></p>
+        <ul class="points" id="chefPoints"></ul>
+        <p class="quote serif" data-t="chefQ"></p>
+      </div>
+      <div class="photo"><img data-img="6" alt="Chef Sho Suzuki cooking at the HAKKO HOUSE counter" loading="lazy"></div>
+    </div>
+    <div class="strip"><img data-img="2" alt="" loading="lazy"><img data-img="5" alt="" loading="lazy"><img data-img="8" alt="" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="plans">
+  <div class="wrap">
+    <p class="eyebrow" data-t="plansEy"></p>
+    <h2 class="serif" data-t="plansH"></h2>
+    <p class="muted" data-t="plansNote"></p>
+    <div id="planCards"></div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <p class="eyebrow" data-t="spaceEy"></p>
+    <h2 class="serif" data-t="spaceH"></h2>
+    <p data-t="space1"></p>
+    <div class="rooms" id="rooms"></div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <p class="eyebrow" data-t="bookEy"></p>
+    <h2 class="serif" data-t="bookH"></h2>
+    <p class="muted" data-t="bookNote"></p>
+    <div id="app"><p class="boot" role="status" data-t="loading"></p></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow" data-t="accessEy"></p>
+    <h2 class="serif" data-t="accessH"></h2>
+    <p><strong>HAKKO HOUSE NAGAOKA</strong><br><span data-t="addr"></span></p>
+    <p data-t="access1"></p>
+    <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map" src="https://maps.google.com/maps?q=%E6%96%B0%E6%BD%9F%E7%9C%8C%E9%95%B7%E5%B2%A1%E5%B8%82%E5%A0%80%E9%87%911-3-13&z=15&output=embed"></iframe>
+    <h3 style="margin-top:36px" data-t="policyH"></h3>
+    <dl class="policy" id="policy"></dl>
+  </div>
+</section>
+
+<footer>
+  <p><strong style="color:#efe9df">HAKKO HOUSE NAGAOKA</strong> · SUZU GROUP</p>
+  <p><span data-t="addr"></span><br>
+  <a href="mailto:hakkohouse@suzugroup.com">hakkohouse@suzugroup.com</a> · <a href="tel:+81258248677">+81-258-24-8677</a><br>
+  <a href="https://www.instagram.com/hakkohouse_85/" rel="noopener">Instagram @hakkohouse_85</a></p>
+</footer>
+<div class="float" id="float"><div class="t"><span data-t="floatT"></span><strong data-t="floatS"></strong></div><a class="go" href="#book" id="floatGo" data-t="cta" style="text-decoration:none"></a></div>
 
 <script>
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbzVxSEMjJ_gxR8k7lA9lPN_RKSUw_J6s_wp9kwA4wr9DRJ9LfcMSzFbe4eQUE-wY_SprQ/exec";
-  var DOW = ["日", "月", "火", "水", "木", "金", "土"];
-  var app = document.getElementById("app"), bar = document.getElementById("bar");
-  var C = null, view = "form", showAll = false;
-  var S = { kind: "", item: "", date: "", nights: 1, time: "", people: 2, name: "", phone: "", email: "", note: "" };
+  var CDN = "https://prd-assets.chillnn.com";
+  var IMG = [
+    "/_img/public/hotel/1815c60a72e1df/contents/1815e4e2a05d9/1655913897697/1655913897697.jpg",
+    "/public/hotel/1815c60a72e1df/contents/1815e4e2a05d9/1679112242886/1679112242891.webp",
+    "/public/hotel/1815c60a72e1df/contents/1815e4e2a05d9/1679112276413/1679112276413.webp",
+    "/public/hotel/1815c60a72e1df/contents/1815e4e2a05d9/1679112287199/1679112287199.webp",
+    "/public/hotel/1815c60a72e1df/contents/1815e4e2a05d9/1679112317760/1679112317760.webp",
+    "/public/hotel/1815c60a72e1df/contents/1815e4e2a05d9/1679112322189/1679112322189.webp",
+    "/public/hotel/1815c60a72e1df/contents/1815e4e2a05d9/1679112327404/1679112327404.webp",
+    "/public/hotel/1815c60a72e1df/contents/1815e4e2a05d9/1679112331628/1679112331628.webp",
+    "/public/hotel/1815c60a72e1df/contents/1815e4e2a05d9/1679112336753/1679112336753.webp",
+    "/_img/public/hotel/1815c60a72e1df/contents/19a336f91531ee/1761799650540/1761799650540.jpg",
+    "/_img/public/hotel/1815c60a72e1df/contents/19a336f91531ee/1761799661967/1761799661967.jpg",
+    "/_img/public/hotel/1815c60a72e1df/contents/19a336f91531ee/1761799683783/1761799683783.jpg",
+    "/_img/public/hotel/1815c60a72e1df/contents/19a336f91531ee/1761799685532/1761799685532.jpg",
+    "/_img/public/hotel/1815c60a72e1df/contents/19a336f91531ee/1761799693601/1761799693601.jpg",
+    "/_img/public/hotel/1815c60a72e1df/contents/18185465e522c1/1655914338126/1655914338126.jpg"
+  ];
+  function img(i) { return CDN + IMG[i]; }
+
+  var T = {
+    en: {
+      badge: "Chef featured in National Geographic “Best of the World 2027”",
+      h1: "A private chef’s table, rooted in Niigata’s fermentation culture",
+      lead: "One group a day. The whole second floor is yours — a chef’s kitchen, tatami rooms and a hinoki bath — and Chef Sho Suzuki cooks a fermentation-driven course in front of you.",
+      cta: "Request a booking",
+      aboutEy: "The house", aboutH: "Live like a local in snow country",
+      about1: "HAKKO HOUSE (“hakko” means fermentation) is a one-group-a-day private stay in Nagaoka, Niigata. Everything inside — from the Echigo cedar staircase to the Oguni washi paper and the kitchen tools — was chosen to show the everyday culture of this region.",
+      about2: "Snow, sea, mountains and rivers shaped how people here eat: miso, soy sauce, koji and sake were born from long winters. We call it geo-gastronomy — tasting the land itself.",
+      fGroup: "Booking", fGroupV: "1 group per day (whole floor)", fGuests: "Guests", fGuestsV: "Up to 7", fIn: "Check-in", fOut: "Check-out", fOutV: "By 10:00",
+      chefEy: "Your chef", chefH: "Chef Sho Suzuki",
+      chef1: "Owner-chef of SUZU GROUP, Sho Suzuki has cooked in Nagaoka for 20 years. He cooks at the counter of HAKKO HOUSE, telling the story of each ingredient and producer as he serves.",
+      chefPoints: [
+        "<strong>Featured in National Geographic.</strong> In “Best of the World 2027”, Niigata was the only destination in Japan among 25 picks, recognised for its centuries-old fermentation culture — and Chef Suzuki was introduced as the chef of HAKKO HOUSE.",
+        "<strong>A fermentation specialist.</strong> His own label SHO SUZUKI NIIGATA makes brown-rice shio-koji, flying-fish (ago) soy sauce, sake-lees vegan cheese and amazake seasonings — used in your dinner and in the guest kitchen.",
+        "<strong>Deep local roots.</strong> SUZU GROUP runs 13 venues across food, tourism, education, production and lodging, working directly with Niigata’s farmers, fishers, miso makers and sake breweries.",
+        "<strong>Omakase, cooked in front of you.</strong> 13–15 dishes over about 2.5 hours, with an optional pairing of vintage and aged Niigata sake."
+      ],
+      chefQ: "“What is everyday life for people here is the greatest luxury for travellers.”",
+      plansEy: "Plans", plansH: "Choose your stay",
+      plansNote: "All plans are 1 night / 2 days with a whole-floor private rental and a self-serve Niigata breakfast. Final prices depend on the number of guests and options — we confirm them by email.",
+      spaceEy: "The space", spaceH: "A whole floor, just for you",
+      space1: "Climb the Echigo cedar stairs to the second floor, where a monument of Niigata objects welcomes you. The kitchen is at the heart of the house — use it freely during your stay.",
+      bookEy: "Booking", bookH: "Request a booking",
+      bookNote: "This is a booking request. Your stay is confirmed only after we reply by email with the final price and payment details.",
+      loading: "Loading the booking form… (this can take up to 10 seconds)",
+      accessEy: "Access", accessH: "Getting here",
+      addr: "1-3-13 Horigane 2F, Nagaoka, Niigata, Japan",
+      access1: "Nagaoka is about 1 hour 40 minutes from Tokyo by the Joetsu Shinkansen. The restaurant “Echigo Robata & Snow Country Sake Chiibou” is on the ground floor of the same building. Please tell us your arrival time — our staff will welcome you.",
+      policyH: "Good to know",
+      policy: [
+        ["Capacity", "Up to 7 guests: two double beds (Tsuru room) and three single futons (Kame room). Groups of 6 or more share the double beds. No children’s bedding; children under 6 sleep with an adult."],
+        ["Cancellation", "14 days before: 20% · 10 days before: 50% · 6 days before: 80% · 2 days before: 100% of the plan price (tax included)."],
+        ["Children", "Child rates depend on the plan. A children’s plate can be added. Minors cannot stay without an adult."],
+        ["House rules", "Only booked guests may use the house; extra guests are charged ¥20,000 per person. No smoking indoors (¥10,000 cleaning fee per day). Please keep noise down at night — the house is in a residential area."],
+        ["Allergies & diet", "The dinner is an omakase course. Please tell us about allergies or dietary needs in your request."]
+      ],
+      floatT: "1 group a day · up to 7 guests", floatS: "Private chef’s table stay",
+      // form
+      f1: "Choose a plan", f2: "Check-in date", f3: "Nights & guests", f4: "Dinner & options", f5: "Your details",
+      nights: "Nights", guests: "Guests", maxG: "Up to 7 guests", n1: "night", nN: "nights", g1: "guest", gN: "guests",
+      dateNote: function (c) { return "Check-in " + c.checkin + "–18:00 · Check-out by " + c.checkout + ". Online requests from " + fmt(c.first) + " to " + fmt(c.last) + "."; },
+      notAvail: function (d) { return "The night of " + fmt(d) + " is not available. Please try other dates."; },
+      outRange: "This date can’t be booked online. Please choose another date.",
+      avail: function (a, b, n) { return fmt(a) + " → " + fmt(b) + " (" + n + (n > 1 ? " nights" : " night") + ") looks available. We will confirm by email."; },
+      dinner: "Dinner start time", dinnerNone: "No dinner / I’ll decide later", pairing: "Add the Niigata sake pairing (8–10 glasses, extra charge)",
+      name: "Full name", email: "Email", phone: "Phone (with country code)", country: "Country / region", note: "Allergies, dietary needs, arrival time, questions",
+      notePh: "e.g. one guest is vegetarian; arriving around 16:00", req: "required",
+      check: "Review request", back: "← Edit", send: "Send booking request", sending: "Sending…",
+      cPlan: "Plan", cDates: "Dates", cGuests: "Guests", cDinner: "Dinner", cPair: "Sake pairing", cName: "Name", cEmail: "Email", cPhone: "Phone", cCountry: "Country", cNote: "Notes", yes: "Yes", noDinner: "Not decided",
+      priceNote: "Estimated price is shown for reference. We will confirm the final price by email.",
+      doneT: "Thank you — we received your request", doneS: "Your booking is not confirmed yet. We will reply by email with availability, the final price and payment details.",
+      doneM: function (e) { return "A copy has been sent to " + e + ". If you don’t see it, please check your spam folder or write to hakkohouse@suzugroup.com."; },
+      errLoad: "We couldn’t load the booking form.", retry: "Try again", errSend: "Could not send. Please check your connection and try again.",
+      vName: "Please enter your name.", vEmail: "Please enter a valid email address.", vPhone: "Please enter your phone number.",
+      closed: "Online booking is paused at the moment. Please email hakkohouse@suzugroup.com.", none: "Online booking is being prepared. Please email hakkohouse@suzugroup.com.",
+      from: function (p) { return "From ¥" + p.toLocaleString("en-US") + " / night (4 guests)"; }, ask: "Price on request"
+    },
+    ja: {
+      badge: "ナショナル ジオグラフィック「Best of the World 2027」掲載シェフ",
+      h1: "新潟の発酵文化を、シェフの目の前で味わう一棟貸切の宿",
+      lead: "1日1組限定。建物の2階をまるごと貸切にし、キッチン・和室・ヒノキ風呂を自由に。シェフ・鈴木将が目の前で発酵と新潟の風土のコースをつくります。",
+      cta: "予約をリクエスト",
+      aboutEy: "HAKKO HOUSE", aboutH: "雪国・新潟に暮らすように泊まる",
+      about1: "HAKKO HOUSE は、新潟県長岡市にある1日1組限定の一棟貸切の宿です。越後杉の階段、小国和紙の和室、県内でつくられた調理道具まで、この土地の日常の文化を感じられるものを集めました。",
+      about2: "海・山・川、そして「雪」が新潟の食をかたちづくってきました。味噌、醤油、麹、日本酒——長い冬から生まれた発酵の文化を、その土地で味わう。私たちはそれを「ジオ・ガストロノミー」と呼んでいます。",
+      fGroup: "ご予約", fGroupV: "1日1組（2階を貸切）", fGuests: "定員", fGuestsV: "最大7名", fIn: "チェックイン", fOut: "チェックアウト", fOutV: "〜10:00",
+      chefEy: "シェフ", chefH: "鈴木 将（すずき しょう）",
+      chef1: "SUZU GROUP のオーナーシェフ。長岡で20年、飲食店を営んできました。HAKKO HOUSE のカウンターで、食材や生産者の物語を話しながら料理をお出しします。",
+      chefPoints: [
+        "<strong>ナショナル ジオグラフィックで紹介。</strong>「Best of the World 2027」で、何世紀も続く発酵文化が評価され新潟県が日本から唯一選ばれた記事の中で、HAKKO HOUSE のシェフとして紹介されました。",
+        "<strong>発酵の専門家。</strong>自身のブランド「SHO SUZUKI NIIGATA」で、玄米塩麹・あごだし醤油・酒粕のヴィーガンチーズ・甘酒調味料などを製造。ディナーにもキッチンにも使われています。",
+        "<strong>地域とのつながり。</strong>SUZU GROUP は飲食・観光・教育・製造・宿泊など13店舗を展開し、新潟の農家・漁師・味噌蔵・酒蔵と直接つながっています。",
+        "<strong>目の前で仕上げるおまかせコース。</strong>13〜15品・約2.5時間。新潟のヴィンテージ日本酒・熟成酒のペアリングも選べます。"
+      ],
+      chefQ: "「その土地の人にとっての日常こそ、旅する人にとっての最高の贅沢。」",
+      plansEy: "Plans", plansH: "プランを選ぶ",
+      plansNote: "どのプランも1泊2日・一棟貸切・新潟らしい朝食セット（セルフサービス）付きです。料金は人数・内容によって変わるため、施設からのメールで確定します。",
+      spaceEy: "The space", spaceH: "2階をまるごと、あなただけに",
+      space1: "越後杉で仕立てた階段を上がると、新潟にちなんだアイテムを詰め込んだモニュメントがお出迎え。家の中心はキッチンです。滞在中はご自由にお使いください。",
+      bookEy: "Booking", bookH: "予約をリクエストする",
+      bookNote: "このフォームは予約リクエストです。施設から料金とお支払い方法をメールでお送りし、その時点でご予約確定となります。",
+      loading: "予約フォームを読み込み中…（10秒ほどかかることがあります）",
+      accessEy: "Access", accessH: "アクセス",
+      addr: "新潟県長岡市堀金1-3-13 2F",
+      access1: "東京から上越新幹線で長岡まで約1時間40分。同じ建物の1階は「越後炉ばたと雪国地酒 ちぃぼう」です。到着時間をお知らせいただければ、スタッフがお出迎えします。",
+      policyH: "ご利用にあたって",
+      policy: [
+        ["定員", "最大7名。鶴の間にダブルベッド2台、亀の間に敷布団（シングル）3組。6名以上はダブルベッドをシェアしていただきます。子ども用寝具はなく、6歳未満のお子様は添い寝となります。"],
+        ["キャンセル", "14日前：20%／10日前：50%／6日前：80%／2日前：100%（税込プラン料金）"],
+        ["お子様", "お子様料金はプランにより異なります。お子様プレートを追加できます。未成年のみのご利用はできません。"],
+        ["施設のルール", "ご予約の方以外はご利用いただけません（超過1名につき20,000円）。室内は禁煙（発覚時1日10,000円）。住宅地のため夜間はお静かにお願いします。"],
+        ["アレルギー等", "ディナーはおまかせコースです。アレルギーや食事制限はリクエスト時にお知らせください。"]
+      ],
+      floatT: "1日1組・最大7名", floatS: "シェフズテーブルの宿",
+      f1: "プランを選ぶ", f2: "チェックイン日", f3: "泊数・人数", f4: "ご夕食とオプション", f5: "ご連絡先",
+      nights: "泊数", guests: "人数", maxG: "最大7名様", n1: "泊", nN: "泊", g1: "名", gN: "名",
+      dateNote: function (c) { return "チェックイン " + c.checkin + "〜18:00／チェックアウト 〜" + c.checkout + "。Webでは " + fmt(c.first) + " 〜 " + fmt(c.last) + " のリクエストを承ります。"; },
+      notAvail: function (d) { return fmt(d) + " の夜はご予約いただけません。日付を変えてお試しください。"; },
+      outRange: "この日はWebでご予約いただけません。別の日をお選びください。",
+      avail: function (a, b, n) { return fmt(a) + " 〜 " + fmt(b) + "（" + n + "泊）はリクエストいただけます。施設からのメールで確定します。"; },
+      dinner: "ご夕食の開始時間", dinnerNone: "夕食なし／あとで決める", pairing: "日本酒ペアリングを追加（8〜10杯・別料金）",
+      name: "代表者名", email: "メールアドレス", phone: "電話番号", country: "お住まいの国・地域", note: "アレルギー・食事制限・到着時間・ご質問など",
+      notePh: "例：1名ベジタリアン／16時ごろ到着予定", req: "必須",
+      check: "内容を確認する", back: "← 入力に戻る", send: "予約リクエストを送信", sending: "送信しています…",
+      cPlan: "プラン", cDates: "日程", cGuests: "人数", cDinner: "ご夕食", cPair: "日本酒ペアリング", cName: "代表者", cEmail: "メール", cPhone: "電話", cCountry: "国・地域", cNote: "ご要望", yes: "希望する", noDinner: "未定",
+      priceNote: "表示の料金は目安です。確定した料金は施設からのメールでお知らせします。",
+      doneT: "予約リクエストを受け付けました", doneS: "まだご予約は確定していません。空き状況・料金・お支払い方法を施設からメールでお知らせします。",
+      doneM: function (e) { return "受付内容を " + e + " にお送りしました。届かない場合は迷惑メールフォルダをご確認いただくか、hakkohouse@suzugroup.com までご連絡ください。"; },
+      errLoad: "予約フォームを読み込めませんでした。", retry: "もう一度読み込む", errSend: "送信できませんでした。通信状況を確かめて、もう一度お試しください。",
+      vName: "代表者名を入れてください。", vEmail: "メールアドレスを正しく入れてください。", vPhone: "電話番号を入れてください。",
+      closed: "ただいまWebでのご予約受付を停止しています。0258-24-8677 または hakkohouse@suzugroup.com までお問い合わせください。", none: "Web予約は準備中です。0258-24-8677 または hakkohouse@suzugroup.com までお問い合わせください。",
+      from: function (p) { return "1泊 " + p.toLocaleString("ja-JP") + "円〜（4名様）"; }, ask: "料金はお問い合わせください"
+    }
+  };
+
+  var PLANS = {
+    P1: { imgs: [0, 1, 2, 3, 4, 5, 6, 7, 8], dinner: true, pairing: true,
+      en: { tag: "Signature", name: "Private Chef’s Dinner Stay — Taste the Terroir", desc: "Our signature plan. Chef Suzuki cooks a geo-gastronomy course in the house kitchen, right in front of you, telling the story behind each ingredient.",
+        items: ["Dinner: HAKKO HOUSE geo-gastronomy course, 13–15 dishes incl. dessert, about 2.5 hours, chef’s omakase (from 17:00)", "Optional sake pairing: 8–10 glasses of vintage and aged Niigata sake", "Breakfast: self-serve Niigata set — rice-flour bread, seasonal salad, potage or miso soup, amazake butter, fruit sauce", "Children’s plate available as an add-on"] },
+      ja: { tag: "おすすめ", name: "【地域の風土を味わう】プライベートディナー付き宿泊プラン", desc: "シェフが施設のキッチンで、食材の物語を話しながら目の前で調理・サーブする「ジオ・ガストロノミー体験コース」付きのプランです。",
+        items: ["ご夕食：HAKKO HOUSE ジオ・ガストロノミー体験コース（13〜15品・デザート込み・約2.5時間・おまかせ／17:00以降）", "オプション：新潟のヴィンテージ日本酒・熟成酒のペアリング（8〜10杯）", "ご朝食：県内産米粉の自家製パン、旬野菜のサラダ、ポタージュまたは味噌汁、甘酒バターなどの朝食セット（セルフ）", "お子様プレートの追加可"] } },
+    P2: { imgs: [9, 10, 11, 12, 13], dinner: true, pairing: false,
+      en: { tag: "Fermentation tour", name: "Mishima Fermentation Walk", desc: "Stay at HAKKO HOUSE, then join a guided morning in the old Mishima town, home to Yanagi Jozo, a miso brewery with over 130 years of history.",
+        items: ["Day 2: pick-up at HAKKO HOUSE around 10:00 → Mishima area → YANAGI MISO MUSEUM tour with a fermentation lunch → JR Nagaoka Station around 12:30", "Dinner not included: cook in the guest kitchen, or add the chef’s geo-gastronomy course or the Chiibou robata course", "Breakfast: self-serve Niigata set"] },
+      ja: { tag: "発酵まち歩き", name: "三島 発酵まち歩きプラン［1泊2日］", desc: "創業130年以上の味噌蔵「柳醸造」を中心に、発酵の文化が根付く旧三島町をアテンド付きで巡るプランです。",
+        items: ["2日目：10:00ごろお出迎え → 三島エリア → YANAGI MISO MUSEUM 見学ツアー（発酵ランチ付き）→ 12:30ごろ JR長岡駅へ", "ご夕食は含まれません：キッチンで自由に調理、またはオプションでジオ・ガストロノミーコース／ちぃぼうコースを追加", "ご朝食：朝食セット（セルフ）"] } },
+    P3: { imgs: [14], dinner: true, pairing: false,
+      en: { tag: "Robata dinner", name: "Robata Dinner Stay at Chiibou", desc: "Dinner at “Echigo Robata & Snow Country Sake Chiibou”, the local favourite on the ground floor, known for robata grill and a wide range of Niigata sake.",
+        items: ["Dinner: Chiibou course, 12–14 dishes incl. dessert, about 2 hours (from 17:00) — seasonal vegetable dip, Niigata appetisers, sashimi from Teradomari port, Yamakoshi wagyu and vegetables on the robata, freshly cooked rice", "Breakfast: self-serve Niigata set", "Menu changes with the season"] },
+      ja: { tag: "炉ばたディナー", name: "【越後炉ばたを味わう】レストランディナー付き宿泊プラン", desc: "ご夕食は施設1階の「越後炉ばたと雪国地酒 ちぃぼう」で。炉ばた焼きと豊富な地酒で地元に愛されるお店のコースです。",
+        items: ["ご夕食：ちぃぼうコース（12〜14品・デザート込み・約2時間／17:00以降）季節野菜のディップサラダ、新潟前菜盛り合わせ、寺泊港のお刺身、山古志和牛と野菜の炉ばた焼き、炊き立てごはん など", "ご朝食：朝食セット（セルフ）", "季節・仕入れにより内容が変わります"] } }
+  };
+
+  var ROOMS = {
+    en: [[1, "Kitchen & counter", "The heart of the house. Professional and home tools made in Niigata, a sake cellar, a shichirin charcoal grill, and Niigata seasonings including SUZU GROUP’s own koji products — free to use."],
+      [4, "Kame (Turtle) room", "A pure Japanese tatami room finished with Oguni washi paper. Three single futons are laid here for larger groups."],
+      [0, "Tsuru (Crane) room", "The bedroom mixes Japanese and Western style: two double beds on a raised tatami floor, plus a desk and lamp."],
+      [2, "Hinoki bath & two toilets", "A bright bathroom made of hinoki cypress with Niigata bath salts, and two toilets for groups."]],
+    ja: [[1, "キッチン・カウンター", "家の中心。県内でつくられた家庭用からプロ用の調理器具、日本酒セラー、七輪、新潟の調味料や SUZU GROUP の麹製品まで、ご自由にお使いいただけます。"],
+      [4, "亀の間", "昔ながらの畳と小国和紙の純和室。複数名のときは敷布団（シングル）を敷いてご就寝いただきます。"],
+      [0, "鶴の間", "和と洋をミックスした寝室。一段上がった畳にダブルベッド2台、机とテーブルランプも。"],
+      [2, "ヒノキ風呂・お手洗い2つ", "ヒノキ仕立ての明るいお風呂に新潟の入浴剤。お手洗いは2つあります。"]]
+  };
+
+  var qs = new URLSearchParams(location.search);
+  var L = qs.get("lang") === "ja" || qs.get("lang") === "en" ? qs.get("lang") : ((navigator.language || "").indexOf("ja") === 0 ? "ja" : "en");
+  var C = null, view = "form", loadErr = false;
+  var S = { item: "", date: "", nights: 1, people: 2, dinner: "18:00", pairing: false, name: "", email: "", phone: "", country: "", note: "" };
   function $(id) { return document.getElementById(id); }
+  function t(k) { return T[L][k]; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function yen(n) { return Number(n || 0).toLocaleString("ja-JP") + "円"; }
   function addDays(d, n) { var p = d.split("-"); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n)).toISOString().slice(0, 10); }
-  function label(d) { var p = d.split("-"); var w = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay(); return (+p[1]) + "月" + (+p[2]) + "日（" + DOW[w] + "）"; }
-  function room() { for (var i = 0; i < C.rooms.length; i++) if (C.rooms[i].id === S.item) return C.rooms[i]; return null; }
-  function exp() { for (var i = 0; i < C.exps.length; i++) if (C.exps[i].id === S.item) return C.exps[i]; return null; }
-  function session() { var e = exp(); if (!e) return null; for (var i = 0; i < e.sessions.length; i++) if (e.sessions[i].date === S.date && e.sessions[i].time === S.time) return e.sessions[i]; return null; }
-  function stayBlocked() {
-    var r = room(); if (!r || !S.date) return "";
-    for (var i = 0; i < S.nights; i++) { var d = addDays(S.date, i); if (d > C.last || r.booked.indexOf(d) >= 0) return d; }
-    return "";
+  function fmt(d) {
+    var p = d.split("-"), dt = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+    if (L === "ja") return (+p[1]) + "月" + (+p[2]) + "日（" + "日月火水木金土"[dt.getUTCDay()] + "）";
+    return dt.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
   }
-  function maxPeople() { if (S.kind === "stay") { var r = room(); return r ? r.cap : 1; } var s = session(); return s ? s.left : 1; }
-  function ready() {
-    if (S.kind === "stay") return !!(room() && S.date && S.date >= C.first && S.date <= C.last && !stayBlocked());
-    if (S.kind === "exp") { var s = session(); return !!(s && s.left > 0); }
-    return false;
+  function room() { if (!C) return null; for (var i = 0; i < C.rooms.length; i++) if (C.rooms[i].id === S.item) return C.rooms[i]; return null; }
+  function plan(id) { return PLANS[id] || null; }
+  function pText(id) { var p = plan(id); return p ? p[L] : null; }
+  function pName(r) { var x = pText(r.id); return x ? x.name : r.name; }
+  function blocked() { var r = room(); if (!r || !S.date) return ""; for (var i = 0; i < S.nights; i++) { var d = addDays(S.date, i); if (d > C.last || r.booked.indexOf(d) >= 0) return d; } return ""; }
+  function inRange() { return S.date && S.date >= C.first && S.date <= C.last && C.closed.indexOf(S.date) < 0; }
+  function ready() { return !!(room() && inRange() && !blocked()); }
+  function keep() { ["name", "email", "phone", "country", "note"].forEach(function (k) { var e = $(k); if (e) S[k] = e.value.trim(); }); var d = $("date"); if (d) S.date = d.value; var dn = $("dinnerSel"); if (dn) S.dinner = dn.value; var pr = $("pairing"); if (pr) S.pairing = pr.checked; }
+
+  function applyStatic() {
+    document.documentElement.lang = L;
+    document.querySelectorAll("[data-t]").forEach(function (e) { var v = t(e.dataset.t); if (typeof v === "string") e.textContent = v; });
+    document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.lang === L); });
+    document.querySelectorAll("[data-img]").forEach(function (e) { e.src = img(+e.dataset.img); });
+    $("hero").style.backgroundImage = "url('" + img(0) + "')";
+    $("chefPoints").innerHTML = t("chefPoints").map(function (x) { return "<li>" + x + "</li>"; }).join("");
+    $("rooms").innerHTML = ROOMS[L].map(function (r) { return '<div class="room"><div><h3>' + esc(r[1]) + '</h3><p class="muted" style="margin:0">' + esc(r[2]) + '</p></div></div>'; }).join("");
+    $("policy").innerHTML = t("policy").map(function (p) { return "<dt>" + esc(p[0]) + "</dt><dd>" + esc(p[1]) + "</dd>"; }).join("");
+    renderPlans();
   }
-  function total() { if (S.kind === "stay") { var r = room(); return r ? r.price * S.nights : 0; } var e = exp(); return e ? e.price * S.people : 0; }
-  function clamp() { var m = maxPeople(); if (S.people > m) S.people = m; if (S.people < 1) S.people = 1; }
-  function keep() { ["name", "phone", "email", "note"].forEach(function (k) { var e = $(k); if (e) S[k] = e.value.trim(); }); var d = $("date"); if (d) S.date = d.value; }
-  function telNote() { return C && C.tel ? "お電話（" + esc(C.tel) + "）でもお問い合わせいただけます。" : ""; }
+
+  function priceText(id) {
+    var r = C && C.rooms.filter(function (x) { return x.id === id; })[0];
+    return r && r.price ? t("from")(r.price) : t("ask");
+  }
+  function renderPlans() {
+    $("planCards").innerHTML = ["P1", "P2", "P3"].map(function (id) {
+      var p = PLANS[id], x = p[L];
+      return '<article class="plan"><div class="gal">' + p.imgs.map(function (i) { return '<img src="' + img(i) + '" alt="" loading="lazy">'; }).join("") + '</div>' +
+        '<div class="body"><span class="tag">' + esc(x.tag) + '</span><h3>' + esc(x.name) + '</h3><p class="price">' + esc(priceText(id)) + '</p><p>' + esc(x.desc) + '</p>' +
+        '<details><summary>' + (L === "ja" ? "プランの内容" : "What’s included") + '</summary><ul>' + x.items.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + '</ul></details>' +
+        '<button type="button" class="go pick" data-pick="' + id + '">' + esc(t("cta")) + '</button></div></article>';
+    }).join("");
+    document.querySelectorAll("[data-pick]").forEach(function (b) { b.onclick = function () { keep(); S.item = b.dataset.pick; view = "form"; render(); $("book").scrollIntoView(); }; });
+  }
 
   function load() {
     fetch(API + "?api=hakko", { credentials: "omit", redirect: "follow" })
       .then(function (r) { return r.json(); })
-      .then(function (j) {
-        if (!j || !j.ok) throw new Error("ng");
-        C = j;
-        document.title = C.name + " ご予約｜宿泊・体験";
-        $("title").firstChild.nodeValue = C.name;
-        if (C.intro) { $("intro").textContent = C.intro; $("intro").hidden = false; }
-        if (C.rooms.length && !C.exps.length) S.kind = "stay";
-        if (C.exps.length && !C.rooms.length) S.kind = "exp";
-        render();
-      })
-      .catch(function () { app.innerHTML = '<p class="boot">読み込めませんでした。<br><button class="go" type="button" onclick="location.reload()">もう一度読み込む</button></p>'; });
+      .then(function (j) { if (!j || !j.ok) throw new Error("ng"); C = j; renderPlans(); render(); })
+      .catch(function () { loadErr = true; render(); });
   }
 
   function render() {
-    if (!C.accepting) { app.innerHTML = '<div class="card" style="margin-top:24px">ただいまWebでのご予約受付を停止しています。' + telNote() + '</div>'; bar.hidden = true; return; }
-    if (!C.rooms.length && !C.exps.length) { app.innerHTML = '<div class="card" style="margin-top:24px">Web予約は準備中です。もうしばらくお待ちください。' + telNote() + '</div>'; bar.hidden = true; return; }
+    var app = $("app");
+    if (loadErr) { app.innerHTML = '<p class="boot">' + esc(t("errLoad")) + '<br><button class="go" type="button" onclick="location.reload()">' + esc(t("retry")) + '</button><br><span class="muted">hakkohouse@suzugroup.com · +81-258-24-8677</span></p>'; return; }
+    if (!C) return;
+    if (!C.accepting) { app.innerHTML = '<div class="card">' + esc(t("closed")) + '</div>'; return; }
+    if (!C.rooms.length) { app.innerHTML = '<div class="card">' + esc(t("none")) + '</div>'; return; }
     if (view === "confirm") return renderConfirm();
-    var h = "", n = 1;
-    if (C.rooms.length && C.exps.length) {
-      h += '<div class="tabs"><button type="button" class="tab" data-kind="stay" aria-pressed="' + (S.kind === "stay") + '">宿泊<small>お部屋を予約</small></button>' +
-        '<button type="button" class="tab" data-kind="exp" aria-pressed="' + (S.kind === "exp") + '">体験<small>ワークショップを予約</small></button></div>';
+    if (view === "done") return;
+    var h = '<h4><span class="stepn">1</span>' + esc(t("f1")) + '</h4><div class="chips">';
+    C.rooms.forEach(function (r) { h += '<button type="button" class="chip" data-item="' + esc(r.id) + '" aria-pressed="' + (S.item === r.id) + '"><b>' + esc(pName(r)) + '</b><small>' + esc(priceText(r.id)) + '</small></button>'; });
+    h += '</div>';
+    var r = room();
+    if (r) {
+      h += '<h4><span class="stepn">2</span>' + esc(t("f2")) + '</h4><input id="date" type="date" min="' + C.first + '" max="' + C.last + '" value="' + esc(S.date) + '">';
+      h += '<p class="muted" style="margin-top:8px">' + esc(t("dateNote")(C)) + '</p>';
+      h += '<h4><span class="stepn">3</span>' + esc(t("f3")) + '</h4><div class="card">' +
+        qty("nights", t("nights"), "", S.nights + " " + (S.nights > 1 ? t("nN") : t("n1")), S.nights <= 1, S.nights >= 14) +
+        qty("people", t("guests"), t("maxG"), S.people + " " + (S.people > 1 ? t("gN") : t("g1")), S.people <= 1, S.people >= r.cap) + '</div>';
+      if (S.date) {
+        var b = blocked();
+        if (!inRange()) h += '<p class="warn">' + esc(t("outRange")) + '</p>';
+        else if (b) h += '<p class="warn">' + esc(t("notAvail")(b)) + '</p>';
+        else h += '<p class="ok">' + esc(t("avail")(S.date, addDays(S.date, S.nights), S.nights)) + '</p>';
+      }
     }
-    if (S.kind === "stay") h += stayForm(n);
-    else if (S.kind === "exp") h += expForm(n);
     if (ready()) {
-      clamp();
-      var m = maxPeople();
-      h += '<h2><span class="n">' + (S.kind === "stay" ? 4 : 3) + '</span>人数</h2><div class="card">' + step("people", "ご利用人数", (S.kind === "stay" ? "このお部屋は" + m + "名様まで" : "この回は残り" + m + "名様まで"), S.people, S.people <= 1, S.people >= m) + '</div>';
-      h += '<h2><span class="n">' + (S.kind === "stay" ? 5 : 4) + '</span>代表者さまのご連絡先</h2>';
-      h += '<label for="name">代表者名<span class="req">必須</span></label><input id="name" autocomplete="name" value="' + esc(S.name) + '">';
-      h += '<label for="phone">電話番号<span class="req">必須</span></label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" value="' + esc(S.phone) + '">';
-      h += '<label for="email">メールアドレス<span class="req">必須</span></label><input id="email" type="email" inputmode="email" autocomplete="email" value="' + esc(S.email) + '">';
-      h += '<label for="note">ご要望・食物アレルギーなど</label><textarea id="note" rows="3" placeholder="例：到着が遅くなります／1名 甲殻類アレルギー など">' + esc(S.note) + '</textarea>';
+      var p = plan(S.item) || {};
+      h += '<h4><span class="stepn">4</span>' + esc(t("f4")) + '</h4><label for="dinnerSel">' + esc(t("dinner")) + '</label><select id="dinnerSel">';
+      var opts = ["17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00"];
+      if (S.item === "P2") opts = [""].concat(opts);
+      opts.forEach(function (o) { h += '<option value="' + o + '"' + (S.dinner === o ? " selected" : "") + '>' + (o ? o : esc(t("dinnerNone"))) + '</option>'; });
+      h += '</select>';
+      if (p.pairing) h += '<label class="check"><input type="checkbox" id="pairing"' + (S.pairing ? " checked" : "") + '>' + esc(t("pairing")) + '</label>';
+      h += '<h4><span class="stepn">5</span>' + esc(t("f5")) + '</h4>';
+      h += field("name", t("name"), "text", "name", true) + field("email", t("email"), "email", "email", true) + field("phone", t("phone"), "tel", "tel", true) + field("country", t("country"), "text", "country-name", false);
+      h += '<label for="note">' + esc(t("note")) + '</label><textarea id="note" rows="4" placeholder="' + esc(t("notePh")) + '">' + esc(S.note) + '</textarea>';
       h += '<input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">';
-      h += '<p class="msg" id="msg" role="alert"></p>';
+      h += '<p class="msg" id="msg" role="alert"></p><p><button class="go" type="button" id="toConfirm" style="width:100%">' + esc(t("check")) + '</button></p>';
     }
     app.innerHTML = h;
     bind();
-    updateBar();
   }
-
-  function stayForm() {
-    var h = '<h2><span class="n">1</span>お部屋を選ぶ</h2><div class="chips">';
-    C.rooms.forEach(function (r) {
-      h += '<button type="button" class="chip wide" data-item="' + esc(r.id) + '" aria-pressed="' + (S.item === r.id) + '"><b>' + esc(r.name) + '</b><small>1泊 ' + yen(r.price) + '（1室）・' + r.cap + '名様まで</small>' + (r.desc ? '<span class="desc">' + esc(r.desc) + '</span>' : '') + '</button>';
-    });
-    h += '</div>';
-    if (!room()) return h;
-    h += '<h2><span class="n">2</span>チェックイン日</h2><input id="date" type="date" min="' + C.first + '" max="' + C.last + '" value="' + esc(S.date) + '">';
-    h += '<p class="note">チェックイン ' + esc(C.checkin) + '〜／チェックアウト 〜' + esc(C.checkout) + '。Webでは ' + label(C.first) + ' 〜 ' + label(C.last) + ' のご予約を承ります。</p>';
-    h += '<h2><span class="n">3</span>泊数</h2><div class="card">' + step("nights", "泊数", "Webでは14泊まで", S.nights, S.nights <= 1, S.nights >= 14) + '</div>';
-    if (S.date) {
-      var b = stayBlocked();
-      if (S.date < C.first || S.date > C.last) h += '<p class="warn">この日はWebでご予約いただけません。' + label(C.first) + ' 〜 ' + label(C.last) + ' の間でお選びください。</p>';
-      else if (b) h += '<p class="warn">' + label(b) + 'の夜はご予約いただけません。日付か泊数を変えてお試しください。</p>';
-      else h += '<p class="ok">' + label(S.date) + ' 〜 ' + label(addDays(S.date, S.nights)) + '（' + S.nights + '泊）はご予約いただけます。</p>';
-    }
-    return h;
-  }
-
-  function expForm() {
-    var h = '<h2><span class="n">1</span>体験を選ぶ</h2><div class="chips">';
-    C.exps.forEach(function (e) {
-      h += '<button type="button" class="chip wide" data-item="' + esc(e.id) + '" aria-pressed="' + (S.item === e.id) + '"><b>' + esc(e.name) + '</b><small>お一人様 ' + yen(e.price) + (e.dur ? '・' + esc(e.dur) : '') + '・定員' + e.cap + '名</small>' + (e.desc ? '<span class="desc">' + esc(e.desc) + '</span>' : '') + '</button>';
-    });
-    h += '</div>';
-    var e = exp();
-    if (!e) return h;
-    h += '<h2><span class="n">2</span>開催日時を選ぶ</h2>';
-    if (!e.sessions.length) return h + '<p class="note">現在、Webでご予約いただける回はありません。' + telNote() + '</p>';
-    var days = [], by = {};
-    e.sessions.forEach(function (s) { if (!by[s.date]) { by[s.date] = []; days.push(s.date); } by[s.date].push(s); });
-    var limit = showAll ? days.length : Math.min(days.length, 8);
-    for (var i = 0; i < limit; i++) {
-      h += '<p class="day">' + label(days[i]) + '</p><div class="chips">';
-      by[days[i]].forEach(function (s) {
-        var on = S.date === s.date && S.time === s.time;
-        h += '<button type="button" class="chip" data-ses="' + s.date + '|' + s.time + '" aria-pressed="' + on + '"' + (s.left ? '' : ' disabled') + '><b>' + s.time + '〜</b><small>' + (s.left ? '受付中' : '満席') + '</small></button>';
-      });
-      h += '</div>';
-    }
-    if (limit < days.length) h += '<p><button type="button" class="ghost" id="more">もっと先の日程を見る</button></p>';
-    return h;
-  }
-
-  function step(key, lb, sub, val, minOff, maxOff) {
-    return '<div class="step"><div class="lb">' + lb + '<small>' + sub + '</small></div><div class="qty"><button type="button" data-dec="' + key + '" aria-label="' + lb + 'を減らす"' + (minOff ? ' disabled' : '') + '>−</button><output>' + val + (key === "people" ? "名" : "泊") + '</output><button type="button" data-inc="' + key + '" aria-label="' + lb + 'を増やす"' + (maxOff ? ' disabled' : '') + '>＋</button></div></div>';
-  }
+  function field(id, lb, type, ac, req) { return '<label for="' + id + '">' + esc(lb) + (req ? '<span class="req">' + esc(t("req")) + '</span>' : '') + '</label><input id="' + id + '" type="' + type + '" autocomplete="' + ac + '" value="' + esc(S[id]) + '">'; }
+  function qty(k, lb, sub, val, minOff, maxOff) { return '<div class="row"><div><b>' + esc(lb) + '</b>' + (sub ? '<br><span class="muted">' + esc(sub) + '</span>' : '') + '</div><div class="qty"><button type="button" data-dec="' + k + '" aria-label="−"' + (minOff ? " disabled" : "") + '>−</button><output>' + esc(val) + '</output><button type="button" data-inc="' + k + '" aria-label="+"' + (maxOff ? " disabled" : "") + '>＋</button></div></div>'; }
 
   function bind() {
-    app.querySelectorAll("[data-kind]").forEach(function (b) { b.onclick = function () { keep(); if (S.kind !== b.dataset.kind) { S.kind = b.dataset.kind; S.item = ""; S.date = ""; S.time = ""; } render(); }; });
-    app.querySelectorAll("[data-item]").forEach(function (b) { b.onclick = function () { keep(); if (S.item !== b.dataset.item) { S.item = b.dataset.item; if (S.kind === "exp") { S.date = ""; S.time = ""; } } render(); }; });
-    app.querySelectorAll("[data-ses]").forEach(function (b) { b.onclick = function () { keep(); var p = b.dataset.ses.split("|"); S.date = p[0]; S.time = p[1]; render(); }; });
-    app.querySelectorAll("[data-inc],[data-dec]").forEach(function (b) { b.onclick = function () { keep(); var k = b.dataset.inc || b.dataset.dec; S[k] += b.dataset.inc ? 1 : -1; if (S[k] < 1) S[k] = 1; if (k === "nights" && S[k] > 14) S[k] = 14; render(); }; });
+    document.querySelectorAll("#app [data-item]").forEach(function (b) { b.onclick = function () { keep(); S.item = b.dataset.item; if (S.item === "P2") S.dinner = ""; else if (!S.dinner) S.dinner = "18:00"; render(); }; });
+    document.querySelectorAll("#app [data-inc],#app [data-dec]").forEach(function (b) { b.onclick = function () { keep(); var k = b.dataset.inc || b.dataset.dec; S[k] += b.dataset.inc ? 1 : -1; if (S[k] < 1) S[k] = 1; var r = room(); if (k === "people" && r && S[k] > r.cap) S[k] = r.cap; if (k === "nights" && S[k] > 14) S[k] = 14; render(); }; });
     var d = $("date"); if (d) d.onchange = function () { keep(); render(); };
-    var m = $("more"); if (m) m.onclick = function () { keep(); showAll = true; render(); };
-  }
-
-  function summary() {
-    if (S.kind === "stay") { var r = room(); return { kind: "宿泊", item: r.name, when: label(S.date) + " チェックイン " + C.checkin + "〜<br>" + label(addDays(S.date, S.nights)) + " チェックアウト 〜" + C.checkout + "（" + S.nights + "泊）", line: [r.name, yen(r.price) + " × " + S.nights + "泊"] }; }
-    var e = exp(); return { kind: "体験", item: e.name, when: label(S.date) + " " + S.time + "〜" + (e.dur ? "（" + esc(e.dur) + "）" : ""), line: [e.name, yen(e.price) + " × " + S.people + "名"] };
-  }
-
-  function updateBar() {
-    var ok = ready();
-    bar.hidden = !ok;
-    if (!ok) return;
-    $("barTotal").textContent = yen(total());
-    $("barSub").textContent = (S.kind === "stay" ? S.nights + "泊・" : "") + S.people + "名";
-    var g = $("barGo");
-    if (view === "confirm") { g.textContent = "予約リクエストを送信"; g.onclick = send; }
-    else { g.textContent = "内容を確認する"; g.disabled = false; g.onclick = toConfirm; }
+    var c = $("toConfirm"); if (c) c.onclick = toConfirm;
   }
 
   function toConfirm() {
     keep();
     var m = $("msg");
-    if (!S.name) return say("代表者名を入れてください。", "name");
-    if (!/^[0-9０-９+\-ー（）() ]{9,20}$/.test(S.phone)) return say("電話番号を入れてください。", "phone");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(S.email)) return say("メールアドレスを正しく入れてください。", "email");
-    view = "confirm"; render(); window.scrollTo(0, $("app").offsetTop - 10);
-    function say(t, id) { if (m) m.textContent = t; var e = $(id); if (e) e.focus(); }
+    if (!S.name) return say("vName", "name");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(S.email)) return say("vEmail", "email");
+    if (!/^[0-9０-９+\-ー（）() ]{7,24}$/.test(S.phone)) return say("vPhone", "phone");
+    view = "confirm"; render(); $("book").scrollIntoView();
+    function say(k, id) { m.textContent = t(k); var e = $(id); if (e) e.focus(); }
   }
 
   function renderConfirm() {
-    var s = summary();
-    var h = '<h2><span class="n">✓</span>ご予約内容の確認</h2><div class="card conf"><dl>' +
-      '<dt>ご予約</dt><dd>' + s.kind + '（' + esc(s.item) + '）</dd><dt>日時</dt><dd>' + s.when + '</dd><dt>人数</dt><dd>' + S.people + '名</dd>' +
-      '<dt>代表者</dt><dd>' + esc(S.name) + ' 様</dd><dt>電話</dt><dd>' + esc(S.phone) + '</dd><dt>メール</dt><dd style="word-break:break-all">' + esc(S.email) + '</dd>' +
-      (S.note ? '<dt>ご要望</dt><dd style="font-weight:400">' + esc(S.note) + '</dd>' : '') + '</dl></div>';
-    h += '<h2>料金</h2><div class="card"><table class="price"><tr><td>' + esc(s.line[0]) + '<br><span class="muted">' + s.line[1] + '</span></td><td>' + yen(total()) + '</td></tr></table>' +
-      '<div class="total"><span>合計</span><span>' + yen(total()) + '</span></div></div>';
-    h += '<p class="note">このフォームは<strong>予約リクエスト</strong>です。送信後、施設からのご連絡をもってご予約確定となります。</p>';
-    h += '<p class="msg" id="msg" role="alert"></p><p><button class="ghost" type="button" id="back">← 入力に戻る</button></p>';
-    app.innerHTML = h;
+    var r = room(), out = addDays(S.date, S.nights);
+    var rows = [[t("cPlan"), pName(r)], [t("cDates"), fmt(S.date) + " → " + fmt(out) + " (" + S.nights + " " + (S.nights > 1 ? t("nN") : t("n1")) + ")"], [t("cGuests"), S.people + " " + (S.people > 1 ? t("gN") : t("g1"))],
+      [t("cDinner"), S.dinner || t("noDinner")]];
+    if (S.pairing) rows.push([t("cPair"), t("yes")]);
+    rows.push([t("cName"), S.name], [t("cEmail"), S.email], [t("cPhone"), S.phone]);
+    if (S.country) rows.push([t("cCountry"), S.country]);
+    if (S.note) rows.push([t("cNote"), S.note]);
+    var h = '<h4><span class="stepn">✓</span>' + esc(t("check")) + '</h4><div class="card conf"><dl>' + rows.map(function (x) { return "<dt>" + esc(x[0]) + "</dt><dd>" + esc(x[1]) + "</dd>"; }).join("") + '</dl></div>';
+    h += '<p class="muted" style="margin-top:10px">' + esc(priceText(S.item)) + ' — ' + esc(t("priceNote")) + '</p><p class="muted">' + esc(t("bookNote")) + '</p>';
+    h += '<p class="msg" id="msg" role="alert"></p><p><button class="go" type="button" id="send" style="width:100%">' + esc(t("send")) + '</button></p><p><button class="ghost" type="button" id="back">' + esc(t("back")) + '</button></p>';
+    $("app").innerHTML = h;
     $("back").onclick = function () { view = "form"; render(); };
-    updateBar();
+    $("send").onclick = send;
   }
 
   function send() {
-    var btn = $("barGo"), msg = $("msg");
-    btn.disabled = true; msg.style.color = "var(--soft)"; msg.textContent = "送信しています…";
-    var arg = { kind: S.kind, item: S.item, date: S.date, nights: S.nights, time: S.time, people: S.people, name: S.name, phone: S.phone, email: S.email, note: S.note, hp: ($("hp") || {}).value || "" };
+    var btn = $("send"), msg = $("msg");
+    btn.disabled = true; msg.style.color = "var(--soft)"; msg.textContent = t("sending");
+    var arg = { lang: L, kind: "stay", item: S.item, date: S.date, nights: S.nights, people: S.people, dinner: S.dinner, pairing: S.pairing, name: S.name, email: S.email, phone: S.phone, country: S.country, note: S.note, hp: ($("hp") || {}).value || "" };
     fetch(API, { method: "POST", credentials: "omit", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ fn: "hakkoSubmit", arg: arg }) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         var r = j && j.result;
         if (!j || !j.ok || !r) throw new Error("ng");
-        if (!r.ok) { btn.disabled = false; msg.style.color = ""; msg.textContent = r.msg || "送信できませんでした。"; return; }
-        bar.hidden = true;
-        app.innerHTML = '<div class="card done" style="margin-top:24px"><p class="muted">受付番号 ' + esc(r.id) + '</p><p class="big">予約リクエストを受け付けました</p>' +
-          '<p><strong>施設からのご連絡をもってご予約確定となります。</strong></p>' +
-          '<p>' + esc(r.kind) + '（' + esc(r.item) + '）<br>' + esc(r.when) + '<br>' + r.people + '名・合計 ' + yen(r.total) + '</p>' +
-          '<p class="muted">受付内容を ' + esc(S.email) + ' にお送りしました。' + telNote() + '</p></div>';
-        window.scrollTo(0, $("app").offsetTop - 10);
+        if (!r.ok) { btn.disabled = false; msg.style.color = ""; msg.textContent = r.msg || t("errSend"); return; }
+        view = "done";
+        $("app").innerHTML = '<div class="card done"><p class="muted">No. ' + esc(r.id) + '</p><p class="big">' + esc(t("doneT")) + '</p><p><strong>' + esc(t("doneS")) + '</strong></p><p>' + esc(pName(room())) + '<br>' + esc(r.when) + '</p><p class="muted">' + esc(t("doneM")(S.email)) + '</p></div>';
+        $("book").scrollIntoView();
       })
-      .catch(function () { btn.disabled = false; msg.style.color = ""; msg.textContent = "送信できませんでした。通信状況を確かめて、もう一度お試しください。"; });
+      .catch(function () { btn.disabled = false; msg.style.color = ""; msg.textContent = t("errSend"); });
   }
 
+  document.querySelectorAll(".lang button").forEach(function (b) { b.onclick = function () { keep(); L = b.dataset.lang; try { history.replaceState(null, "", "?lang=" + L + location.hash); } catch (e) {} applyStatic(); render(); }; });
+  applyStatic();
   load();
 })();
 </script>
