@@ -286,8 +286,6 @@
   ];
   function img(i) { return CDN + IMG[i]; }
 
-  // ===== 料金（ここを変えればページ全体に反映） =====
-  var PRICE = { dinner: 30000, stay: 30000, pairing: 10000, brewery: 95000, regular: 4 };
 
   var T = {
     en: {
@@ -315,7 +313,7 @@
       ],
       chefQ: "“What is everyday life for people here is the greatest luxury for travellers.”",
       plansEy: "Plans", plansH: "Choose your stay",
-      plansNote: "All stays are 1 night / 2 days with the whole floor to yourselves and a self-serve Niigata breakfast. Prices below are per person, based on 4 guests. For 1–3 guests we adjust the price and confirm it by email.",
+      plansNote: "All stays are 1 night / 2 days with the whole floor to yourselves and a self-serve Niigata breakfast. Prices are per person and depend on group size; we confirm the final price by email.",
       expEy: "Experiences", expH: "Add the fermentation town to your stay",
       exp1: "Programs created with local miso makers, sake breweries and the SNOW FOOD Nagaoka network. Add any of them to your request — or book experiences only. Prices are per person (tax included); we confirm availability with each partner.",
       spaceEy: "The space", spaceH: "A whole floor, just for you",
@@ -350,7 +348,7 @@
       notePh: "e.g. one guest is vegetarian; arriving around 16:00", req: "required",
       check: "Review request", back: "← Edit", send: "Send booking request", sending: "Sending…",
       cPlan: "Plan", cDates: "Dates", cGuests: "Guests", cDinner: "Dinner", cPair: "Sake pairing", cExp: "Experiences", cName: "Name", cEmail: "Email", cPhone: "Phone", cCountry: "Country", cNote: "Notes", noDinner: "Not decided",
-      est: "Estimated total", estNote: "Estimate for reference (tax incl.). We confirm the final price by email.", estAsk: "Price for fewer than 4 guests is adjusted — we will quote by email.", estMulti: "Estimate shows the first night; extra nights are quoted by email.",
+      est: "Estimated total", estNote: "Estimate for reference (tax incl.). We confirm the final price by email.", estAsk: "For this group size we will quote the price by email.", estMulti: "Estimate shows the first night; extra nights are quoted by email.",
       doneT: "Thank you — we received your request", doneS: "Your booking is not confirmed yet. We will reply by email with availability, the final price and payment details.",
       doneM: function (e) { return "A copy has been sent to " + e + ". If you don’t see it, please check your spam folder or write to hakkohouse@suzugroup.com."; },
       errLoad: "We couldn’t load the booking form.", retry: "Try again", errSend: "Could not send. Please check your connection and try again.",
@@ -384,7 +382,7 @@
       ],
       chefQ: "「その土地の人にとっての日常こそ、旅する人にとっての最高の贅沢。」",
       plansEy: "Plans", plansH: "プランを選ぶ",
-      plansNote: "どのプランも1泊2日・2階貸切・新潟らしい朝食セット（セルフ）付き。料金は4名様でのお一人様料金です。1〜3名様は料金を調整し、メールでお知らせします。",
+      plansNote: "どのプランも1泊2日・2階貸切・新潟らしい朝食セット（セルフ）付き。料金は人数によって変わるお一人様料金です。確定した料金はメールでお知らせします。",
       expEy: "Experiences", expH: "発酵のまちを、宿泊にプラス",
       exp1: "味噌蔵・酒蔵・スノーフード長岡のネットワークと一緒につくった体験プログラムです。宿泊に追加することも、体験だけのリクエストもできます。料金はお一人様（税込）。各パートナーの受入れを確認してご案内します。",
       spaceEy: "The space", spaceH: "2階をまるごと、あなただけに",
@@ -419,7 +417,7 @@
       notePh: "例：1名ベジタリアン／16時ごろ到着予定", req: "必須",
       check: "内容を確認する", back: "← 入力に戻る", send: "予約リクエストを送信", sending: "送信しています…",
       cPlan: "プラン", cDates: "日程", cGuests: "人数", cDinner: "ご夕食", cPair: "日本酒ペアリング", cExp: "体験", cName: "代表者", cEmail: "メール", cPhone: "電話", cCountry: "国・地域", cNote: "ご要望", noDinner: "未定",
-      est: "料金の目安", estNote: "目安です（税込）。確定した料金はメールでお知らせします。", estAsk: "1〜3名様は料金を調整してメールでお見積りします。", estMulti: "目安は1泊目の料金です。2泊目以降はメールでお見積りします。",
+      est: "料金の目安", estNote: "目安です（税込）。確定した料金はメールでお知らせします。", estAsk: "この人数の料金はメールでお見積りします。", estMulti: "目安は1泊目の料金です。2泊目以降はメールでお見積りします。",
       doneT: "予約リクエストを受け付けました", doneS: "まだご予約は確定していません。空き状況・料金・お支払い方法を施設からメールでお知らせします。",
       doneM: function (e) { return "受付内容を " + e + " にお送りしました。届かない場合は迷惑メールフォルダをご確認いただくか、hakkohouse@suzugroup.com までご連絡ください。"; },
       errLoad: "予約フォームを読み込めませんでした。", retry: "もう一度読み込む", errSend: "送信できませんでした。通信状況を確かめて、もう一度お試しください。",
@@ -465,18 +463,32 @@
         items: ["ご夕食：ちぃぼうコース（12〜14品・約2時間／17:00以降）季節野菜のディップサラダ、新潟前菜盛り合わせ、寺泊港のお刺身、山古志和牛と野菜の炉ばた焼き、炊き立てごはん など", "ご朝食：朝食セット（セルフ）"] } }
   };
   var ORDER = ["P1", "P4", "P2", "P3"];
-  function priceRows(id) {
-    var y = t("yen"), pp = t("pp");
-    if (id === "P1") return [[L === "ja" ? "シェフのディナー（11皿）" : "Chef’s dinner (11 courses)", y(PRICE.dinner) + pp], [L === "ja" ? "宿泊（2階貸切・朝食付き）" : "Stay (whole floor, breakfast)", y(PRICE.stay) + pp], [L === "ja" ? "日本酒ペアリング（オプション）" : "Sake pairing (option)", "+" + y(PRICE.pairing) + pp]];
-    if (id === "P4") return [[L === "ja" ? "蔵見学・アテンド・ディナー・ペアリング・宿泊" : "Brewery tour, guide, dinner, sake pairing & stay", y(PRICE.brewery) + pp]];
-    return null;
+  // 料金はスプレッドシート「HAKKO料金」から（人数ごと・1名あたり）。空欄＝要見積り
+  function PR(id) { return (C && C.prices && C.prices[id]) || null; }
+  function groups(arr) { // [[from,to,value],...]
+    var g = [];
+    for (var n = 1; n <= 7; n++) { var v = arr ? arr[n] : null; if (v === null || v === undefined) continue; var last = g[g.length - 1]; if (last && last[1] === n - 1 && last[2] === v) last[1] = n; else g.push([n, n, v]); }
+    return g;
   }
+  function gLabel(a, b) { if (L === "ja") return a === b ? a + "名" : a + "〜" + b + "名"; return a === b ? a + (a > 1 ? " guests" : " guest") : a + "–" + b + " guests"; }
+  function perPerson(id, n) { var p = PR(id); if (!p) return null; if (p.set) return p.set[n]; if (p.dinner && p.stay) return p.dinner[n] === null || p.stay[n] === null ? null : p.dinner[n] + p.stay[n]; return null; }
+  function priceRows(id) {
+    var p = PR(id); if (!p) return null;
+    var y = t("yen"), pp = t("pp"), rows = [];
+    var lab = { dinner: L === "ja" ? "シェフのディナー（11皿）" : "Chef’s dinner (11 courses)", stay: L === "ja" ? "宿泊（2階貸切・朝食付き）" : "Stay (whole floor, breakfast)", set: L === "ja" ? "蔵見学・アテンド・ディナー・ペアリング・宿泊" : "Brewery tour, guide, dinner, pairing & stay", pairing: L === "ja" ? "日本酒ペアリング（オプション）" : "Sake pairing (option)" };
+    ["set", "dinner", "stay", "pairing"].forEach(function (k) {
+      var g = groups(p[k]); if (!g.length) return;
+      g.forEach(function (x, i) { rows.push([i ? "" : lab[k], g.length > 1 || k !== "pairing" ? gLabel(x[0], x[1]) : "", (k === "pairing" ? "+" : "") + y(x[2]) + pp]); });
+    });
+    return rows.length ? rows : null;
+  }
+  function minPP(id) { var m = null; for (var n = 1; n <= 7; n++) { var v = perPerson(id, n); if (v !== null && (m === null || v < m)) m = v; } return m; }
   function estimate() {
-    if (S.item === "__exp") return null;
-    var n = S.people;
-    if (S.item === "P1") return n >= PRICE.regular ? (PRICE.dinner + PRICE.stay) * n + PRICE.pairing * S.pairN : -1;
-    if (S.item === "P4") return n >= PRICE.regular ? PRICE.brewery * n : -1;
-    return null;
+    if (isExp() || !PR(S.item)) return null;
+    var n = S.people, pp = perPerson(S.item, n);
+    if (pp === null) return -1;
+    var p = PR(S.item), pair = p.pairing && p.pairing[n] ? p.pairing[n] * S.pairN : 0;
+    return pp * n + pair;
   }
 
   var EXPS = [
@@ -562,7 +574,7 @@
       var p = PLANS[id], x = p[L], rows = priceRows(id);
       return '<article class="plan"><div class="gal">' + p.imgs.map(function (i) { return '<img src="' + img(i) + '" alt="" loading="lazy">'; }).join("") + '</div>' +
         '<div class="body"><span class="tag">' + esc(x.tag) + '</span><h3>' + esc(x.name) + '</h3>' +
-        (rows ? '<table class="price-tbl">' + rows.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join("") + '</table><p class="muted" style="margin:0 0 8px">' + esc(L === "ja" ? "4名様での料金です。1〜3名様は調整してお見積りします。" : "Based on 4 guests. For 1–3 guests we quote an adjusted price.") + '</p>' : '<p class="price">' + esc(t("ask")) + '</p>') +
+        (rows ? '<table class="price-tbl">' + rows.map(function (r) { return '<tr><td>' + (r[0] ? '<b>' + esc(r[0]) + '</b>' + (r[1] ? '<br>' : '') : '') + (r[1] ? '<span class="muted">' + esc(r[1]) + '</span>' : '') + '</td><td>' + esc(r[2]) + '</td></tr>'; }).join("") + '</table><p class="muted" style="margin:0 0 8px">' + esc(L === "ja" ? "料金はお一人様・税込。表にない人数はお見積りします。" : "Per person, tax included. Other group sizes: price on request.") + '</p>' : '<p class="price">' + esc(t("ask")) + '</p>') +
         '<p>' + esc(x.desc) + '</p>' +
         (x.value.length ? '<div class="value"><b>' + esc(t("valueH")) + '</b><ul>' + x.value.map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + '</ul></div>' : '') +
         '<details><summary>' + esc(t("incl")) + '</summary><ul>' + x.items.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + '</ul></details>' +
@@ -601,7 +613,7 @@
     if (view === "done") return;
     var h = '<h4><span class="stepn">1</span>' + esc(t("f1")) + '</h4><div class="chips">';
     ORDER.forEach(function (id) { if (!C.rooms.some(function (r) { return r.id === id; })) return; var rows = priceRows(id);
-      h += '<button type="button" class="chip" data-item="' + id + '" aria-pressed="' + (S.item === id) + '"><b>' + esc(pName(id)) + '</b><small>' + esc(id === "P1" ? t("yen")(PRICE.dinner + PRICE.stay) + t("pp") + (L === "ja" ? "（ディナー＋宿泊）" : " (dinner + stay)") : rows ? rows[0][1] : t("ask")) + '</small></button>'; });
+      h += '<button type="button" class="chip" data-item="' + id + '" aria-pressed="' + (S.item === id) + '"><b>' + esc(pName(id)) + '</b><small>' + esc(minPP(id) !== null ? (L === "ja" ? t("yen")(minPP(id)) + t("pp") + "〜" : "From " + t("yen")(minPP(id)) + t("pp")) : t("ask")) + '</small></button>'; });
     h += '<button type="button" class="chip" data-item="__exp" aria-pressed="' + isExp() + '"><b>' + esc(t("onlyExp")) + '</b><small>' + esc(t("onlyExpS")) + '</small></button></div>';
     if (S.item) {
       h += '<h4><span class="stepn">2</span>' + esc(t("f2")) + '</h4><input id="date" type="date" min="' + C.first + '" max="' + C.last + '" value="' + esc(S.date) + '">';
@@ -623,7 +635,7 @@
         if (S.item === "P2") opts = [""].concat(opts);
         opts.forEach(function (o) { h += '<option value="' + o + '"' + (S.dinner === o ? " selected" : "") + '>' + (o ? o : esc(t("dinnerNone"))) + '</option>'; });
         h += '</select>';
-        if (p.pairing === "option") h += '<div class="card" style="margin-top:12px">' + qty("pairN", t("pairG"), t("pairS"), S.pairN + " " + (S.pairN > 1 ? t("gN") : t("g1")), S.pairN <= 0, S.pairN >= S.people) + '</div>';
+        if (p.pairing === "option") h += '<div class="card" style="margin-top:12px">' + qty("pairN", t("pairG"), (PR(S.item) && PR(S.item).pairing && PR(S.item).pairing[S.people] ? "+" + t("yen")(PR(S.item).pairing[S.people]) + t("pp") : t("pairS")), S.pairN + " " + (S.pairN > 1 ? t("gN") : t("g1")), S.pairN <= 0, S.pairN >= S.people) + '</div>';
         if (p.pairing === "included") h += '<p class="ok">' + esc(t("pairInc")) + '</p>';
       }
       h += '<p class="muted" style="margin:14px 0 0"><b>' + esc(t("fx")) + '</b></p>';
@@ -672,7 +684,7 @@
     function say(k, id) { m.textContent = t(k); var e = $(id); if (e) e.focus(); }
   }
 
-  function estText() { var e = estimate(); if (e === null) return ""; return e > 0 ? t("yen")(e) : (L === "ja" ? "要お見積り（1〜3名様）" : "Quote (1–3 guests)"); }
+  function estText() { var e = estimate(); if (e === null) return ""; return e > 0 ? t("yen")(e) : (L === "ja" ? "要お見積り" : "Quote by email"); }
   function renderConfirm() {
     var rows = [[t("cPlan"), isExp() ? t("onlyExp") : pName(S.item)]];
     rows.push([t("cDates"), isExp() ? fmt(S.date) : fmt(S.date) + " → " + fmt(addDays(S.date, S.nights)) + " (" + S.nights + " " + (S.nights > 1 ? t("nN") : t("n1")) + ")"]);
@@ -697,7 +709,7 @@
     btn.disabled = true; msg.style.color = "var(--soft)"; msg.textContent = t("sending");
     var e = estimate();
     var arg = { lang: L, kind: isExp() ? "tour" : "stay", item: isExp() ? "" : S.item, date: S.date, nights: S.nights, people: S.people, dinner: isExp() ? "" : S.dinner,
-      pairingCount: S.pairN, tours: S.tours.map(expNameJa), estimate: e === null ? "" : (e > 0 ? e.toLocaleString("ja-JP") + "円" : "1〜3名のため要見積り"),
+      pairingCount: S.pairN, tours: S.tours.map(expNameJa), estimate: e === null ? "" : (e > 0 ? e.toLocaleString("ja-JP") + "円" : "この人数は要見積り"),
       name: S.name, email: S.email, phone: S.phone, country: S.country, note: S.note, hp: ($("hp") || {}).value || "" };
     fetch(API, { method: "POST", credentials: "omit", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ fn: "hakkoSubmit", arg: arg }) })
       .then(function (r) { return r.json(); })
