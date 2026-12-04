@@ -573,7 +573,7 @@
     var ids = ORDER.filter(function (id) { return !C || C.rooms.some(function (r) { return r.id === id; }); });
     $("planCards").innerHTML = ids.map(function (id) {
       var p = PLANS[id], x = p[L], rows = priceRows(id);
-      return '<article class="plan"><div class="gal">' + p.imgs.map(function (i) { return '<img src="' + img(i) + '" alt="" loading="lazy">'; }).join("") + '</div>' +
+      return '<article class="plan" id="plan-' + id + '"><div class="gal">' + p.imgs.map(function (i) { return '<img src="' + img(i) + '" alt="" loading="lazy">'; }).join("") + '</div>' +
         '<div class="body"><span class="tag">' + esc(x.tag) + '</span><h3>' + esc(x.name) + '</h3>' +
         (rows ? '<table class="price-tbl">' + rows.map(function (r) { return '<tr><td>' + (r[0] ? '<b>' + esc(r[0]) + '</b>' + (r[1] ? '<br>' : '') : '') + (r[1] ? '<span class="muted">' + esc(r[1]) + '</span>' : '') + '</td><td>' + esc(r[2]) + '</td></tr>'; }).join("") + '</table><p class="muted" style="margin:0 0 8px">' + esc(L === "ja" ? "料金はお一人様・税込。表にない人数はお見積りします。" : "Per person, tax included. Other group sizes: price on request.") + '</p>' : '<p class="price">' + esc(t("ask")) + '</p>') +
         '<p>' + esc(x.desc) + '</p>' +
@@ -587,7 +587,7 @@
   function renderExps() {
     $("expCards").innerHTML = EXPS.map(function (e) {
       var x = e[L], on = S.tours.indexOf(e.id) >= 0;
-      return '<div class="exp">' + (e.img !== null ? '<img src="' + img(e.img) + '" alt="" loading="lazy">' : '') +
+      return '<div class="exp" id="exp-' + e.id + '">' + (e.img !== null ? '<img src="' + img(e.img) + '" alt="" loading="lazy">' : '') +
         '<span class="area">' + esc(e.area) + '</span><h3>' + esc(x[0]) + '</h3><p class="meta">' + esc(x[1]) + '</p><p style="margin-bottom:6px">' + esc(x[2]) + '</p>' +
         '<p style="margin:0"><strong>' + esc(t("yen")(e.price)) + esc(t("pp")) + (e.id === 7 ? (L === "ja" ? "〜" : "+") : "") + '</strong></p>' +
         (e.sameDay ? '<p class="muted" style="margin:6px 0 0">' + esc(t("sameDay")) + '</p>' :
@@ -735,9 +735,15 @@
       .catch(function () { btn.disabled = false; msg.style.color = ""; msg.textContent = t("errSend"); });
   }
 
-  document.querySelectorAll(".lang button").forEach(function (b) { b.onclick = function () { keep(); L = b.dataset.lang; try { history.replaceState(null, "", "?lang=" + L + location.hash); } catch (e) {} applyStatic(); render(); }; });
+  document.querySelectorAll(".lang button").forEach(function (b) { b.onclick = function () { keep(); L = b.dataset.lang; try { var q2 = new URLSearchParams(location.search); q2.set("lang", L); history.replaceState(null, "", "?" + q2.toString() + location.hash); } catch (e) {} applyStatic(); render(); }; });
+  // 個別リンク：?exp=4 → その体験を追加してスクロール、?plan=P1 → そのプランを表示
+  var qExp = +(qs.get("exp") || 0), qPlan = qs.get("plan") || "";
+  if (qExp && EXPS.some(function (x) { return x.id === qExp && !x.sameDay; })) S.tours.push(qExp);
+  if (PLANS[qPlan]) S.item = qPlan;
   applyStatic();
   load();
+  var target = qExp ? "exp-" + qExp : qPlan ? "plan-" + qPlan : (location.hash || "").slice(1);
+  if (target) setTimeout(function () { var el = document.getElementById(target); if (el) el.scrollIntoView({ block: "start" }); }, 400);
 })();
 </script>
 </body>
