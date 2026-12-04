@@ -356,7 +356,7 @@
       errLoad: "We couldn’t load the booking form.", retry: "Try again", errSend: "Could not send. Please check your connection and try again.",
       vName: "Please enter your name.", vEmail: "Please enter a valid email address.", vPhone: "Please enter your phone number.", vExp: "Please add at least one experience.",
       closed: "Online booking is paused at the moment. Please email hakkohouse@suzugroup.com.", none: "Online booking is being prepared. Please email hakkohouse@suzugroup.com.",
-      ask: "Price on request", pp: "/ person", incl: "What’s included", valueH: "Only at HAKKO HOUSE",
+      ask: "Price on request", pp: " / person", incl: "What’s included", valueH: "Only at HAKKO HOUSE",
       yen: function (n) { return "¥" + Number(n).toLocaleString("en-US"); }
     },
     ja: {
@@ -601,7 +601,7 @@
     if (view === "done") return;
     var h = '<h4><span class="stepn">1</span>' + esc(t("f1")) + '</h4><div class="chips">';
     ORDER.forEach(function (id) { if (!C.rooms.some(function (r) { return r.id === id; })) return; var rows = priceRows(id);
-      h += '<button type="button" class="chip" data-item="' + id + '" aria-pressed="' + (S.item === id) + '"><b>' + esc(pName(id)) + '</b><small>' + esc(rows ? rows[0][1] + (id === "P1" ? " + " + rows[1][1] : "") : t("ask")) + '</small></button>'; });
+      h += '<button type="button" class="chip" data-item="' + id + '" aria-pressed="' + (S.item === id) + '"><b>' + esc(pName(id)) + '</b><small>' + esc(id === "P1" ? t("yen")(PRICE.dinner + PRICE.stay) + t("pp") + (L === "ja" ? "（ディナー＋宿泊）" : " (dinner + stay)") : rows ? rows[0][1] : t("ask")) + '</small></button>'; });
     h += '<button type="button" class="chip" data-item="__exp" aria-pressed="' + isExp() + '"><b>' + esc(t("onlyExp")) + '</b><small>' + esc(t("onlyExpS")) + '</small></button></div>';
     if (S.item) {
       h += '<h4><span class="stepn">2</span>' + esc(t("f2")) + '</h4><input id="date" type="date" min="' + C.first + '" max="' + C.last + '" value="' + esc(S.date) + '">';
