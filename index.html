@@ -801,7 +801,11 @@ function renderBook(log, t) {
     wrap.appendChild(card);
     var c = (B.courses || []).filter(function (x) { return x.id === bk.course; })[0];
     var lines = [formatDate(bk.date) + ' ' + (r.time || ''), t.people + '：' + bk.people + ' ' + t.peopleUnit, (c ? c.name : '')];
-    if (r.estimatedTotal != null) lines.push(b.total + '：' + Number(r.estimatedTotal).toLocaleString() + (state.lang === 'ja' ? '円' : ' JPY'));
+    if (r.estimatedTotal != null) {
+      var tot = Number(r.estimatedTotal), exTax = c && /＋税/.test(c.price || '');
+      if (exTax) lines.push(b.total + '：' + (state.lang === 'ja' ? tot.toLocaleString() + '円＋税（税込 約' + Math.round(tot * 1.1).toLocaleString() + '円）' : 'JPY ' + tot.toLocaleString() + ' + tax (approx. JPY ' + Math.round(tot * 1.1).toLocaleString() + ' incl. tax)'));
+      else lines.push(b.total + '：' + tot.toLocaleString() + (state.lang === 'ja' ? '円' : ' JPY'));
+    }
     wrap.appendChild(el('p', 'bk-sum', lines.join('\n')));
     var ch = el('button', 'ask', b.chat); ch.type = 'button';
     ch.onclick = function () { state.view = 'chat'; render(); };
