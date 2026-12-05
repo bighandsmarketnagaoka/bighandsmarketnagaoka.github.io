@@ -761,6 +761,14 @@ var BOOK_TEXT = {
 };
 var bk = null;
 function bookText() { return BOOK_TEXT[state.lang] || BOOK_TEXT.en; }
+function PERIODT(from, to) {
+  var today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  var md = function (d) { var p = d.split('-'); return state.lang === 'ja' ? (+p[1]) + '月' + (+p[2]) + '日' : (+p[1]) + '/' + (+p[2]) + (p[0] !== today.slice(0, 4) ? '/' + p[0] : ''); };
+  var f = from && from > today ? md(from) : '', t = to ? md(to) : '';
+  if (!f && !t) return '';
+  if (state.lang === 'ja') return (f ? f + 'から' : '') + (t ? t + 'まで' : '') + 'のご予約';
+  return 'For dates ' + (f ? 'from ' + f : '') + (f && t ? ' ' : '') + (t ? 'until ' + t : '');
+}
 function LEADT(n) { var m = { ja: n + '日前までの予約制', en: 'Book at least ' + n + ' days ahead', fr: 'Réservation ' + n + ' jours à l’avance', ko: n + '일 전까지 예약', zh: '需提前' + n + '天预约' }; return m[state.lang] || m.en; }
 function openBook() {
   if (!bk || bk.result) bk = { date: '', time: '', people: 2, seat: 'either', course: '', pairs: {}, name: '', email: '', phone: '', note: '', policy: false, agree: false, newsletter: false, avail: null, checking: false, sending: false, err: '', result: null, seq: 0 };
@@ -883,6 +891,7 @@ function renderBook(log, t) {
     if (c.price) top.appendChild(el('span', 'course-price', c.price));
     cb.appendChild(top);
     if (c.description) cb.appendChild(el('span', 'course-desc', c.description));
+    var per = PERIODT(c.from, c.to); if (per) cb.appendChild(el('span', 'course-desc course-lead', per));
     if (c.lead) cb.appendChild(el('span', 'course-desc course-lead', LEADT(c.lead)));
     cb.onclick = function () { if (cb.disabled) return; bk.course = c.id; list.querySelectorAll('.course').forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); }); cb.classList.add('on'); cb.setAttribute('aria-pressed', 'true'); update(); };
     list.appendChild(cb);
@@ -958,7 +967,8 @@ function renderBook(log, t) {
     var d = bk.date || jstToday(), today = jstToday();
     var shown = [];
     list.querySelectorAll('.course').forEach(function (x) {
-      var inRange = (!x.dataset.from || d >= x.dataset.from) && (!x.dataset.to || d <= x.dataset.to);
+      // 日付を選ぶ前は全コースを見せる（期間はボタンに表示）。日付を選んだら、その日に出せるものだけ
+      var inRange = !bk.date || ((!x.dataset.from || d >= x.dataset.from) && (!x.dataset.to || d <= x.dataset.to));
       var lead = +x.dataset.lead || 0;
       var early = !!(bk.date && lead && (Date.parse(d) - Date.parse(today)) / 86400000 < lead);
       x.style.display = inRange ? '' : 'none';
@@ -966,7 +976,7 @@ function renderBook(log, t) {
       if (inRange && !early) shown.push(x.dataset.id);
       if ((!inRange || early) && bk.course === x.dataset.id) { bk.course = ''; x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); }
     });
-    if (!bk.course && shown.length === 1) { bk.course = shown[0]; list.querySelectorAll('.course').forEach(function (x) { var on = x.dataset.id === bk.course; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
+    if (bk.date && !bk.course && shown.length === 1) { bk.course = shown[0]; list.querySelectorAll('.course').forEach(function (x) { var on = x.dataset.id === bk.course; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
     document.querySelectorAll('.pair-list .pair').forEach(function (row) {
       var tg = row.dataset.targets ? row.dataset.targets.split(',') : [];
       var ok = (!row.dataset.from || d >= row.dataset.from) && (!row.dataset.to || d <= row.dataset.to) && (!tg.length || (bk.course && tg.indexOf(bk.course) >= 0));
