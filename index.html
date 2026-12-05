@@ -966,6 +966,13 @@ function renderBook(log, t) {
       row.style.display = ok ? '' : 'none';
       if (!ok && bk.pairs[row.dataset.id]) bk.pairs[row.dataset.id] = 0;
     });
+    var pl = document.querySelector('.pair-list');
+    if (pl) {
+      var any = [].some.call(pl.querySelectorAll('.pair'), function (r) { return r.style.display !== 'none'; });
+      pl.style.display = any ? '' : 'none';
+      if (pl.previousElementSibling) pl.previousElementSibling.style.display = any ? '' : 'none';
+      left.style.display = any ? '' : 'none';
+    }
   }
   function update() {
     filterByDate();
