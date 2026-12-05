@@ -803,7 +803,10 @@ function renderBook(log, t) {
     var lines = [formatDate(bk.date) + ' ' + (r.time || ''), t.people + '：' + bk.people + ' ' + t.peopleUnit, (c ? c.name : '')];
     if (r.estimatedTotal != null) {
       var tot = Number(r.estimatedTotal), exTax = c && /＋税/.test(c.price || '');
-      if (exTax) lines.push(b.total + '：' + (state.lang === 'ja' ? tot.toLocaleString() + '円＋税（税込 約' + Math.round(tot * 1.1).toLocaleString() + '円）' : 'JPY ' + tot.toLocaleString() + ' + tax (approx. JPY ' + Math.round(tot * 1.1).toLocaleString() + ' incl. tax)'));
+      var room = Number(r.roomFee) || 0, food = tot - room, incl = Math.round(food * 1.1) + room;
+      if (exTax) lines.push(b.total + '：' + (state.lang === 'ja'
+        ? '税込 約' + incl.toLocaleString() + '円（料理・ドリンク ' + food.toLocaleString() + '円＋税' + (room ? '、個室料 ' + room.toLocaleString() + '円（税込）' : '') + '）'
+        : 'approx. JPY ' + incl.toLocaleString() + ' incl. tax (food & drinks JPY ' + food.toLocaleString() + ' + tax' + (room ? ', private room JPY ' + room.toLocaleString() + ' incl. tax' : '') + ')'));
       else lines.push(b.total + '：' + tot.toLocaleString() + (state.lang === 'ja' ? '円' : ' JPY'));
     }
     wrap.appendChild(el('p', 'bk-sum', lines.join('\n')));
