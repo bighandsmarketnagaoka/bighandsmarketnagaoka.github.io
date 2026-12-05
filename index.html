@@ -1388,6 +1388,7 @@ function send(text, shortcut) {
   });
   sel.onchange = function () { state.lang = sel.value; save(); render(); };
   if (CFG.reception) { rc = null; openReception(); }
+  else if (/[?&]book\b/.test(location.search)) { setTimeout(openBook, 0); } // 予約フォームを直接開く（短いリンク /r 用）
   var input = document.getElementById('input');
   input.oninput = updateSend;
   input.onkeydown = function (e) {
