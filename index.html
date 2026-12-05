@@ -769,6 +769,14 @@ function PERIODT(from, to) {
   if (state.lang === 'ja') return (f ? f + 'から' : '') + (t ? t + 'まで' : '') + 'のご予約';
   return 'For dates ' + (f ? 'from ' + f : '') + (f && t ? ' ' : '') + (t ? 'until ' + t : '');
 }
+var SAMEDAY = {
+  ja: { form: '本日のご予約です。Webからのお申し込みは、お店から確認のご連絡をするまで確定しません。確認が間に合わない場合がありますので、お急ぎの方はお電話（0258-80-1713）でご予約ください。', done: '本日のご予約のため、確認が間に合わない場合があります。ご来店前にお電話（0258-80-1713）でご確認いただくと確実です。' },
+  en: { form: 'This is a same-day booking. Online requests are not confirmed until we contact you, and we may not be able to check in time. If you are in a hurry, please call us at +81-258-80-1713.', done: 'Because this is for today, we may not be able to confirm in time. Please call +81-258-80-1713 before coming to be sure.' },
+  fr: { form: 'Réservation pour aujourd’hui : la demande n’est confirmée qu’après notre appel ou e-mail. En cas d’urgence, appelez le +81-258-80-1713.', done: 'Pour aujourd’hui, nous risquons de ne pas confirmer à temps. Appelez le +81-258-80-1713 avant de venir.' },
+  ko: { form: '당일 예약입니다. 웹 신청은 가게에서 확인 연락을 드릴 때까지 확정되지 않으며, 확인이 늦어질 수 있습니다. 급하신 분은 전화(+81-258-80-1713)로 예약해 주세요.', done: '당일 예약이라 확인이 늦어질 수 있습니다. 방문 전에 전화(+81-258-80-1713)로 확인해 주세요.' },
+  zh: { form: '这是当天预约。网上申请在店方联系确认前不算确定，可能来不及确认。如较急，请致电 +81-258-80-1713 预约。', done: '当天预约可能来不及确认，到店前请致电 +81-258-80-1713 确认。' }
+};
+function sameDayT(k) { return (SAMEDAY[state.lang] || SAMEDAY.en)[k]; }
 function LEADT(n) { var m = { ja: n + '日前までの予約制', en: 'Book at least ' + n + ' days ahead', fr: 'Réservation ' + n + ' jours à l’avance', ko: n + '일 전까지 예약', zh: '需提前' + n + '天预约' }; return m[state.lang] || m.en; }
 function openBook() {
   if (!bk || bk.result) bk = { date: '', time: '', people: 2, seat: 'either', course: '', pairs: {}, name: '', email: '', phone: '', note: '', policy: false, agree: false, newsletter: false, avail: null, checking: false, sending: false, err: '', result: null, seq: 0 };
@@ -806,6 +814,7 @@ function renderBook(log, t) {
     card.appendChild(el('p', 'receipt-label', r.waitlist ? b.doneWait : b.doneTitle));
     card.appendChild(el('p', 'receipt-id', r.receiptId));
     card.appendChild(el('p', 'receipt-note', r.waitlist ? b.doneWaitNote : b.doneNote));
+    if (bk.date === new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10)) card.appendChild(el('p', 'receipt-note', sameDayT('done')));
     wrap.appendChild(card);
     var c = (B.courses || []).filter(function (x) { return x.id === bk.course; })[0];
     var lines = [formatDate(bk.date) + ' ' + (r.time || ''), t.people + '：' + bk.people + ' ' + t.peopleUnit, (c ? c.name : '')];
@@ -876,6 +885,8 @@ function renderBook(log, t) {
   }
   var av = el('p', 'bk-avail', ''); av.setAttribute('aria-live', 'polite');
   wrap.appendChild(av);
+  var sd = el('p', 'bk-avail ng', sameDayT('form')); sd.style.display = 'none'; sd.style.marginTop = '6px';
+  wrap.appendChild(sd);
 
   // 2. コースとペアリング
   wrap.appendChild(el('p', 'bk-step', b.s2));
@@ -1009,6 +1020,7 @@ function renderBook(log, t) {
       bk.name.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(bk.email.trim()) && /^[0-9+\-() ]{6,20}$/.test(bk.phone.trim()) && bk.policy && bk.agree;
     go.disabled = !ok || bk.sending;
     errP.textContent = bk.err;
+    sd.style.display = bk.date && bk.date === jstToday() ? '' : 'none';
   }
   di.onchange = di.oninput = function () { if (di.value === bk.date) return; bk.date = di.value; bookCheck(update); };
   var setP = function (n) {
