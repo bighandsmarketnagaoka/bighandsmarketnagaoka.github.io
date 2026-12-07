@@ -53,7 +53,7 @@
   .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
   header.hero { background: var(--deep); color: #f6efe6; }
   .hero .photo { position: relative; }
-  .hero .photo img { width: 100%; aspect-ratio: 3/2; max-height: 560px; object-fit: cover; display: block; }
+  .hero .photo > img { width: 100%; height: auto; aspect-ratio: 3/2; max-height: 560px; object-fit: cover; display: block; }
   .hero .photo .mark { position: absolute; left: 16px; bottom: 14px; background: rgba(255,255,255,.92); border-radius: 10px; padding: 6px 10px; }
   .hero .photo .mark img { height: 44px; width: auto; aspect-ratio: auto; }
   .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -61,7 +61,7 @@
   .gallery img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 10px; display: block; background: #eee7dd; }
   .gallery figcaption { font-size: 12px; color: var(--soft); margin-top: 3px; }
   @media (max-width: 560px) { .gallery { grid-template-columns: 1fr 1fr; } }
-  .wide { width: 100%; border-radius: 14px; display: block; margin: 0 0 12px; }
+  .wide { width: 100%; height: auto; border-radius: 14px; display: block; margin: 0 0 12px; }
   .chef img { width: 100%; max-height: 520px; object-fit: cover; object-position: center 30%; border-radius: 12px; display: block; }
   .hero .wrap { padding-top: 26px; padding-bottom: 30px; }
   .kicker { font-size: 12px; letter-spacing: .18em; color: #d9b896; margin: 0 0 6px; }
