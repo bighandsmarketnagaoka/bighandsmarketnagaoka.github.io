@@ -34,11 +34,21 @@
     var b = document.getElementById("boot"); if (!b) return;
     b.innerHTML = "読み込めませんでした。<br><button type=\"button\" onclick=\"location.reload()\" style=\"margin:12px 0;padding:10px 18px;border-radius:999px;border:0;background:#9a5b34;color:#fff;font-size:15px\">もう一度読み込む</button><br><a href=\"" + GAS + "\" style=\"color:#9a5b34\">うまくいかないときはこちら（別の画面で開く）</a>";
   }
-  var slow = setTimeout(function () { var b = document.getElementById("boot"); if (b) b.insertAdjacentHTML("beforeend", "<p style=\"margin-top:16px\"><a href=\"" + GAS + "\" style=\"color:#9a5b34\">開かないときはこちら（別の画面で開く）</a></p>"); }, 20000);
+  var slow = setTimeout(function () { var b = document.getElementById("boot"); if (b) b.insertAdjacentHTML("beforeend", "<p style=\"margin-top:16px\"><a href=\"" + GAS + "\" style=\"color:#9a5b34\">開かないときはこちら（別の画面で開く）</a></p>"); }, 12000);
   if (!staff || !t) { document.getElementById("boot").textContent = "このリンクは使えません。"; return; }
-  fetch(API + "?api=staff&staff=" + encodeURIComponent(staff) + "&t=" + encodeURIComponent(t), { credentials: "omit", redirect: "follow" })
-    .then(function (r) { return r.json(); })
-    .then(function (j) {
+  // LINE などアプリ内ブラウザだと読み込めないことがあるので、ふつうのブラウザ（Safari / Chrome）で開き直す
+  var ua = navigator.userAgent || "";
+  if (/ Line\//i.test(ua) && !q.get("openExternalBrowser")) { q.set("openExternalBrowser", "1"); location.replace(location.pathname + "?" + q.toString()); return; }
+  if (/FBAN|FBAV|Instagram|KAKAOTALK/i.test(ua)) document.getElementById("boot").insertAdjacentHTML("beforeend", "<p style=\"margin-top:12px\">うまく開かないときは、右上のメニューから「ブラウザで開く」を選んでください。</p>");
+  // 混み合っているときや最初の読み込みで失敗することがあるので、自動で3回まで試す
+  function load(n) {
+    fetch(API + "?api=staff&staff=" + encodeURIComponent(staff) + "&t=" + encodeURIComponent(t) + "&_=" + Date.now(), { credentials: "omit", redirect: "follow", cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(show)
+      .catch(function () { if (n < 3) { var b = document.getElementById("boot"); if (b && n === 1) b.insertAdjacentHTML("beforeend", "<p>もう一度読み込んでいます…</p>"); setTimeout(function () { load(n + 1); }, 1500 * n); } else fail(); });
+  }
+  load(1);
+  function show(j) {
       if (!j || !j.ok) return fail();
       if (j.title) document.title = j.title;
       var h = document.createElement("div"); h.innerHTML = j.css;
@@ -47,8 +57,7 @@
       root.querySelectorAll("script").forEach(function (old) { var s = document.createElement("script"); s.text = old.textContent; old.parentNode.replaceChild(s, old); });
       clearTimeout(slow);
       var b = document.getElementById("boot"); if (b) b.parentNode.removeChild(b);
-    })
-    .catch(fail);
+  }
 })();
 </script>
 </body>
