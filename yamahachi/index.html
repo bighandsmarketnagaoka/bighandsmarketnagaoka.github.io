@@ -19,7 +19,7 @@
 "description":"柳醸造の味噌と雪国の発酵文化を味わう発酵料理のレストラン。夜は旬の食材と味噌・麹を生かしたおまかせコース、昼は味噌ラーメン。",
 "servesCuisine":["発酵料理","和食","おまかせコース","味噌ラーメン","Fermentation cuisine","Japanese"],
 "priceRange":"¥4,000〜¥18,000",
-"image":["https://drive.google.com/thumbnail?id=1lKl9DljZ1tgq5sIZpphzT4eQMgEoo12q&sz=w1200","https://bighandsmarketnagaoka.github.io/images/miso-tacos-jizake.png"],
+"image":["https://drive.google.com/thumbnail?id=1lKl9DljZ1tgq5sIZpphzT4eQMgEoo12q&sz=w1200"],"logo":"https://drive.google.com/thumbnail?id=1lKl9DljZ1tgq5sIZpphzT4eQMgEoo12q&sz=w600",
 "telephone":"+81-258-80-1713","url":"https://bighandsmarketnagaoka.github.io/yamahachi/",
 "acceptsReservations":"https://bighandsmarketnagaoka.github.io/r/",
 "address":{"@type":"PostalAddress","streetAddress":"大手通2-2-14 米百俵プレイス ミライエ長岡東館1F","addressLocality":"長岡市","addressRegion":"新潟県","postalCode":"940-0062","addressCountry":"JP"},
@@ -52,7 +52,8 @@
   a { color: var(--accent); }
   .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
   header.hero { background: var(--deep); color: #f6efe6; }
-  .hero .img { aspect-ratio: 16/9; max-height: 440px; width: 100%; object-fit: cover; display: block; background: #3a322c; }
+  .hero .logo { background: #fff; display: flex; justify-content: center; padding: 26px 0 18px; }
+  .hero .logo img { height: 150px; width: auto; display: block; }
   .hero .wrap { padding-top: 26px; padding-bottom: 30px; }
   .kicker { font-size: 12px; letter-spacing: .18em; color: #d9b896; margin: 0 0 6px; }
   h1 { font-family: var(--serif); font-size: clamp(26px, 6vw, 38px); line-height: 1.35; margin: 0 0 12px; }
@@ -72,6 +73,8 @@
   .press .ng { display: inline-block; background: #ffce00; color: #111; font-weight: 700; font-size: 11px; letter-spacing: .12em; padding: 3px 8px; margin-bottom: 10px; }
   blockquote { margin: 14px 0; padding: 4px 0 4px 14px; border-left: 3px solid var(--accent); font-family: var(--serif); font-size: 16px; }
   blockquote cite { display: block; font-family: var(--sans); font-style: normal; font-size: 12px; color: var(--soft); margin-top: 4px; }
+  .motto { display: grid; grid-template-columns: 120px 1fr; gap: 20px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .motto img { width: 120px; height: auto; display: block; }
   .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .photos figure { margin: 0; }
   .photos img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; display: block; background: #eee7dd; }
@@ -101,7 +104,7 @@
 <body>
 
 <header class="hero">
-  <img class="img" src="https://drive.google.com/thumbnail?id=1lKl9DljZ1tgq5sIZpphzT4eQMgEoo12q&sz=w1600" alt="山八の発酵料理" fetchpriority="high">
+  <div class="logo"><img src="https://drive.google.com/thumbnail?id=1lKl9DljZ1tgq5sIZpphzT4eQMgEoo12q&sz=w600" alt="山八（やまはち）" fetchpriority="high"></div>
   <div class="wrap">
     <div class="badge">NATIONAL GEOGRAPHIC「Best of the World 2027」日本で唯一選ばれた新潟の発酵文化</div>
     <p class="kicker">NAGAOKA ・ FERMENTATION ・ OMAKASE</p>
@@ -134,10 +137,12 @@
 </section>
 
 <section>
-  <h2><span>PHOTOS</span>料理と店内</h2>
-  <div class="photos">
-    <figure><img src="https://drive.google.com/thumbnail?id=1lKl9DljZ1tgq5sIZpphzT4eQMgEoo12q&sz=w1000" alt="山八の料理" loading="lazy"><figcaption>山八の発酵料理</figcaption></figure>
-    <figure><img src="../images/miso-tacos-jizake.png" alt="山八の味噌タコスと地酒" loading="lazy"><figcaption>山八の味噌タコスと地酒</figcaption></figure>
+  <div class="motto">
+    <img src="../images/miso-tacos-jizake.png" alt="味噌とタコスと地酒 — 山八" loading="lazy">
+    <div>
+      <h2><span>SIGNATURE</span>味噌とタコスと地酒</h2>
+      <p style="margin:0">山八の名物は、味噌を使ったタコスと新潟の地酒。発酵の味噌の旨味を、気軽な一皿と土地の酒で楽しめます。コースの一品としてお出しすることもあります。</p>
+    </div>
   </div>
 </section>
 
