@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo.png">
+<script src="api.js"></script>
+<meta charset="utf-8">
+<title>SUZU365 予約管理</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf9,#10141d);--card:light-dark(#fff,#171d2a);--ink:light-dark(#1b1e26,#eef0f4);--mute:light-dark(#5d6372,#a3aabb);--line:light-dark(#e3e5ea,#2a3244);--ai:light-dark(#1a1a1a,#f2f2f2);--aiS:light-dark(#f1f1ef,#23262e);--ac:light-dark(#d9542b,#f07a52)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Shippori Mincho",serif;line-height:1.15;margin:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.yen{white-space:nowrap;font-variant-numeric:tabular-nums}
+.top{background:var(--card);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding-block:14px}
+.top h1{font-size:24px;flex:1}
+.ghost{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.upd{font-size:13px;color:var(--mute)}
+.gate{max-width:380px;margin:60px auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;display:grid;gap:14px}
+.gate input{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:12px;font-size:20px;letter-spacing:.2em;text-align:center}
+.gate button{min-height:50px;border:0;border-radius:12px;background:var(--ai);color:var(--card);font-weight:700}
+.err{color:var(--ac);font-size:14px;margin:0}
+.kpi{display:flex;gap:22px;flex-wrap:wrap;margin:18px 0 0;font-size:14px;color:var(--mute)}
+.kpi b{display:block;font-size:26px;color:var(--ink);font-family:"Shippori Mincho",serif}
+.kpi .hot b{color:var(--ac)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory;flex:1 1 100%}
+.days button{flex:none;scroll-snap-align:start;min-height:56px;min-width:88px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:6px 10px;font-variant-numeric:tabular-nums}
+.days button[aria-pressed=true]{background:var(--ai);border-color:var(--ai);color:var(--card)}
+.days button.past{opacity:.6}
+.days small{display:block;font-size:12px}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;min-height:44px}
+.chk input{width:20px;height:20px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;margin:16px 0 60px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.prep{order:-1}}
+.ord{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:4px 14px}
+.ord.wait{border-color:var(--ac);box-shadow:inset 4px 0 0 var(--ac)}
+.ord.x{opacity:.5}
+.ord .t{font-size:24px;font-family:"Shippori Mincho",serif;font-variant-numeric:tabular-nums;grid-row:span 3}
+.ord .who{font-weight:700}
+.ord .it{font-size:14px;color:var(--mute);grid-column:2;white-space:pre-line}
+.ord .it.main{color:var(--ink)}
+.ord select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 10px;grid-row:span 2}
+.ord a{color:inherit}
+.badge{font-size:12px;border-radius:6px;padding:1px 8px;margin-left:6px;white-space:nowrap;background:var(--aiS)}
+.b-wait{background:#fde8e1;color:#a93a17}.b-ok{background:#e4f1e8;color:#2f6b45}
+@media(max-width:560px){.ord{grid-template-columns:56px minmax(0,1fr)}.ord select{grid-column:1/-1;grid-row:auto}}
+.prep{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.prep h2{font-size:20px;margin-bottom:10px}
+.prep ul{list-style:none;margin:0;padding:0}
+.prep li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.empty{color:var(--mute);padding:24px 0}
+.vt{display:flex;gap:6px;background:var(--aiS);padding:4px;border-radius:999px;margin-top:16px;width:max-content;max-width:100%}
+.vt button{border:0;background:none;color:var(--mute);min-height:44px;padding:0 18px;border-radius:999px;font-weight:700}
+.vt button[aria-selected=true]{background:var(--ai);color:var(--card)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px}
+.panel h2{font-size:20px;margin-bottom:6px}
+.panel p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.big{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.big b{font-size:22px}.big b.off{color:var(--ac)}
+.btn{min-height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--ai);color:var(--card);font-weight:700}
+.btn.red{background:var(--ac);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row input{min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{display:inline-flex;align-items:center;gap:2px;background:#fde8e1;color:#7a2a10;border-radius:999px;padding-left:14px;font-weight:500}
+.chips button{width:40px;height:40px;border:0;background:none;color:inherit;font-size:18px}
+.cat{font-weight:700;margin:16px 0 4px;font-size:14px;color:var(--mute)}
+.pi{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.pi .nm{font-size:15px}.pi .nm small{display:block;color:var(--mute);font-size:13px}
+.pi.hid .nm{opacity:.5}
+.sw{min-height:44px;min-width:76px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:700;padding:0 10px}
+.sw.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.sw.hide.on{background:var(--mute);border-color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>SUZU365 予約管理</h1>
+  <span class="upd" id="upd"></span>
+  <button class="ghost" id="reload" hidden>更新</button>
+</div></header>
+
+<form class="gate" id="gate">
+  <h2 style="font-size:22px">スタッフ用パスコード</h2>
+  <input id="pass" inputmode="numeric" autocomplete="off" aria-label="パスコード">
+  <p class="err" id="gErr" hidden></p>
+  <button>開く</button>
+</form>
+
+<main class="wrap" id="app" hidden>
+  <div class="vt" role="tablist"><button role="tab" id="vtO" aria-selected="true">予約</button><button role="tab" id="vtM" aria-selected="false">品切れ・予約止め</button></div>
+  <section id="pM" hidden style="margin-bottom:60px">
+    <div class="panel"><div class="big"><div><h2>ネット予約</h2><b id="stTxt"></b></div><button class="btn" id="stBtn"></button></div><p id="stNote" style="margin:10px 0 0"></p></div>
+    <div class="panel"><h2>予約を止める日</h2><p>臨時休業や予約がいっぱいの日に。その日はお客さまが選べなくなります。</p>
+      <div class="row"><input type="date" id="sdIn" aria-label="予約を止める日"><button class="btn" id="sdAdd">追加</button></div>
+      <div class="chips" id="sdList"></div></div>
+    <div class="panel"><h2>商品</h2><p>「売り切れ」を押すと予約ページで選べなくなります。「隠す」で予約ページから消えます。</p><div id="items"></div></div>
+  </section>
+  <section id="pO">
+  <div class="kpi" id="kpi"></div>
+  <div class="bar">
+    <div class="days" id="days"></div>
+    <label class="chk"><input type="checkbox" id="onlyWait">確認待ちだけ表示（全日程）</label>
+  </div>
+  <div class="cols">
+    <div id="orders"></div>
+    <aside class="prep"><h2 id="prepT">仕込み数</h2><ul id="prep"></ul></aside>
+  </div>
+  </section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const yen=n=>'¥'+Number(n).toLocaleString('ja-JP');
+const DOW='日月火水木金土';
+const fromKey=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+const jp=k=>{const d=fromKey(k);return (d.getMonth()+1)+'/'+d.getDate()+'（'+DOW[d.getDay()]+'）'};
+const tmin=s=>{const t=String(s).split(':').map(Number);return t[0]*60+(t[1]||0)};
+let pass='',D=null,sDay=null,timer=null,busy=false;
+try{pass=localStorage.getItem('suzu-staff-pass')||''}catch(e){}
+
+function load(first){
+  if(busy)return;busy=true;$('upd').textContent='読み込み中…';
+  google.script.run.withSuccessHandler(d=>{busy=false;D=d;
+      try{localStorage.setItem('suzu-staff-pass',pass)}catch(e){}
+      $('gate').hidden=true;$('app').hidden=false;$('reload').hidden=false;
+      const n=new Date();$('upd').textContent=n.getHours()+':'+String(n.getMinutes()).padStart(2,'0')+' 更新';render();
+      if(!timer)timer=setInterval(()=>{if(!document.hidden)load()},60000);
+    }).withFailureHandler(e=>{busy=false;$('upd').textContent='';
+      if(!D){$('gate').hidden=false;$('app').hidden=true;$('gErr').textContent=String(e.message||e).replace(/^(Exception|Error):\s*/,'');$('gErr').hidden=!first}
+      else $('upd').textContent='更新できませんでした';
+    }).staffData(pass);
+}
+function renderM(){
+  $('stTxt').textContent=D.stop?'停止中':'受付中';$('stTxt').className=D.stop?'off':'';
+  $('stBtn').textContent=D.stop?'受付を再開する':'受付を止める';$('stBtn').className='btn'+(D.stop?'':' red');
+  $('stNote').textContent=D.stop?'予約ページには「'+(D.stopMsg||'')+'」と表示されています。':'お客さまはネットで予約できます。';
+  $('sdList').innerHTML=(D.stopDays||[]).map(d=>`<span>${jp(d)}<button data-d="${d}" aria-label="${jp(d)}の予約止めを解除">×</button></span>`).join('')||'<p style="margin:0">なし</p>';
+  let cat='',h='';
+  (D.menu||[]).forEach(m=>{if(m.c!==cat){cat=m.c;h+=`<div class="cat">${esc(cat)}</div>`}
+    h+=`<div class="pi${m.show?'':' hid'}"><div class="nm">${esc(m.n)}<small>${yen(m.p)}</small></div>
+    <button class="sw${m.out?' on':''}" data-id="${esc(m.id)}" data-f="out" aria-pressed="${m.out}">${m.out?'売り切れ中':'売り切れ'}</button>
+    <button class="sw hide${m.show?'':' on'}" data-id="${esc(m.id)}" data-f="show" aria-pressed="${!m.show}">${m.show?'隠す':'隠し中'}</button></div>`});
+  $('items').innerHTML=h;
+}
+function call(fn,...args){$('upd').textContent='保存中…';
+  google.script.run.withSuccessHandler(d=>{D=d;$('upd').textContent='保存しました';render()})
+    .withFailureHandler(err=>{$('upd').textContent='保存できませんでした：'+String(err.message||err).replace(/^(Exception|Error):\s*/,'');render()})[fn](pass,...args)}
+function render(){
+  renderM();
+  const O=D.orders,today=D.today,live=O.filter(o=>o.st!=='キャンセル');
+  const ks=[...new Set(O.map(o=>o.day))].sort();
+  if(!ks.includes(today))ks.push(today),ks.sort();
+  if(!sDay||!ks.includes(sDay))sDay=today;
+  const fut=live.filter(o=>o.day>=today),wait=O.filter(o=>o.st==='確認待ち'&&o.day>=today);
+  const todayN=live.filter(o=>o.day===today&&o.st!=='受取済み').length;
+  $('kpi').innerHTML=`<div><b>${todayN}件</b>今日これから</div><div class="${wait.length?'hot':''}"><b>${wait.length}件</b>確認待ち</div><div><b>${fut.length}件</b>今日以降の予約</div><div><b class="yen">${yen(fut.reduce((a,o)=>a+o.total,0))}</b>今日以降の金額</div>`;
+  $('days').innerHTML=ks.map(k=>{const n=O.filter(o=>o.day===k&&o.st!=='キャンセル').length;return `<button data-k="${k}" class="${k<today?'past':''}" aria-pressed="${k===sDay}">${k===today?'今日':jp(k).replace(/（.）/,'')}<small>${DOW[fromKey(k).getDay()]}・${n}件</small></button>`}).join('');
+  const onlyWait=$('onlyWait').checked;
+  const list=(onlyWait?wait:O.filter(o=>o.day===sDay)).slice().sort((a,b)=>a.day.localeCompare(b.day)||tmin(a.slot)-tmin(b.slot));
+  $('orders').innerHTML=list.length?list.map(o=>{
+    const cls=o.st==='確認待ち'?'wait':o.st==='キャンセル'?'x':'';
+    const b=o.st==='確認待ち'?'b-wait':o.st==='確定'?'b-ok':'';
+    return `<div class="ord ${cls}"><div class="t">${esc(o.slot)}${onlyWait?`<div style="font-size:13px;font-family:inherit">${jp(o.day)}</div>`:''}</div>
+    <div class="who">${esc(o.name)} 様<span class="badge ${b}">${esc(o.st)}</span>${o.how==='SUZU便'?'<span class="badge">SUZU便</span>':''}</div>
+    <select data-no="${esc(o.no)}" aria-label="No.${esc(o.no)}の状態">${D.statuses.map(s=>`<option ${s===o.st?'selected':''}>${s}</option>`).join('')}</select>
+    <div class="it">No.${esc(o.no)}・<a href="tel:${esc(o.tel.replace(/[^\d+]/g,''))}" style="white-space:nowrap">${esc(o.tel)}</a>・<span class="yen">${yen(o.total)}</span></div>
+    <div class="it main">${esc(o.text)}${o.addr?'\n〒 '+esc(o.addr):''}${o.memo?'\n✎ '+esc(o.memo):''}</div></div>`}).join(''):`<p class="empty">${onlyWait?'確認待ちの予約はありません。':'この日の予約はありません。'}</p>`;
+  const agg={};O.filter(o=>o.day===sDay&&o.st!=='キャンセル').forEach(o=>(o.items||[]).forEach(i=>{const k=i.n+(i.u==='名'?'（名分）':'');agg[k]=(agg[k]||0)+i.q}));
+  $('prepT').textContent=jp(sDay)+' の仕込み数';
+  $('prep').innerHTML=Object.keys(agg).length?Object.entries(agg).map(([n,q])=>`<li><span>${esc(n)}</span><b>${q}</b></li>`).join(''):'<li style="color:var(--mute)">なし</li>';
+}
+$('gate').onsubmit=e=>{e.preventDefault();pass=$('pass').value.trim();load(true)};
+$('reload').onclick=()=>load();
+$('onlyWait').onchange=()=>D&&render();
+$('days').onclick=e=>{const b=e.target.closest('button');if(b){sDay=b.dataset.k;$('onlyWait').checked=false;render()}};
+$('orders').onchange=e=>{const s=e.target.closest('select');if(!s)return;s.disabled=true;$('upd').textContent='保存中…';
+  google.script.run.withSuccessHandler(d=>{D=d;$('upd').textContent='保存しました';render()})
+    .withFailureHandler(err=>{s.disabled=false;$('upd').textContent='保存できませんでした：'+String(err.message||err).replace(/^(Exception|Error):\s*/,'');render()})
+    .staffSetStatus(pass,s.dataset.no,s.value)};
+function tab(m){$('vtO').setAttribute('aria-selected',!m);$('vtM').setAttribute('aria-selected',m);$('pO').hidden=m;$('pM').hidden=!m}
+$('vtO').onclick=()=>tab(false);$('vtM').onclick=()=>tab(true);
+$('stBtn').onclick=()=>{$('stBtn').disabled=true;call('staffSetStop',!D.stop);setTimeout(()=>$('stBtn').disabled=false,1500)};
+$('sdAdd').onclick=()=>{const v=$('sdIn').value;if(!v)return;$('sdIn').value='';call('staffSetStopDays',[...(D.stopDays||[]),v])};
+$('sdList').onclick=e=>{const b=e.target.closest('button[data-d]');if(b)call('staffSetStopDays',(D.stopDays||[]).filter(d=>d!==b.dataset.d))};
+$('items').onclick=e=>{const b=e.target.closest('button[data-id]');if(!b)return;const m=D.menu.find(x=>x.id===b.dataset.id);if(!m)return;
+  b.disabled=true;if(b.dataset.f==='out'){m.out=!m.out;call('staffSetItem',m.id,'out',m.out)}else{m.show=!m.show;call('staffSetItem',m.id,'show',m.show)}renderM()};
+if(pass)load(false);
+}
+</script>
+</body>
+</html>
