@@ -293,6 +293,9 @@ function render() {
     var pb = el('button', 'ask', ja ? '団体・貸切の申し込み・ご相談' : 'Request a party booking'); pb.type = 'button';
     pb.onclick = function () { openInquiry('group'); if (!iq.note) { iq.note = ja ? '忘年会・新年会' : 'Year-end / New Year party'; render(); } };
     pr.appendChild(pb);
+    var kb = el('button', 'ask', ja ? '4名から：角打ち宴会プラン（5,000円・2時間飲み放題付き）' : '4+ people: Sake bar party plan (5,000 JPY, 2-hour free-flow)'); kb.type = 'button';
+    kb.onclick = function () { openInquiry('kaku'); };
+    pr.appendChild(kb);
     log.appendChild(pr);
   }
   if (!state.messages.length && CFG.xmas && CFG.xmas.url) {
@@ -1100,22 +1103,31 @@ var IQ_TEXT = {
     errCheck: '请检查必填项目。', errBusy: '请稍后再试。', errFail: '发送失败，请发邮件联系：' }
 };
 var iq = null;
+var KAKU_STARTS = ['17:00', '17:30', '18:00', '18:30', '19:00', '19:30', '20:00'].map(function (x) { return [x, x]; });
+var KAKU_TEXT = {
+  ja: { title: '角打ち宴会プラン', lead: 'おむすびと旅と酒の角打ちで、4〜6名様の気軽な宴会を。内容を送っていただくと、スタッフが空き状況を確認してご連絡します（この時点ではまだ確定ではありません）。',
+    planLabel: 'プラン内容', plan: 'お一人様 5,000円（税込・2時間飲み放題付き）\n場所：館内、おむすびと旅と酒の角打ちスペース前のテーブル席\nお料理：デリの盛り合わせ／ロースト野菜の味噌バーニャカウダ／鶏ハムと辛ねぎのレタスパオ／長岡上海焼きそば\n飲み放題はカウンターでご自身でお取りいただくセルフ形式（ラストオーダーは終了30分前）',
+    peopleNote: '4〜6名様のプランです。7名様以上は「団体・貸切の申し込み・ご相談」からどうぞ。', start: '開始時間', starts: KAKU_STARTS },
+  en: { title: 'Sake bar party plan', lead: 'A casual party for 4–6 people at the standing sake bar of Omusubi to Tabi to Sake. Send your request and our staff will check availability and contact you (not yet confirmed at this point).',
+    planLabel: 'The plan', plan: '5,000 JPY per person (tax incl., 2-hour free-flow drinks)\nTables in front of the sake bar inside the market\nDeli platter, roast vegetables with miso bagna cauda, chicken ham lettuce wraps, Nagaoka-style Shanghai noodles\nDrinks are self-serve at the counter (last order 30 min before the end)',
+    peopleNote: 'For 4–6 people. For 7 or more, please use the group booking request.', start: 'Start time', starts: KAKU_STARTS }
+};
 function iqText() { return IQ_TEXT[state.lang] || IQ_TEXT.en; }
 function openInquiry(cat) {
-  if (!iq || iq.result || iq.cat !== cat) iq = { cat: cat, date: '', dateNote: '', people: cat === 'group' ? 20 : 4, slot: '', style: '', drink: '', interests: [], country: '', budget: '', name: '', email: '', phone: '', note: '', agree: false, sending: false, err: '', result: null };
+  if (!iq || iq.result || iq.cat !== cat) iq = { cat: cat, date: '', dateNote: '', people: cat === 'group' ? 20 : 4, start: '', slot: '', style: '', drink: '', interests: [], country: '', budget: '', name: '', email: '', phone: '', note: '', agree: false, sending: false, err: '', result: null };
   state.view = 'inquiry';
   render();
   window.scrollTo(0, 0);
 }
 function renderInquiry(log, t) {
-  var b = iqText(), B = CFG.booking || {}, g = iq.cat === 'group';
+  var b = iqText(), B = CFG.booking || {}, g = iq.cat === 'group', k = iq.cat === 'kaku', K = KAKU_TEXT[state.lang] || KAKU_TEXT.en;
   var wrap = el('div', 'form');
   var head = el('div', 'bk-head');
   var back = el('button', 'bk-back', bookText().back); back.type = 'button';
   back.onclick = function () { state.view = 'chat'; render(); };
   head.appendChild(back);
-  head.appendChild(el('p', 'bk-title', g ? b.group : b.tour));
-  head.appendChild(el('p', 'bk-lead', g ? b.leadG : b.leadT));
+  head.appendChild(el('p', 'bk-title', k ? K.title : g ? b.group : b.tour));
+  head.appendChild(el('p', 'bk-lead', k ? K.lead : g ? b.leadG : b.leadT));
   wrap.appendChild(head);
   if (iq.result) {
     var card = el('div', 'receipt');
@@ -1128,6 +1140,12 @@ function renderInquiry(log, t) {
     wrap.appendChild(ch);
     log.appendChild(wrap);
     return;
+  }
+  if (k) {
+    var kbox = el('div', 'policy');
+    kbox.appendChild(el('p', 'field-label', K.planLabel));
+    kbox.appendChild(el('p', 'policy-text', K.plan));
+    wrap.appendChild(kbox);
   }
   if (g && B.groupNote && state.lang === 'ja') {
     var box = el('div', 'policy');
@@ -1153,7 +1171,7 @@ function renderInquiry(log, t) {
     i.oninput = function () { iq[key] = i.value; update(); };
     w.appendChild(l); w.appendChild(i); wrap.appendChild(w);
   };
-  text(b.dateNote, 'dateNote', 'text', '', false, b.dateHint);
+  if (!k) text(b.dateNote, 'dateNote', 'text', '', false, b.dateHint);
   // 人数
   var fp = el('div', 'field');
   fp.appendChild(el('p', 'field-label', t.people));
@@ -1161,13 +1179,17 @@ function renderInquiry(log, t) {
   var minus = el('button', '', '−'); minus.type = 'button';
   var pi = document.createElement('input'); pi.type = 'number'; pi.min = 1; pi.max = 300; pi.inputMode = 'numeric'; pi.value = iq.people;
   var plus = el('button', '', '+'); plus.type = 'button';
-  var setP = function (n) { iq.people = Math.max(1, Math.min(300, Math.round(Number(n) || 1))); pi.value = iq.people; update(); };
+  var pMin = k ? 4 : 1, pMax = k ? 6 : 300;
+  if (k) { pi.min = 4; pi.max = 6; }
+  var setP = function (n) { iq.people = Math.max(pMin, Math.min(pMax, Math.round(Number(n) || pMin))); pi.value = iq.people; update(); };
   minus.onclick = function () { setP(iq.people - 1); };
   plus.onclick = function () { setP(iq.people + 1); };
   pi.oninput = function () { iq.people = Number(pi.value) || 0; update(); };
   pi.onblur = function () { setP(pi.value); };
   st.appendChild(minus); st.appendChild(pi); st.appendChild(plus); st.appendChild(el('span', '', t.peopleUnit));
-  fp.appendChild(st); wrap.appendChild(fp);
+  fp.appendChild(st);
+  if (k) fp.appendChild(el('p', 'privacy', K.peopleNote));
+  wrap.appendChild(fp);
   // 選択肢
   var pickOne = function (label, key, opts) {
     var w = el('div', 'field');
@@ -1181,7 +1203,9 @@ function renderInquiry(log, t) {
     });
     w.appendChild(c); wrap.appendChild(w);
   };
-  if (g) {
+  if (k) {
+    pickOne(K.start, 'start', K.starts);
+  } else if (g) {
     pickOne(b.slot, 'slot', b.slots);
     pickOne(b.style, 'style', b.styles);
     pickOne(b.drink, 'drink', b.drinks);
@@ -1206,7 +1230,7 @@ function renderInquiry(log, t) {
     w.appendChild(c); wrap.appendChild(w);
     text(b.country, 'country', 'text', 'country-name');
   }
-  text(b.budget, 'budget', 'text', '', false, b.budgetHint);
+  if (!k) text(b.budget, 'budget', 'text', '', false, b.budgetHint);
   text(b.note, 'note', '', '', true);
   // 連絡先
   wrap.appendChild(el('p', 'bk-step', bookText().s3));
@@ -1224,7 +1248,7 @@ function renderInquiry(log, t) {
   wrap.appendChild(go);
   log.appendChild(wrap);
   function update() {
-    var ok = (iq.date || iq.dateNote.trim()) && iq.people >= 1 && iq.name.trim() &&
+    var ok = (iq.date || iq.dateNote.trim()) && (k ? iq.date && iq.start && iq.people >= 4 && iq.people <= 6 : iq.people >= 1) && iq.name.trim() &&
       /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(iq.email.trim()) && /^[0-9+\-() ]{6,20}$/.test(iq.phone.trim()) && iq.agree;
     go.disabled = !ok || iq.sending;
     go.textContent = iq.sending ? b.sending : b.submit;
@@ -1233,9 +1257,11 @@ function renderInquiry(log, t) {
   go.onclick = function () {
     if (go.disabled) return;
     iq.sending = true; iq.err = ''; update();
-    var payload = { sessionId: state.sessionId, lang: state.lang, website: document.getElementById('hp').value, category: iq.cat,
-      date: iq.date, dateNote: iq.dateNote.trim(), people: iq.people, slot: iq.slot, style: iq.style, drink: iq.drink, interests: iq.interests,
-      country: iq.country.trim(), budget: iq.budget.trim(), note: iq.note.trim(), name: iq.name.trim(), email: iq.email.trim(), phone: iq.phone.trim(), agree: iq.agree };
+    var payload = { sessionId: state.sessionId, lang: state.lang, website: document.getElementById('hp').value, category: k ? 'group' : iq.cat,
+      date: iq.date, dateNote: k ? iq.start + '〜（2時間）' : iq.dateNote.trim(), people: iq.people, slot: k ? 'dinner' : iq.slot, style: k ? 'seated' : iq.style, drink: k ? 'standard' : iq.drink, interests: iq.interests,
+      country: iq.country.trim(), budget: k ? '角打ち宴会プラン 5,000円×' + iq.people + '名' : iq.budget.trim(),
+      note: k ? ('【角打ち宴会プラン希望】開始 ' + iq.start + '（おむすびと旅と酒・外の席）' + (iq.note.trim() ? '／' + iq.note.trim() : '')) : iq.note.trim(),
+      name: iq.name.trim(), email: iq.email.trim(), phone: iq.phone.trim(), agree: iq.agree };
     google.script.run.withSuccessHandler(function (r) {
       iq.sending = false;
       if (r && r.ok) { iq.result = r; render(); window.scrollTo(0, 0); return; }
