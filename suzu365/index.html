@@ -152,7 +152,7 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--ac);outline-offset:
     <div class="f">
       <label>お名前 <span class="req">必須</span><input id="nm" autocomplete="name"></label>
       <label>電話番号 <span class="req">必須・確認のお電話をすることがあります</span><input id="tel" type="tel" inputmode="tel" autocomplete="tel"></label>
-      <label>メールアドレス（任意・予約内容をお送りします）<input id="em" type="email" inputmode="email" autocomplete="email"></label>
+      <label>メールアドレス <span class="req">必須・受付と確定のお知らせをお送りします</span><input id="em" type="email" inputmode="email" autocomplete="email"></label>
       <label>ご要望（アレルギー、メッセージなど）<textarea id="memo" rows="3"></textarea></label>
       <label class="chk"><input type="checkbox" id="agree"><span>ご注文の変更・キャンセルは、ご予約日の3日前までにお電話でご連絡ください。ご連絡なくお受け取りがない場合、次回からご予約をお受けできないことがあります。</span></label>
     </div>
@@ -287,7 +287,7 @@ function renderSum(){
   if(C.stop)w.unshift(C.stopMsg||'ただいまネットでのご予約を休止しています');
   $('warns').innerHTML=w.map(x=>`<p class="warn">※ ${esc(x)}</p>`).join('');
   $('delBox').hidden=!del;
-  const ok=!C.stop&&ids.length&&day&&slot&&$('nm').value.trim()&&$('tel').value.replace(/\D/g,'').length>=10&&$('agree').checked&&(!del||(q&&tot>=q.min));
+  const ok=!C.stop&&ids.length&&day&&slot&&$('nm').value.trim()&&$('tel').value.replace(/\D/g,'').length>=10&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('em').value.trim())&&$('agree').checked&&(!del||(q&&tot>=q.min));
   $('send').disabled=!ok||sending;return tot;
 }
 function all(){renderMenu();renderQuote();renderCal();renderSum()}

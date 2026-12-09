@@ -39,18 +39,22 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visi
 .chk input{width:20px;height:20px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;margin:16px 0 60px;align-items:start}
 @media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.prep{order:-1}}
-.ord{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:4px 14px}
+.ord{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;display:grid;grid-template-columns:70px minmax(0,1fr);gap:4px 14px}
 .ord.wait{border-color:var(--ac);box-shadow:inset 4px 0 0 var(--ac)}
 .ord.x{opacity:.5}
 .ord .t{font-size:24px;font-family:"Shippori Mincho",serif;font-variant-numeric:tabular-nums;grid-row:span 3}
 .ord .who{font-weight:700}
 .ord .it{font-size:14px;color:var(--mute);grid-column:2;white-space:pre-line}
 .ord .it.main{color:var(--ink)}
-.ord select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 10px;grid-row:span 2}
+.sts{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px;order:9}
+.sts button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:700;padding:0 4px}
+.sts button[aria-pressed=true]{background:var(--ai);border-color:var(--ai);color:var(--card)}
+.sts button[data-st=キャンセル][aria-pressed=true]{background:var(--mute);border-color:var(--mute)}
+.sts button.ask{background:var(--ac);border-color:var(--ac);color:#fff}
 .ord a{color:inherit}
 .badge{font-size:12px;border-radius:6px;padding:1px 8px;margin-left:6px;white-space:nowrap;background:var(--aiS)}
 .b-wait{background:#fde8e1;color:#a93a17}.b-ok{background:#e4f1e8;color:#2f6b45}
-@media(max-width:560px){.ord{grid-template-columns:56px minmax(0,1fr)}.ord select{grid-column:1/-1;grid-row:auto}}
+@media(max-width:560px){.ord{grid-template-columns:56px minmax(0,1fr)}}
 .prep{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 .prep h2{font-size:20px;margin-bottom:10px}
 .prep ul{list-style:none;margin:0;padding:0}
@@ -173,7 +177,7 @@ function render(){
     const b=o.st==='確認待ち'?'b-wait':o.st==='確定'?'b-ok':'';
     return `<div class="ord ${cls}"><div class="t">${esc(o.slot)}${onlyWait?`<div style="font-size:13px;font-family:inherit">${jp(o.day)}</div>`:''}</div>
     <div class="who">${esc(o.name)} 様<span class="badge ${b}">${esc(o.st)}</span>${o.how==='SUZU便'?'<span class="badge">SUZU便</span>':''}</div>
-    <select data-no="${esc(o.no)}" aria-label="No.${esc(o.no)}の状態">${D.statuses.map(s=>`<option ${s===o.st?'selected':''}>${s}</option>`).join('')}</select>
+    <div class="sts">${D.statuses.map(s=>`<button data-no="${esc(o.no)}" data-st="${s}" aria-pressed="${s===o.st}">${s}</button>`).join('')}</div>
     <div class="it">No.${esc(o.no)}・<a href="tel:${esc(o.tel.replace(/[^\d+]/g,''))}" style="white-space:nowrap">${esc(o.tel)}</a>・<span class="yen">${yen(o.total)}</span></div>
     <div class="it main">${esc(o.text)}${o.addr?'\n〒 '+esc(o.addr):''}${o.memo?'\n✎ '+esc(o.memo):''}</div></div>`}).join(''):`<p class="empty">${onlyWait?'確認待ちの予約はありません。':'この日の予約はありません。'}</p>`;
   const agg={};O.filter(o=>o.day===sDay&&o.st!=='キャンセル').forEach(o=>(o.items||[]).forEach(i=>{const k=i.n+(i.u==='名'?'（名分）':'');agg[k]=(agg[k]||0)+i.q}));
@@ -184,10 +188,12 @@ $('gate').onsubmit=e=>{e.preventDefault();pass=$('pass').value.trim();load(true)
 $('reload').onclick=()=>load();
 $('onlyWait').onchange=()=>D&&render();
 $('days').onclick=e=>{const b=e.target.closest('button');if(b){sDay=b.dataset.k;$('onlyWait').checked=false;render()}};
-$('orders').onchange=e=>{const s=e.target.closest('select');if(!s)return;s.disabled=true;$('upd').textContent='保存中…';
+$('orders').onclick=e=>{const b=e.target.closest('.sts button');if(!b||b.getAttribute('aria-pressed')==='true')return;
+  if(b.dataset.st==='キャンセル'&&!b.classList.contains('ask')){b.classList.add('ask');b.textContent='もう一度押すと取消';setTimeout(()=>{if(b.isConnected){b.classList.remove('ask');b.textContent='キャンセル'}},3000);return}
+  b.closest('.sts').querySelectorAll('button').forEach(x=>x.disabled=true);$('upd').textContent='保存中…';
   google.script.run.withSuccessHandler(d=>{D=d;$('upd').textContent='保存しました';render()})
-    .withFailureHandler(err=>{s.disabled=false;$('upd').textContent='保存できませんでした：'+String(err.message||err).replace(/^(Exception|Error):\s*/,'');render()})
-    .staffSetStatus(pass,s.dataset.no,s.value)};
+    .withFailureHandler(err=>{$('upd').textContent='保存できませんでした：'+String(err.message||err).replace(/^(Exception|Error):\s*/,'');render()})
+    .staffSetStatus(pass,b.dataset.no,b.dataset.st)};
 function tab(m){$('vtO').setAttribute('aria-selected',!m);$('vtM').setAttribute('aria-selected',m);$('pO').hidden=m;$('pM').hidden=!m}
 $('vtO').onclick=()=>tab(false);$('vtM').onclick=()=>tab(true);
 $('stBtn').onclick=()=>{$('stBtn').disabled=true;call('staffSetStop',!D.stop);setTimeout(()=>$('stBtn').disabled=false,1500)};
