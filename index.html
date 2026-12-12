@@ -827,7 +827,8 @@ function renderBook(log, t) {
       if (exTax) lines.push(b.total + '：' + (state.lang === 'ja'
         ? '税込 約' + incl.toLocaleString() + '円（料理・ドリンク ' + food.toLocaleString() + '円＋税' + (room ? '、個室料 ' + room.toLocaleString() + '円（税込）' : '') + '）'
         : 'approx. JPY ' + incl.toLocaleString() + ' incl. tax (food & drinks JPY ' + food.toLocaleString() + ' + tax' + (room ? ', private room JPY ' + room.toLocaleString() + ' incl. tax' : '') + ')'));
-      else lines.push(b.total + '：' + tot.toLocaleString() + (state.lang === 'ja' ? '円' : ' JPY'));
+      else lines.push(b.total + '：' + tot.toLocaleString() + (state.lang === 'ja' ? '円' : ' JPY') + (room ? (state.lang === 'ja'
+        ? '（コース ' + food.toLocaleString() + '円＋個室料 ' + room.toLocaleString() + '円）' : ' (course JPY ' + food.toLocaleString() + ' + private room JPY ' + room.toLocaleString() + ')') : ''));
     }
     wrap.appendChild(el('p', 'bk-sum', lines.join('\n')));
     var ch = el('button', 'ask', b.chat); ch.type = 'button';
@@ -862,7 +863,9 @@ function renderBook(log, t) {
     c.onclick = function () { bk.seat = o[0]; seats.querySelectorAll('.chip').forEach(function (x, i) { var on = b.seats[i][0] === bk.seat; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); }); bookCheck(update); };
     seats.appendChild(c);
   });
-  fs.appendChild(seats); wrap.appendChild(fs);
+  fs.appendChild(seats);
+  var rn = el('p', 'privacy', ''); rn.style.display = 'none'; fs.appendChild(rn);
+  wrap.appendChild(fs);
   // ご来店時間（「選べる開始時間」が設定されているときだけ出す）
   var ft = el('div', 'field');
   ft.appendChild(el('p', 'field-label', b.time));
@@ -1024,6 +1027,8 @@ function renderBook(log, t) {
     go.disabled = !ok || bk.sending;
     errP.textContent = bk.err;
     sd.style.display = bk.date && bk.date === jstToday() ? '' : 'none';
+    var rt = roomNoteText(bk.seat, bk.people);
+    rn.textContent = rt; rn.style.display = rt ? '' : 'none';
   }
   di.onchange = di.oninput = function () { if (di.value === bk.date) return; bk.date = di.value; bookCheck(update); };
   var setP = function (n) {
@@ -1102,6 +1107,22 @@ var IQ_TEXT = {
     submit: '提交咨询', sending: '正在发送…', done: '已收到您的咨询', doneNote: '工作人员确认后将通过邮件或电话与您联系。',
     errCheck: '请检查必填项目。', errBusy: '请稍后再试。', errFail: '发送失败，请发邮件联系：' }
 };
+/* 個室料の案内（予約フォーム）。料金は「コース・料金設定」の室料から */
+function roomFeeFor(n) {
+  var rs = (CFG.booking && CFG.booking.rooms) || [];
+  var r = rs.filter(function (x) { var c = String(x.condition || '').split('-').map(Number); return n >= c[0] && n <= c[1]; })[0];
+  return r && r.price ? Number(r.price) : 0;
+}
+function roomNoteText(seat, n) {
+  var rs = (CFG.booking && CFG.booking.rooms) || [];
+  if (!rs.length || (seat !== 'private' && seat !== 'either')) return '';
+  var ja = state.lang === 'ja';
+  var list = rs.map(function (x) { return String(x.condition).replace('-', '〜') + (ja ? '名 ' : ' ppl JPY ') + Number(x.price).toLocaleString() + (ja ? '円' : ''); }).join(ja ? '／' : ' / ');
+  var fee = roomFeeFor(n);
+  if (seat === 'either') return ja ? '※個室のご案内になった場合は、コース料金とは別に個室料（1室・税込：' + list + '）がかかります。' : '* If you are seated in the private room, a room fee applies in addition to the course (per room, tax incl.: ' + list + ').';
+  return ja ? '個室料：' + (fee ? fee.toLocaleString() + '円（1室・税込）' : list) + 'が、コース料金とは別にかかります。' + (fee ? '（' + list + '）' : '')
+    : 'Private room fee: ' + (fee ? 'JPY ' + fee.toLocaleString() + ' per room (tax incl.)' : list) + ', in addition to the course.' + (fee ? ' (' + list + ')' : '');
+}
 var iq = null;
 var KAKU_STARTS = ['17:00', '17:30', '18:00', '18:30', '19:00', '19:30', '20:00'].map(function (x) { return [x, x]; });
 var KAKU_TEXT = {
