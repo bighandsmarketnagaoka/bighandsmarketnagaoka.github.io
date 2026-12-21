@@ -296,6 +296,9 @@ function render() {
     var kb = el('button', 'ask', ja ? '4名から：角打ち宴会プラン（5,000円・2時間飲み放題付き）' : '4+ people: Sake bar party plan (5,000 JPY, 2-hour free-flow)'); kb.type = 'button';
     kb.onclick = function () { openInquiry('kaku'); };
     pr.appendChild(kb);
+    var lb = el('button', 'ask', ja ? '4名から：個室のランチ会食プラン（2,000円・3,000円＋個室料）' : '4+ people: Private-room lunch plan (2,000 / 3,000 JPY + room fee)'); lb.type = 'button';
+    lb.onclick = function () { location.href = 'lunch/'; };
+    pr.appendChild(lb);
     log.appendChild(pr);
   }
   if (!state.messages.length && CFG.xmas && CFG.xmas.url) {
