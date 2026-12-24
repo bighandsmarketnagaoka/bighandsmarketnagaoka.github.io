@@ -309,11 +309,11 @@ function render() {
   if (!state.messages.length && CFG.promo && CFG.booking && !CFG.booking.stopped) {
     var ja = state.lang === 'ja';
     var pr = el('div', 'promo');
-    pr.appendChild(el('p', 'promo-title', ja ? CFG.promo.title : (new Date() >= new Date(2027, 0, 1) ? 'New Year parties' : 'Year-end & New Year parties')));
-    var ptxt = ja ? CFG.promo.text : (new Date() >= new Date(2027, 0, 1) ? 'Now taking bookings for New Year parties. In January and February, try our botan-nabe (wild boar hot pot) course with 2-hour free-flow drinks: 8,800 JPY per person (tax incl.), from 4 people, book 3 days ahead. From small dinners to private hire of the whole market — just ask.' : 'Now taking bookings for year-end and New Year parties. Food from 5,000 JPY per person, all-you-can-drink from 2,000 JPY (2 hours). From small dinners to private hire of the whole market — just ask.');
+    pr.appendChild(el('p', 'promo-title', ja ? CFG.promo.title : (true ? 'New Year parties' : 'Year-end & New Year parties')));
+    var ptxt = ja ? CFG.promo.text : (true ? 'Now taking bookings for New Year parties. In January and February, try our botan-nabe (wild boar hot pot) course with 2-hour free-flow drinks: 8,800 JPY per person (tax incl.), from 4 people, book 3 days ahead. From small dinners to private hire of the whole market — just ask.' : 'Now taking bookings for year-end and New Year parties. Food from 5,000 JPY per person, all-you-can-drink from 2,000 JPY (2 hours). From small dinners to private hire of the whole market — just ask.');
     if (ptxt) pr.appendChild(el('p', 'promo-text', ptxt));
     var pb = el('button', 'ask', ja ? '団体・貸切の申し込み・ご相談' : 'Request a party booking'); pb.type = 'button';
-    var newYear = new Date() >= new Date(2027, 0, 1);
+    var newYear = true;
     pb.onclick = function () { openInquiry('group'); if (!iq.note) { iq.note = ja ? (newYear ? '新年会' : '忘年会・新年会') : 'Year-end / New Year party'; render(); } };
     pr.appendChild(pb);
     var kb = el('button', 'ask', ja ? '4名から：角打ち宴会プラン（5,000円・2時間飲み放題付き）' : '4+ people: Sake bar party plan (5,000 JPY, 2-hour free-flow)'); kb.type = 'button';
