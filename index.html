@@ -318,7 +318,7 @@ function render() {
     od.appendChild(oa);
     log.appendChild(od);
   }
-  if (!state.messages.length && CFG.notice && CFG.notice.title) {
+  if (false && !state.messages.length && CFG.notice && CFG.notice.title) { // 「味噌とタコスと地酒」の案内はいったん非表示
     var jn = state.lang === 'ja';
     var nt = el('div', 'promo notice');
     if (CFG.notice.img) { var ni = document.createElement('img'); ni.className = 'notice-img'; ni.src = CFG.notice.img; ni.alt = jn ? CFG.notice.title : 'Miso, tacos and local sake'; ni.loading = 'lazy'; ni.onerror = function () { ni.remove(); nt.classList.remove('notice'); }; nt.appendChild(ni); }
