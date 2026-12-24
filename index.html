@@ -127,9 +127,9 @@
   .course-list { display: grid; gap: 8px; }
   .course { text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 10px 12px; cursor: pointer; display: grid; gap: 4px; }
   .course.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-  .course-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .course-top { display: flex; flex-direction: column; gap: 2px; }
   .course-name { font-family: var(--serif); font-size: 15px; line-height: 1.5; }
-  .course-price { font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .course-price { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--ink); overflow-wrap: anywhere; }
   .course-desc { font-size: 12px; color: var(--ink-soft); line-height: 1.6; }
   .pair-list { display: grid; gap: 6px; }
   .pair { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px; }
