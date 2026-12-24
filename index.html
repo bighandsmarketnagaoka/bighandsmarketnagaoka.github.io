@@ -98,6 +98,13 @@
   .panel dt { color: var(--ink-soft); font-size: 12px; padding-top: 2px; }
   .panel dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
   .panel .store-links { margin-top: 4px; }
+  .ya-card { align-self: stretch; display: block; position: relative; border-radius: 14px; overflow: hidden; background: #2b2521; color: #f6efe6; text-decoration: none; min-height: 190px; }
+  .ya-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; }
+  .ya-card span { position: relative; display: grid; gap: 4px; padding: 18px 16px 16px; min-height: 190px; align-content: end; }
+  .ya-card small { font-size: 11px; letter-spacing: .16em; }
+  .ya-card b { font-family: var(--serif); font-size: 22px; line-height: 1.4; }
+  .ya-card em { font-style: normal; font-size: 13px; }
+  .ya-card i { font-style: normal; justify-self: start; margin-top: 6px; background: var(--accent); color: #fff; border-radius: 20px; padding: 8px 18px; font-size: 14px; font-weight: 700; }
   .promo { align-self: stretch; border: 2px solid var(--accent); border-radius: 12px; background: #fbf5ef; padding: 12px 16px; display: grid; gap: 4px; }
   .promo-title { margin: 0; font-weight: 600; font-size: 16px; }
   .promo-text { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
@@ -287,6 +294,18 @@ function render() {
   }
   log.appendChild(el('p', 'bubble assistant welcome', t.welcome));
 
+  if (!state.messages.length) {
+    var yj = state.lang === 'ja';
+    var ya = document.createElement('a'); ya.className = 'ya-card'; ya.href = 'yamahachi/'; ya.target = '_top';
+    var yi = document.createElement('img'); yi.src = 'images/yamahachi/counter.jpg'; yi.alt = ''; yi.loading = 'lazy'; ya.appendChild(yi);
+    var ys = document.createElement('span');
+    ys.appendChild(el('small', '', 'YAMAHACHI ｜ RESTAURANT'));
+    ys.appendChild(el('b', '', yj ? '山八のコース・写真を見る' : 'Yamahachi — courses & photos'));
+    ys.appendChild(el('em', '', yj ? '発酵ガストロノミー・牡丹鍋・ショートコース。お席と個室もこちら' : 'Fermentation tasting menu, seasonal hot pot and short courses'));
+    ys.appendChild(el('i', '', yj ? '山八のページへ' : 'Open'));
+    ya.appendChild(ys);
+    log.appendChild(ya);
+  }
   if (!state.messages.length && CFG.promo && CFG.booking && !CFG.booking.stopped) {
     var ja = state.lang === 'ja';
     var pr = el('div', 'promo');
@@ -490,6 +509,11 @@ function renderPanel(s, t) {
   ask.type = 'button';
   ask.onclick = function () { state.view = 'chat'; send(t.askMsg.replace('{name}', s.name)); };
   p.appendChild(ask);
+  if (s.id === 'yamahachi') {
+    var yp = document.createElement('a'); yp.className = 'ask'; yp.href = 'yamahachi/'; yp.target = '_top'; yp.style.textDecoration = 'none'; yp.style.display = 'inline-block';
+    yp.textContent = state.lang === 'ja' ? 'コース・写真を見る（山八のページ）' : 'See courses & photos';
+    p.insertBefore(yp, ask);
+  }
   if (s.id === 'yamahachi' && CFG.booking && !CFG.booking.stopped && (CFG.booking.courses || []).length) {
     var bkb = el('button', 'ask', bookText().title); bkb.type = 'button';
     bkb.onclick = openBook;
