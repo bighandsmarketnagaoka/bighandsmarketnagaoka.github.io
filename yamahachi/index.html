@@ -89,6 +89,10 @@
   .price { font-size: 22px; font-weight: 700; }
   .price small { font-size: 12px; font-weight: 400; color: var(--soft); }
   .row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .dishes { margin: 4px 0 14px; padding: 0; list-style: none; counter-reset: d; font-size: 15px; }
+  .dishes li { counter-increment: d; padding: 7px 0; border-top: 1px dashed var(--line); }
+  .dishes li::before { content: counter(d); display: inline-block; width: 1.6em; color: var(--soft); font-size: 12px; }
+  .dishes li small { font-size: 11px; color: var(--soft); margin-left: 8px; }
   .menu { display: grid; }
   .menu a { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 11px 0; border-top: 1px dashed var(--line); color: var(--ink); text-decoration: none; font-size: 15px; }
   .menu a b { font-size: 16px; }
@@ -154,7 +158,7 @@
   <div class="season">
     <p class="eyebrow">SEASON ｜ 1〜2月限定</p>
     <h2>新年会のご予約受付中</h2>
-    <p>長岡市和島の猪肉と、柳醸造の熟成コシヒカリ玄米みそのスープで味わう牡丹鍋の大皿コース。2時間飲み放題付きでお一人様8,800円（税込）、4名様から。</p>
+    <p>長岡市和島の猪肉と、柳醸造の熟成コシヒカリ玄米みそのスープで味わう牡丹鍋を囲む全6品のコース。2時間飲み放題付きでお一人様8,800円（税込）、4名様から。</p>
     <a class="btn cream" href="../?book&amp;course=botan">牡丹鍋コースを予約する</a>
   </div>
 </section>
@@ -177,7 +181,15 @@
       <div class="body">
         <div class="tags"><span class="tag g">団体・宴会</span><span class="tag">1〜2月限定・4名様から・3日前まで</span></div>
         <h3>牡丹鍋コース</h3>
-        <p>長岡市和島の猪肉を、熟成期間の長い柳醸造のコシヒカリ玄米みそで仕立てた極上のスープで。牡丹鍋を中心にした大皿料理に、2時間飲み放題付き（終了30分前ラストオーダー）。</p>
+        <p>長岡市和島の猪肉を、熟成期間の長い柳醸造のコシヒカリ玄米みそで仕立てた極上のスープで。牡丹鍋を中心にした全6品に、2時間飲み放題付き（終了30分前ラストオーダー）。</p>
+        <ol class="dishes">
+          <li>味噌豆腐</li>
+          <li>大根なます</li>
+          <li>カニ味噌チーズのブルスケッタ</li>
+          <li>栃尾のあぶらげ バインミー</li>
+          <li>牡丹鍋<small>大皿・鍋</small></li>
+          <li>締めのラーメン</li>
+        </ol>
         <span class="price">8,800円<small>（税込・飲み放題込み）</small></span>
         <a class="go" href="../?book&amp;course=botan">このコースで予約する →</a>
       </div>
